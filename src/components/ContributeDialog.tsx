@@ -1,3 +1,5 @@
+import { CloseButton } from "@/components/ui/sheet-parts";
+import { DIALOG_ENTER, DIALOG_EXIT, useDialogExit } from "@/hooks/useDialogExit";
 import { useMutation } from "@tanstack/react-query";
 import { TextAreaField } from "@/components/form/TextAreaField";
 import { CaptchaNotice } from "@/components/CaptchaNotice";
@@ -283,7 +285,8 @@ export function ContributeDialog({
       toast.error(t`Không gửi được`, { description: (e as Error).message }),
   });
 
-  if (!open || typeof document === "undefined") return null;
+  const { content: visible, exiting } = useDialogExit(open ? true : null);
+  if (!visible || typeof document === "undefined") return null;
 
   return createPortal(
     // Two-layer scroll pattern: outer is fixed + scrollable, inner
@@ -295,7 +298,9 @@ export function ContributeDialog({
       role="dialog"
       aria-modal="true"
       aria-label={t`Đề xuất sửa thông tin`}
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/40"
+      className={`fixed inset-0 z-50 overflow-y-auto bg-black/40 ${exiting ? DIALOG_EXIT : DIALOG_ENTER}`}
+      aria-hidden={exiting || undefined}
+      {...(exiting ? { inert: "" } : {})}
       onClick={onClose}
     >
       <div className="min-h-full flex items-start justify-center p-2 sm:p-4">
@@ -303,14 +308,7 @@ export function ContributeDialog({
           className="relative w-full max-w-xl rounded-lg bg-card p-4 sm:p-5 shadow-xl my-4 sm:my-8"
           onClick={(e) => e.stopPropagation()}
         >
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t`Đóng`}
-            className="absolute right-3 top-3 h-9 w-9 inline-flex items-center justify-center rounded-md hover:bg-hover text-muted-foreground"
-          >
-            <IconX className="h-5 w-5" />
-          </button>
+          <CloseButton onClick={onClose} className="absolute right-3 top-3" />
 
           <h2 className="clan-name text-lg font-semibold text-primary pr-9">
             <Trans>

@@ -38,7 +38,8 @@ export function useExitAnimation(open: boolean, rootRef: RefObject<HTMLElement |
         const timing: KeyframeAnimationOptions = { duration: EXIT_MS, easing: "ease-in", fill: "forwards" };
         // Máy tính: hộp nổi cạnh nút / hộp giữa màn chỉ mờ đi, không trượt.
         const floating = window.matchMedia?.("(min-width: 1024px)").matches && ["anchored", "popover", "dialog"].includes(ghost.dataset.filterPresentation ?? "");
-        if (!floating) panel?.animate([{ transform: "none" }, { transform: away }], timing);
+        // Đang vuốt dở thì trượt tiếp từ chỗ ngón tay, không giật về vị trí đầu.
+        if (!floating) panel?.animate([{ transform: panel.style.transform || "none" }, { transform: away }], timing);
         ghost.animate([{ opacity: 1 }, { opacity: 0 }], timing);
         window.setTimeout(() => ghost.remove(), EXIT_MS);
       });

@@ -1,3 +1,5 @@
+import { FilterChips } from "@/components/ui/filter-chips";
+import { RowLeading } from "@/components/ui/row-leading";
 import { CheckControl } from "@/components/ui/check-control";
 import { currentIntlTag } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -290,50 +292,16 @@ export default function Todo() {
         </Alert>
       )}
 
-      {/* Tab: MỘT hàng, cuộn ngang trên màn hẹp (xuống dòng thì bốn tab xếp chồng dọc, chiếm nửa màn).
-          Tràn sát mép màn trên điện thoại để thấy là còn tab phía sau. Mỗi tab kèm số đếm. */}
-      <div
-        className="-mx-3.5 flex gap-2 overflow-x-auto px-3.5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden"
-        role="tablist"
-        aria-label={t`Nhóm việc cần làm`}
-      >
-        {TODO_CATEGORIES.map((cat) => {
-          const count = countByCategory.get(cat) ?? 0;
-          const active = cat === category;
-          return (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={(e) => {
-                setCategory(cat);
-                e.currentTarget.scrollIntoView({
-                  behavior: "smooth",
-                  inline: "nearest",
-                  block: "nearest",
-                });
-              }}
-              className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-3 h-9 text-sm rounded-md border transition-colors ${
-                active
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "border-input bg-background hover:bg-hover"
-              }`}
-            >
-              <span>{CATEGORY_META[cat].label}</span>
-              <span
-                className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-xs font-semibold ${
-                  active
-                    ? "bg-primary-foreground/20 text-primary-foreground"
-                    : "bg-muted text-muted-foreground"
-                }`}
-              >
-                {summaryLoading ? "…" : count.toLocaleString(currentIntlTag())}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      <FilterChips
+        label={t`Nhóm việc cần làm`}
+        value={category}
+        onChange={setCategory}
+        options={TODO_CATEGORIES.map((cat) => ({
+          value: cat,
+          label: CATEGORY_META[cat].label,
+          count: summaryLoading ? "…" : (countByCategory.get(cat) ?? 0).toLocaleString(currentIntlTag()),
+        }))}
+      />
 
       <p className="on-bg text-sm text-muted-foreground">
         {CATEGORY_META[category].description}
@@ -389,7 +357,7 @@ export default function Todo() {
       )}
 
       {rows && rows.length > 0 && (
-        <DividedList as="ul" className={canEdit ? "border [&>*+*]:before:left-[104px]" : "border [&>*+*]:before:left-[60px]"}>
+        <DividedList as="ul" className={canEdit ? "border [&>*+*]:before:left-[108px]" : "border [&>*+*]:before:left-[60px]"}>
           {rows.map((row) => (
             <li
               key={row.person_id}
@@ -397,7 +365,7 @@ export default function Todo() {
             >
               {canEdit && (
                 <label
-                  className="shrink-0 pl-3 py-2.5 cursor-pointer inline-flex items-center"
+                  className="grid size-11 self-start shrink-0 cursor-pointer place-items-center"
                   title={
                     selected.has(row.person_id)
                       ? t`Bỏ chọn`
@@ -417,9 +385,9 @@ export default function Todo() {
                 onClick={() => openItem(row)}
                 className="flex-1 flex items-center gap-3 px-3 py-2.5 text-left min-w-0"
               >
-                <PersonAvatar gender={row.gender} size={36} />
+                <RowLeading multiline><PersonAvatar gender={row.gender} size={36} /></RowLeading>
                 <div className="min-w-0 flex-1">
-                  <div className="break-words">
+                  <div className="line-clamp-2 break-words">
                     <span className="mr-2 font-medium">
                       {row.full_name}
                     </span>
@@ -431,16 +399,16 @@ export default function Todo() {
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-muted-foreground mt-0.5 flex flex-wrap gap-x-3 gap-y-1">
-                    {row.birth_year && <span>Sinh {row.birth_year}</span>}
-                    {row.death_year && <span>Mất {row.death_year}</span>}
+                  <div className="mt-0.5 truncate text-xs text-muted-foreground">
+                    {row.birth_year && <span className="mr-3">Sinh {row.birth_year}</span>}
+                    {row.death_year && <span className="mr-3">Mất {row.death_year}</span>}
                     {!row.is_living && !row.death_year && !row.birth_year && (
                       <span>{t`Đã mất, chưa rõ năm`}</span>
                     )}
                     {row.missing.map((m) => (
                       <span
                         key={m}
-                        className="inline-flex items-center text-amber-700 dark:text-amber-400"
+                        className="ml-1 text-amber-700 dark:text-amber-400"
                       >
                         • {MISSING_LABEL[m] ?? m}
                       </span>

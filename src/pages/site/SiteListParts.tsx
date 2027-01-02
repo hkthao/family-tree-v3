@@ -1,3 +1,5 @@
+import type * as React from "react";
+import { FilterChips as BaseChips } from "@/components/ui/filter-chips";
 import { ClearButton } from "@/components/ui/clear-button";
 import { t } from "@lingui/core/macro";
 import { useEffect, useState, type ReactNode } from "react";
@@ -6,7 +8,6 @@ import { Link } from "react-router-dom";
 import { IconArrowLeft, IconArrowRight, IconSearch } from "@/components/icons";
 import { Reveal, RevealHeading } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 import { useSite } from "./siteContext";
 
@@ -27,23 +28,8 @@ export function SitePageHead({ title, intro }: { title: string; intro?: string }
 }
 
 /** Hàng chip lọc (giá trị "" = Tất cả). */
-export function FilterChips({ value, options, onChange, label }: { value: string; options: { value: string; label: string }[]; onChange: (v: string) => void; label: string }) {
-  return (
-    <div className="mb-7 flex flex-wrap gap-2" role="tablist" aria-label={label}>
-      {options.map((o) => (
-        <button
-          key={o.value || "all"}
-          type="button"
-          role="tab"
-          aria-selected={value === o.value}
-          onClick={() => onChange(o.value)}
-          className={cn("min-h-11 rounded-full border px-4 text-sm font-medium", value === o.value ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary")}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
+export function FilterChips(props: React.ComponentProps<typeof BaseChips<string>>) {
+  return <BaseChips className="mb-7" {...props} />;
 }
 
 export function SitePager({ page, pages, onPage }: { page: number; pages: number; onPage: (p: number) => void }) {

@@ -25,23 +25,20 @@ export const SHEET_FOOTER_CLASS = cn(
 );
 
 /** Nút ✕ tròn dùng chung (ngăn kéo, thẻ gợi ý). Máy tính: hình tròn 32px cho gọn, vùng bấm vẫn 44px. */
-export function CloseButton({ label = t`Đóng`, small, className, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & {
+export function CloseButton({ label = t`Đóng`, className, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & {
   label?: string;
-  /** Hình tròn 28px cho thẻ nhỏ; vùng bấm vẫn 44px. */
-  small?: boolean;
 }) {
   return (
     <button
       type="button"
       aria-label={label}
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring lg:relative lg:size-8 lg:before:absolute lg:before:-inset-1.5 lg:before:content-['']",
-        small && "relative size-7 before:absolute before:-inset-2 before:content-[''] lg:size-7 lg:before:-inset-2",
+        "relative grid size-[34px] shrink-0 place-items-center rounded-full bg-card text-muted-foreground hover:bg-hover hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring before:absolute before:-inset-[5px] before:content-[''] lg:size-8 lg:before:-inset-1.5",
         className,
       )}
       {...props}
     >
-      <IconX className={small ? "size-3.5" : "size-[22px] lg:size-4"} />
+      <IconX className="size-5 lg:size-4" />
     </button>
   );
 }

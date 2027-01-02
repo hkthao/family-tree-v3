@@ -1,7 +1,7 @@
-import { RowMenu } from "@/components/ui/row-menu";
+import { DividedList } from "@/components/DividedList";
+import { RowMenu, type RowAction } from "@/components/ui/row-menu";
 import { PageGuide } from "@/components/PageGuide";
 import { TabFrame, UnderlineTabs } from "@/components/ui/underline-tabs";
-import { OpenLinkButton } from "@/components/OpenLinkButton";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
@@ -14,6 +14,7 @@ import { EmptyState } from "@/components/EmptyState";
 import {
   IconCheck,
   IconCopy,
+  IconExternalLink,
   IconLink,
   IconPlus,
   IconTrash,
@@ -22,7 +23,6 @@ import {
 } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { isClanAdmin, useClanContext } from "@/hooks/useClanContext";
@@ -208,7 +208,7 @@ export default function Inlaws() {
             description={t`Nối với dòng họ khác (thông gia, cùng tổ tiên, họ hàng) để tra cứu 2 chiều.`}
           />
         ) : (
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+          <DividedList as="ul" className="border shadow-sm [&>*+*]:before:left-3">
             {confirmed.map((l) => (
               <ConfirmedRow
                 key={l.id}
@@ -227,7 +227,7 @@ export default function Inlaws() {
                 revoking={revokeM.isPending}
               />
             ))}
-          </ul>
+          </DividedList>
         ))}
 
       {tab === "pending" && !isLoading && pendingTotal === 0 && (
@@ -249,7 +249,7 @@ export default function Inlaws() {
           <h3 className="text-sm font-medium text-primary">
             <Trans>Đề nghị đến với bạn ({pendingIncoming.length})</Trans>
           </h3>
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+          <DividedList as="ul" className="border shadow-sm [&>*+*]:before:left-3">
             {pendingIncoming.map((l) => (
               <IncomingPendingRow
                 key={l.id}
@@ -274,7 +274,7 @@ export default function Inlaws() {
                 busy={acceptM.isPending || rejectM.isPending}
               />
             ))}
-          </ul>
+          </DividedList>
         </section>
       )}
 
@@ -283,7 +283,7 @@ export default function Inlaws() {
           <h3 className="text-sm font-medium text-muted-foreground">
             <Trans>Đề nghị tôi đã gửi ({pendingOutgoing.length})</Trans>
           </h3>
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
+          <DividedList as="ul" className="border shadow-sm [&>*+*]:before:left-3">
             {pendingOutgoing.map((l) => (
               <PendingRow
                 key={l.id}
@@ -301,7 +301,7 @@ export default function Inlaws() {
                 canceling={cancelM.isPending}
               />
             ))}
-          </ul>
+          </DividedList>
         </section>
       )}
 
@@ -377,12 +377,12 @@ function ConfirmedRow({
             {linkTypeFromSide(link.link_type, link.clan_a_id === clanId)}
           </span>
         </p>
-        <p className="font-medium">
+        <p className="line-clamp-2 break-words font-medium">
           {localPerson?.full_name ?? "—"}{" "}
           <span className="text-muted-foreground">↔</span>{" "}
           {peek?.full_name ?? t`(người bên kia)`}
         </p>
-        <p className="text-xs text-muted-foreground mt-0.5">
+        <p className="mt-0.5 break-words text-xs text-muted-foreground">
           {peek ? <PeekMeta peek={peek} /> : t`Đang tải…`}
         </p>
       </div>
@@ -477,8 +477,8 @@ function IncomingPendingRow({
   return (
     <li className="flex items-start gap-2 p-3">
       <div className="text-sm min-w-0 flex-1 space-y-1">
-        <p>
-          <span className="text-muted-foreground">Từ </span>
+        <p className="break-words text-muted-foreground">
+          <span>Từ </span>
           <span className="font-semibold">{preview?.clan_a_name ?? "…"}</span>
           {link.link_type !== "same_person" && (
             <span className="ml-2 inline-flex rounded-full border border-primary/30 bg-primary/5 px-2 py-0.5 text-xs font-medium text-primary">
@@ -486,7 +486,7 @@ function IncomingPendingRow({
             </span>
           )}
         </p>
-        <p>
+        <p className="line-clamp-2 break-words">
           <span className="text-muted-foreground">Người bên họ: </span>
           <span className="font-medium">{preview?.person_a_name ?? "…"}</span>
           {preview && (
@@ -496,12 +496,12 @@ function IncomingPendingRow({
             </span>
           )}
         </p>
-        <p>
+        <p className="line-clamp-2 break-words">
           <span className="text-muted-foreground">Đề nghị nối với: </span>
           <span className="font-medium">{localPerson?.full_name ?? "…"}</span>
         </p>
         {preview?.note && (
-          <p className="text-xs text-muted-foreground italic">
+          <p className="break-words text-xs italic text-muted-foreground">
             "{preview.note}"
           </p>
         )}
@@ -557,20 +557,30 @@ function PendingRow({
     }
   }
 
+  const actions: RowAction[] = [
+    { label: t`Huỷ đề nghị`, icon: <IconTrash />, onSelect: onCancel, disabled: canceling },
+  ];
+  if (link.invite_token) {
+    actions.unshift(
+      { label: copied ? t`Đã chép` : t`Chép link`, icon: copied ? <IconCheck /> : <IconCopy />, onSelect: copy },
+      { label: t`Mở link`, icon: <IconExternalLink />, href: confirmUrl },
+    );
+  }
+
   return (
-    <li className="p-3 space-y-3">
-      <div className="text-sm min-w-0">
-        <p className="font-medium">{localPerson?.full_name ?? "—"}</p>
-        {link.person_b_name_hint && (
-          <p className="text-xs text-muted-foreground mt-0.5">
-            <Trans>Gợi ý người bên kia: {link.person_b_name_hint}</Trans>
-          </p>
-        )}
-        {link.note && (
-          <p className="text-xs text-muted-foreground mt-0.5">
-            <Trans>Ghi chú: {link.note}</Trans>
-          </p>
-        )}
+    <li className="p-3 space-y-2">
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1 text-sm">
+          <p className="line-clamp-2 break-words font-medium">{localPerson?.full_name ?? "—"}</p>
+          {(link.person_b_name_hint || link.note) && (
+            <p className="mt-0.5 truncate text-xs text-muted-foreground">
+              {link.person_b_name_hint && <Trans>Gợi ý người bên kia: {link.person_b_name_hint}</Trans>}
+              {link.person_b_name_hint && link.note && " · "}
+              {link.note && <Trans>Ghi chú: {link.note}</Trans>}
+            </p>
+          )}
+        </div>
+        <RowMenu actions={actions} />
       </div>
 
       {link.invite_token ? (
@@ -578,30 +588,11 @@ function PendingRow({
           readOnly
           icon={<IconLink />}
           value={confirmUrl}
-          className="font-mono pr-[88px]"
+          className="font-mono"
           onFocus={(e) => e.currentTarget.select()}
-          action={
-            <span className="flex items-center">
-              <Button
-                size="icon-sm"
-                type="button"
-                variant="ghost"
-                onClick={copy}
-                aria-label={copied ? t`Đã chép` : t`Chép link`}
-                title={copied ? t`Đã chép` : t`Chép link`}
-              >
-                {copied ? (
-                  <IconCheck className="h-4 w-4" />
-                ) : (
-                  <IconCopy className="h-4 w-4" />
-                )}
-              </Button>
-              <OpenLinkButton url={confirmUrl} variant="ghost" />
-            </span>
-          }
         />
       ) : (
-        <p className="text-xs text-muted-foreground">
+        <p className="truncate text-xs text-muted-foreground">
           <Trans>
             <Trans>
               <Trans>
@@ -612,19 +603,6 @@ function PendingRow({
           </Trans>
         </p>
       )}
-
-      <div className="flex gap-2 flex-wrap">
-        <Button
-          size="sm"
-          variant="destructive-outline"
-          className="flex-1 sm:flex-none"
-          onClick={onCancel}
-          disabled={canceling}
-        >
-          <IconTrash className="h-4 w-4 mr-1.5" />
-          {t`Huỷ đề nghị`}
-        </Button>
-      </div>
     </li>
   );
 }

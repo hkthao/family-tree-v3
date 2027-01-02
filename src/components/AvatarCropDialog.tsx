@@ -1,7 +1,8 @@
+import { CloseButton } from "@/components/ui/sheet-parts";
 import { t } from "@lingui/core/macro";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
-import { IconCheck, IconUndo, IconX } from "@/components/icons";
+import { IconCheck, IconUndo } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { PopupActions, PopupFrame } from "@/components/PopupFrame";
 import { lockBodyScroll } from "@/lib/scrollLock";
@@ -189,7 +190,7 @@ export function AvatarCropDialog({
   return (
     <PopupFrame
       asChild
-      className="fixed inset-0 m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-none text-left lg:w-[448px] overflow-y-auto px-4 pb-4 pt-[18px] shadow-[0_12px_36px_rgba(0,0,0,.3)] backdrop:bg-black/[.45] dark:border dark:border-[#60534D]"
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-32px)] w-[calc(100%-2*var(--gutter))] max-w-none text-left lg:w-[448px] overflow-y-auto px-4 pb-4 pt-[18px] shadow-[0_12px_36px_rgba(0,0,0,.3)] backdrop:bg-black/[.45] dark:border dark:border-[#60534D]"
     >
       <dialog
         ref={dialogRef}
@@ -204,9 +205,12 @@ export function AvatarCropDialog({
           if (!busy) onCancel();
         }}
       >
-        <h2 id={`${id}-title`} className="font-serif text-[21px] font-bold leading-[1.3]">
-          {t`Căn ảnh đại diện`}
-        </h2>
+        <div className="flex items-start justify-between gap-2">
+          <h2 id={`${id}-title`} className="font-serif text-[21px] font-bold leading-[1.3]">
+            {t`Căn ảnh đại diện`}
+          </h2>
+          <CloseButton onClick={onCancel} disabled={busy} />
+        </div>
         <p id={`${id}-description`} className="mt-1 text-[15px] leading-[1.45] text-muted-foreground">
           {t`Kéo để dời ảnh, kéo thanh trượt để phóng to / thu nhỏ. Ảnh được cắt vuông 512×512, như ảnh đại diện Facebook.`}
         </p>
@@ -295,7 +299,6 @@ export function AvatarCropDialog({
         </Button>
         <PopupActions stacked className="mt-3">
           <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>
-            <IconX className="size-5" />
             {t`Huỷ`}
           </Button>
           <Button type="button" onClick={confirm} disabled={!img || busy}>

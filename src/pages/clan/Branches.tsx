@@ -224,7 +224,7 @@ export default function Branches() {
       {filtered.length > 0 && (
         <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
           {paging.paged.map((b) => (
-            <ListItemRow key={b.id} onClick={() => setPanel({ mode: "view", branch: b })} tapClassName="flex w-full min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left" label={t`Thao tác với ${b.name}`} actions={canEdit ? [
+            <ListItemRow key={b.id} multiline onClick={() => setPanel({ mode: "view", branch: b })} tapClassName="flex w-full min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left" label={t`Thao tác với ${b.name}`} actions={canEdit ? [
               { label: t`Sửa`, icon: <IconPencil />, onSelect: () => setPanel({ mode: "edit", branch: b }) },
               { label: t`Xoá`, icon: <IconTrash />, disabled: delM.isPending, onSelect: () => askDelete(b) },
             ] : undefined}>

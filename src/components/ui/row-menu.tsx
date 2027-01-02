@@ -1,6 +1,6 @@
 import { MORE_BUTTON } from "@/components/ui/moreButton";
 import { t } from "@lingui/core/macro";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 import { IconMore } from "@/components/icons";
@@ -43,6 +43,21 @@ export function RowMenu({ label = t`Thao tác`, actions }: { label?: string; act
     };
   }, [pos]);
 
+  // Bàn phím và trình đọc màn hình: mở ra là đứng ở mục đầu, mũi tên chuyển mục.
+  useEffect(() => { if (pos) items()[0]?.focus({ preventScroll: true }); }, [pos]);
+  const items = () => [...(menu.current?.querySelectorAll<HTMLElement>('[role="menuitem"]:not(:disabled)') ?? [])];
+  const move = (e: ReactKeyboardEvent) => {
+    // Chặn nổi lên: không thì ngăn kéo bên ngoài đóng theo.
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setPos(null); button.current?.focus(); return; }
+    if (e.key === "Tab") { e.preventDefault(); setPos(null); button.current?.focus(); return; }
+    const all = items();
+    const at = all.indexOf(document.activeElement as HTMLElement);
+    const to = e.key === "ArrowDown" ? at + 1 : e.key === "ArrowUp" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : null;
+    if (to === null || !all.length) return;
+    e.preventDefault();
+    all[(to + all.length) % all.length].focus();
+  };
+
   const toggle = () => {
     const r = button.current!.getBoundingClientRect();
     // Gần đáy màn hình thì mở lên trên.
@@ -58,11 +73,11 @@ export function RowMenu({ label = t`Thao tác`, actions }: { label?: string; act
         <IconMore className="size-[18px]" />
       </button>
       {pos && createPortal(
-        <div ref={menu} role="menu" aria-label={label} style={pos} className="fixed z-[300] min-w-52 rounded-xl border bg-card p-1 shadow-lg">
+        <div ref={menu} onKeyDown={move} role="menu" aria-label={label} style={pos} className="fixed z-[300] min-w-52 rounded-xl border bg-card p-1 shadow-lg">
           {actions.map((a) => a.href ? (
-            <a key={a.label} role="menuitem" className={ITEM} href={a.href} target="_blank" rel="noopener noreferrer" onClick={() => setPos(null)}>{a.icon}{a.label}</a>
+            <a key={a.label} role="menuitem" className={ITEM} href={a.href} target="_blank" rel="noopener noreferrer" onClick={() => { setPos(null); button.current?.focus({ preventScroll: true }); }}>{a.icon}{a.label}</a>
           ) : (
-            <button key={a.label} type="button" role="menuitem" disabled={a.disabled} data-testid={a.testId} className={`${ITEM} disabled:opacity-50`} onClick={() => { setPos(null); a.onSelect?.(); }}>{a.icon}{a.label}</button>
+            <button key={a.label} type="button" role="menuitem" disabled={a.disabled} data-testid={a.testId} className={`${ITEM} disabled:opacity-50`} onClick={() => { setPos(null); button.current?.focus({ preventScroll: true }); a.onSelect?.(); }}>{a.icon}{a.label}</button>
           ))}
         </div>,
         document.body,

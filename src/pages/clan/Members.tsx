@@ -414,7 +414,7 @@ function MemberRow({
   const role = ROLE_STYLE[m.role];
   const RoleIcon = role.icon;
   return (
-    <ListItemRow onClick={onOpen} tapClassName="gap-3 px-3.5 py-2.5" label={t`Thao tác với ${m.display_name ?? t`thành viên`}`} actions={actions}>
+    <ListItemRow onClick={onOpen} multiline tapClassName="gap-3 px-3.5 py-2.5" label={t`Thao tác với ${m.display_name ?? t`thành viên`}`} actions={actions}>
         <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary"><IconUser className="size-[22px]" /></span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">

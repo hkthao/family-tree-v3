@@ -286,7 +286,7 @@ function AnnouncementRow({ row, onOpen, onEdit, onDelete }: { row: Announcement;
   const status = statusOf(row);
   const level = ANNOUNCEMENT_LEVELS.find((l) => l.value === row.level)?.label ?? row.level;
   return (
-    <ListItemRow onClick={onOpen} chevron label={t`Thao tác với ${row.title}`} actions={[
+    <ListItemRow onClick={onOpen} multiline chevron label={t`Thao tác với ${row.title}`} actions={[
       { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
       { label: t`Xoá`, icon: <IconTrash />, onSelect: onDelete },
     ]} tapClassName={ADMIN_ROW_CLASS}>

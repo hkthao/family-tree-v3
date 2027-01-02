@@ -1,5 +1,6 @@
 import { accountDialog } from "@/lib/accountDialog";
 import { SearchInput } from "@/components/SearchInput";
+import { useSwipeClose } from "@/hooks/useSwipeClose";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { NewBadge } from "@/components/NewBadge";
 import { useSidebarHidden } from "@/lib/sidebarHidden";
@@ -60,6 +61,8 @@ export function AppDrawer({ open, onClose }: Props) {
   useLayoutEffect(() => {
     drawerRef.current?.toggleAttribute("inert", hidden);
   }, [hidden]);
+
+  useSwipeClose(drawerRef, onClose, modal, "left");
 
   useEffect(() => {
     if (!modal) return;
@@ -142,13 +145,13 @@ export function AppDrawer({ open, onClose }: Props) {
         className={cn(
           // Điện thoại: cao theo khung nhìn thực (100dvh) + chừa vùng an toàn đáy, để mục cuối menu không bị thanh công
           // cụ Safari / thanh home che. Desktop giữ top-0 bottom-0.
-          "fixed bottom-[max(8px,env(safe-area-inset-bottom))] left-[max(16px,env(safe-area-inset-left))] top-[max(8px,env(safe-area-inset-top))] z-40 w-72 max-w-[85vw] overflow-hidden rounded-[28px] outline-none",
+          "fixed bottom-[max(8px,env(safe-area-inset-bottom))] left-[max(var(--gutter),env(safe-area-inset-left))] top-[max(8px,env(safe-area-inset-top))] z-40 w-72 max-w-[85vw] overflow-hidden rounded-[28px] outline-none",
           // Máy tính: thẻ nổi bo tròn, cách mép 8px (bản vẽ). 8px + 280px = 288px, khớp `lg:pl-72` của trang.
           "lg:bottom-2 lg:left-2 lg:top-2 lg:w-[280px] lg:overflow-hidden lg:rounded-[28px] lg:border-0 lg:shadow-[0_4px_20px_rgba(0,0,0,.14)]",
           "bg-background border-r text-base shadow-lg lg:text-sm",
           "flex flex-col",
           "transition-transform duration-200",
-          open ? "translate-x-0" : "-translate-x-[calc(100%+max(16px,env(safe-area-inset-left)))]",
+          open ? "translate-x-0" : "-translate-x-[calc(100%+max(var(--gutter),env(safe-area-inset-left)))]",
           // ≥lg: luôn hiện (không phụ thuộc `open`), trừ khi người dùng ẩn bằng nút ☰ (sidebarHidden).
           sidebarHidden ? "lg:-translate-x-[calc(100%_+_0.5rem)] lg:!shadow-none" : "lg:translate-x-0",
         )}

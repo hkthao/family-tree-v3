@@ -73,7 +73,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <Ctx.Provider value={api}>
       {children}
       <div
-        className="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none"
+        className="fixed top-4 right-[var(--gutter)] z-[60] flex flex-col gap-2 max-w-sm pointer-events-none"
         aria-live="polite"
         aria-atomic="false"
       >

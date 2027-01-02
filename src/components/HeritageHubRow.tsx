@@ -1,3 +1,4 @@
+import { RowLeading } from "@/components/ui/row-leading";
 import type { ReactNode } from "react";
 
 
@@ -27,9 +28,9 @@ export function HeritageHubRow({
   const sub = lines.filter(Boolean);
   return (
     <div className={`flex min-h-[64px] w-full min-w-0 items-center gap-3 px-3 py-2.5 ${className}`}>
-      <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${tones[tone]}`} aria-hidden="true">{icon}</span>
+      <RowLeading multiline={sub.length > 0} className={`grid size-10 shrink-0 place-items-center rounded-xl ${tones[tone]}`} aria-hidden="true">{icon}</RowLeading>
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-medium">{title}</span>
+        <span className="line-clamp-2 break-words font-medium">{title}</span>
         {sub.length > 0 && (
           <span className="block truncate text-sm text-muted-foreground">
             {sub.map((line, index) => <span key={index}>{index > 0 && " · "}{line}</span>)}

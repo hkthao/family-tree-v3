@@ -42,7 +42,7 @@ export function AccountAnnouncementRow({
     },
   });
   return (
-    <ListItemRow onClick={() => { if (unread && !markM.isPending) markM.mutate(); onOpen(); }} chevron tapClassName="account-notice-row min-h-[68px] items-center gap-3 px-3 py-2.5">
+    <ListItemRow multiline onClick={() => { if (unread && !markM.isPending) markM.mutate(); onOpen(); }} chevron tapClassName="account-notice-row min-h-[68px] items-center gap-3 px-3 py-2.5">
         <span className={`account-notice-icon ${LEVEL_CLASS[row.level]}`} aria-hidden="true">
           <Icon className="size-5" />
         </span>

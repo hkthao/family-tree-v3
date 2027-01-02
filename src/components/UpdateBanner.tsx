@@ -22,7 +22,7 @@ export function UpdateBanner() {
   if (!available || dismissed) return null;
 
   return (
-    <PopupFrame className="fixed inset-x-3 bottom-[calc(92px+env(safe-area-inset-bottom))] z-30 rounded-[20px] bg-card p-3.5 shadow-[0_8px_24px_rgba(0,0,0,.22)] lg:inset-x-auto lg:bottom-4 lg:left-1/2 lg:w-[420px] lg:-translate-x-1/2">
+    <PopupFrame className="fixed inset-x-[var(--gutter)] bottom-[calc(92px+env(safe-area-inset-bottom))] z-30 rounded-[20px] bg-card p-3.5 shadow-[0_8px_24px_rgba(0,0,0,.22)] lg:inset-x-auto lg:bottom-4 lg:left-1/2 lg:w-[420px] lg:-translate-x-1/2">
       <p role="status" className="text-[16px] leading-[1.45]">
         {t`Đã có phiên bản mới. Cập nhật để dùng tính năng mới nhất.`}
       </p>

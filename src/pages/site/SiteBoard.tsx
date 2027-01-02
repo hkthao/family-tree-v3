@@ -1,3 +1,4 @@
+import { FilterChips } from "@/components/ui/filter-chips";
 import { t } from "@lingui/core/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -153,29 +154,13 @@ export default function SiteBoard() {
       <RevealHeading as="h1" className="clan-name site-heading text-3xl font-bold md:text-4xl">{t`Bảng tin`}</RevealHeading>
       <Reveal className="mb-6 mt-2 max-w-2xl text-muted-foreground"><p>{t`Chuyện của dòng họ: tin vui, thông báo và những ghi chép do người quản lý họ soạn.`}</p></Reveal>
 
-      <div
-        className="mb-7 flex flex-wrap gap-2"
-        role="tablist"
-        aria-label={t`Lọc bài viết`}
-      >
-        {["", ...POST_TYPES].map((x) => (
-          <button
-            key={x || "all"}
-            type="button"
-            role="tab"
-            aria-selected={type === x}
-            onClick={() => setParam({ type: x || null, page: null })}
-            className={cn(
-              "min-h-11 rounded-full border px-4 text-sm font-medium",
-              type === x
-                ? "border-primary bg-primary text-primary-foreground"
-                : "bg-card hover:border-primary",
-            )}
-          >
-            {x ? postTypeLabel(x) : t`Tất cả`}
-          </button>
-        ))}
-      </div>
+      <FilterChips
+        className="mb-7"
+        label={t`Lọc bài viết`}
+        value={type}
+        onChange={(x) => setParam({ type: x || null, page: null })}
+        options={["", ...POST_TYPES].map((x) => ({ value: x, label: x ? postTypeLabel(x) : t`Tất cả` }))}
+      />
 
       {isLoading && (
         <p className="py-12 text-center text-muted-foreground">{t`Đang tải…`}</p>

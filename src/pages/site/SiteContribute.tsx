@@ -1,10 +1,10 @@
+import { FilterChips } from "@/components/ui/filter-chips";
 import { t } from "@lingui/core/macro";
 import type { ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import { CommunitySharePanel, CommunityStatsLine } from "@/components/community/CommunitySharePanel";
 import { IconCamera, IconPencil, IconScroll } from "@/components/icons";
-import { cn } from "@/lib/utils";
 
 import { useSite } from "./siteContext";
 
@@ -56,20 +56,13 @@ export default function SiteContribute() {
 
       <div className="container max-w-6xl py-10">
         {hasQuestions && (
-          <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label={t`Cùng góp`}>
-            {(["gop", "hoi"] as const).map((m) => (
-              <button
-                key={m}
-                type="button"
-                role="tab"
-                aria-selected={mode === m}
-                onClick={() => setMode(m)}
-                className={cn("min-h-11 rounded-full border px-4 text-sm font-medium", mode === m ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary")}
-              >
-                {m === "gop" ? t`Cùng góp` : t`Hỏi & trả lời`}
-              </button>
-            ))}
-          </div>
+          <FilterChips
+            className="mb-6"
+            label={t`Cùng góp`}
+            value={mode}
+            onChange={setMode}
+            options={[{ value: "gop", label: t`Cùng góp` }, { value: "hoi", label: t`Hỏi & trả lời` }]}
+          />
         )}
         <div className="flex flex-wrap items-start gap-x-10 gap-y-8">
           <div className="min-w-0 flex-[3_1_26rem]">

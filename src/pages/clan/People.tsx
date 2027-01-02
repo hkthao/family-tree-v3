@@ -1,3 +1,4 @@
+import { DividedList } from "@/components/DividedList";
 import { IconHelp } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { FilterGroup } from "@/components/form/FilterGroup";
@@ -678,7 +679,7 @@ function PeopleList({
           />
         )
       ) : viewMode === "list" ? (
-        <ul className="divide-y rounded-xl border bg-card shadow-sm">
+        <DividedList as="ul" inset="icon" className={canEdit ? "border shadow-sm [&>*+*]:before:left-[94px]" : "border shadow-sm"}>
           {data.rows.map((p) => (
             <PersonListRow
               key={p.id}
@@ -703,7 +704,7 @@ function PeopleList({
               onBranch={canEdit ? (person) => { setSelected(new Set([person.id])); setBulkBranch(person.branch_id ?? ""); setBranchOpen(true); } : undefined}
             />
           ))}
-        </ul>
+        </DividedList>
       ) : (
         <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           {data.rows.map((p) => (

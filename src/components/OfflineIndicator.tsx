@@ -88,7 +88,7 @@ export function OfflineIndicator() {
     <div
       role="status"
       aria-live="polite"
-      className="offline-indicator fixed bottom-20 left-4 z-30 rounded-full border bg-card px-3.5 py-2 text-[15px] text-muted-foreground shadow-[0_1px_4px_rgba(0,0,0,.15)] lg:bottom-4 lg:text-[14px]"
+      className="offline-indicator fixed bottom-20 left-[var(--gutter)] z-30 rounded-full border bg-card px-3.5 py-2 text-[15px] text-muted-foreground shadow-[0_1px_4px_rgba(0,0,0,.15)] lg:bottom-4 lg:text-[14px]"
     >
       <span aria-hidden="true">●</span>{" "}
       {t`Đang offline — đọc từ cache`}

@@ -1,3 +1,4 @@
+import { FilterChips } from "@/components/ui/filter-chips";
 import { t } from "@lingui/core/macro";
 import { useCallback, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -90,13 +91,13 @@ export default function SiteEvents() {
           {t`Danh sách`}
         </Button>
       </div>
-      <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label={t`Lọc theo loại sự kiện`}>
-        {["", "anniversary", "birthday", "festival", "tomb_visit", "custom"].map((value) => (
-          <button key={value || "all"} type="button" aria-pressed={kind === value} onClick={() => { const next = new URLSearchParams(sp); value ? next.set("kind", value) : next.delete("kind"); next.delete("page"); setSp(next, { replace: true }); }} className={`min-h-11 rounded-full border px-3 text-sm font-medium ${kind === value ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:border-primary"}`}>
-            {value ? kindLabel(value as UpcomingEvent["kind"]) : t`Tất cả`}
-          </button>
-        ))}
-      </div>
+      <FilterChips
+        className="mb-5"
+        label={t`Lọc theo loại sự kiện`}
+        value={kind}
+        onChange={(value) => { const next = new URLSearchParams(sp); value ? next.set("kind", value) : next.delete("kind"); next.delete("page"); setSp(next, { replace: true }); }}
+        options={["", "anniversary", "birthday", "festival", "tomb_visit", "custom"].map((value) => ({ value, label: value ? kindLabel(value as UpcomingEvent["kind"]) : t`Tất cả` }))}
+      />
       {view === "calendar" ? (
         // Lịch tự có khung (thanh tháng + lưới ô): không bọc thêm card để khỏi lồng nhiều lớp viền.
         <div>

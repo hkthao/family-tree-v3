@@ -1,3 +1,4 @@
+import { Chip } from "@/components/ui/filter-chips";
 import type { ReactNode } from "react";
 import { IconSun, IconCompass, IconStar, IconMoon, IconAlertTriangle } from "@/components/icons";
 import { CheckRow } from "@/components/form/CheckRow";
@@ -87,20 +88,9 @@ export function AlmanacDisplayToggles({
       {ALMANAC_PREF_ITEMS.map((it) => {
         const on = prefs[it.key];
         return (
-          <button
-            key={it.key}
-            type="button"
-            onClick={() => toggle(it.key)}
-            aria-pressed={on}
-            className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-              on
-                ? "border-primary bg-primary text-primary-foreground"
-                : "bg-card text-muted-foreground hover:bg-hover"
-            }`}
-          >
-            {on ? "✓ " : ""}
+          <Chip key={it.key} pressed={on} onClick={() => toggle(it.key)}>
             {it.label}
-          </button>
+          </Chip>
         );
       })}
     </div>

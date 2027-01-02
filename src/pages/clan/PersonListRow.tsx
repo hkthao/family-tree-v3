@@ -57,7 +57,7 @@ export function PersonListRow({
   const generation = displayGen(person.generation, genOffset);
   const hasActions = canCopy || showKhoe || onInvite || onDelete;
   const relations = [father && `${t`Cha:`} ${father}`, mother && `${t`Mẹ:`} ${mother}`, spouses.length > 0 && `${person.gender === "M" ? t`Vợ:` : t`Chồng:`} ${spouses.join(", ")}`].filter(Boolean).join(" · ");
-  return <li className={`relative border-b border-border/70 first:rounded-t-[inherit] last:rounded-b-[inherit] last:border-b-0 ${selected ? "bg-primary/10" : "hover:bg-hover"}`}>
+  return <li className={`relative first:rounded-t-[inherit] last:rounded-b-[inherit] ${selected ? "bg-primary/10" : "hover:bg-hover"}`}>
     <div className="flex min-w-0 items-start gap-2 lg:items-center">
       {selectable && <label className="flex min-h-11 shrink-0 items-center pl-3"><CheckControl type="checkbox" checked={!!selected} onChange={onToggleSelect} aria-label={t`Chọn ${person.full_name}`} /></label>}
       <PanelLink to={`/clans/${clanId}/people/${person.id}`} panel="person-view" panelParams={{ pid: person.id }} data-testid="person-row"
@@ -66,14 +66,14 @@ export function PersonListRow({
         <div className="min-w-0 flex-1 lg:flex lg:items-center lg:gap-4">
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 lg:flex-nowrap">
-              <p className="min-w-0 truncate whitespace-nowrap font-semibold leading-tight">{person.full_name}</p>
+              <p className="min-w-0 line-clamp-2 break-words font-semibold leading-tight">{person.full_name}</p>
               {generation !== null && <span className="whitespace-nowrap rounded bg-primary px-1.5 text-xs font-semibold text-primary-foreground">{t`Đời ${generation}`}</span>}
               <span className="whitespace-nowrap text-sm">{life}</span>
               {person.is_root && <Chip tone="rose">{rootRoleText()}</Chip>}
               {person.role && <PersonRoleChip role={person.role} />}
             </div>
-            {relations && <p title={relations} className="mt-0.5 min-w-0 truncate text-sm text-muted-foreground lg:hidden">{relations}</p>}
-            {relations && <p title={relations} className="hidden min-w-0 truncate text-xs leading-tight text-muted-foreground lg:block">{relations}</p>}
+            {relations && <p title={relations} className="mt-0.5 min-w-0 line-clamp-2 text-sm text-muted-foreground lg:hidden">{relations}</p>}
+            {relations && <p title={relations} className="hidden min-w-0 text-xs leading-tight text-muted-foreground lg:line-clamp-2">{relations}</p>}
           </div>
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             {showPending && community?.pending ? <Chip tone="warning" icon={<IconClock />}>{t`${community.pending} chờ duyệt`}</Chip> : null}

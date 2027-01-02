@@ -238,7 +238,7 @@ function UserRow({
   const registered = formatDate(profile.created_at);
   const name = profile.display_name ?? profile.email ?? profile.id;
   return (
-    <ListItemRow onClick={onOpen} chevron label={t`Thao tác với ${name}`} actions={[
+    <ListItemRow onClick={onOpen} multiline={!!profile.email && profile.email !== name} chevron label={t`Thao tác với ${name}`} actions={[
       { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
       ...(!isSelf ? [{ label: t`Xoá`, icon: <IconTrash />, onSelect: onDelete }] : []),
     ]} tapClassName={ADMIN_ROW_CLASS}>

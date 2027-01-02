@@ -1,3 +1,4 @@
+import { CheckMark } from "@/components/ui/check-control";
 import { ActionRow } from "@/components/form/ActionRow";
 import { useHubEmbedded } from "@/components/hubEmbed";
 import { CheckRow } from "@/components/form/CheckRow";
@@ -13,7 +14,6 @@ import { type ReactNode, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import {
-  IconCheck,
   IconCalendar,
   IconGrave,
   IconMoon,
@@ -477,7 +477,7 @@ function LunarFestivalsQuickAdd({
         return (
           <ActionRow
             key={f.title}
-            icon={added ? <IconCheck /> : <IconPlus />}
+            icon={added ? <CheckMark checked className="mt-0.5 size-5 [--check-tick-width:9px] [--check-tick-height:6px]" /> : <IconPlus />}
             label={f.title}
             note={t`${f.lunar_day}/${f.lunar_month} âm lịch`}
             disabled={added || add.isPending}

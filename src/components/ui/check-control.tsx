@@ -18,6 +18,10 @@ export const CheckControl = React.forwardRef<HTMLInputElement, CheckControlProps
 );
 CheckControl.displayName = "CheckControl";
 
+export function CheckMark({ checked, className }: { checked: boolean; className?: string }) {
+  return <span aria-hidden="true" data-checked={checked} className={cn("check-mark", className)} />;
+}
+
 export function CheckRow({
   children,
   className,

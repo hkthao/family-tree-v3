@@ -11,7 +11,7 @@ export function SelectionBar({ count, total, onSelectAll, onClear, onBranch, onD
     document.documentElement.classList.add("selection-bar-active");
     return () => document.documentElement.classList.remove("selection-bar-active");
   }, []);
-  return <div className="fixed inset-x-3 bottom-3 z-40 rounded-[22px] border bg-card px-3 py-2.5 shadow-xl lg:bottom-5 lg:left-1/2 lg:right-auto lg:flex lg:-translate-x-1/2 lg:items-center lg:gap-2 lg:rounded-full lg:px-4 lg:py-2">
+  return <div className="fixed inset-x-[var(--gutter)] bottom-3 z-40 rounded-[22px] border bg-card px-3 py-2.5 shadow-xl lg:bottom-5 lg:left-1/2 lg:right-auto lg:flex lg:-translate-x-1/2 lg:items-center lg:gap-2 lg:rounded-full lg:px-4 lg:py-2">
     <div className="relative flex min-h-9 items-center gap-2 whitespace-nowrap pr-9 lg:contents">
       <span className="mr-auto font-semibold lg:order-1">{progress || t`Đã chọn ${count} / ${total}`}</span>
       <Button type="button" variant="ghost" className="min-h-11 whitespace-nowrap rounded-full px-2 text-primary lg:order-2 lg:h-11 lg:min-h-11 lg:w-32 lg:justify-center" onClick={onSelectAll} disabled={deleting}>{t`Tất cả ${total}`}</Button>

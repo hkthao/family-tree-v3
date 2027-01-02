@@ -14,7 +14,7 @@ import { FieldRow } from "@/components/form/FieldRow";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { type AlmanacPrefs, useAlmanacPrefs } from "@/components/AlmanacDisplayToggles";
-import { IconArrowLeft, IconArrowRight, IconBuildings, IconCalendar, IconFlame, IconGrave, IconHelp, IconHome, IconMapPin, IconScroll, IconUsers, IconWallet } from "@/components/icons";
+import { IconArrowLeft, IconArrowRight, IconBuildings, IconCalendar, IconLotus, IconGrave, IconHelp, IconHome, IconMapPin, IconScroll, IconUsers, IconWallet } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { ACTIVITIES, type ActivityKey, type DayInfo, findGoodDays } from "@/lib/almanac";
 
@@ -41,7 +41,7 @@ const ACTIVITY_ICON: Record<
   "khai-truong": IconWallet,
   "xuat-hanh": IconMapPin,
   "an-tang": IconGrave,
-  "cung-le": IconFlame,
+  "cung-le": IconLotus,
   "ky-ket": IconScroll,
 };
 

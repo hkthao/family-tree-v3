@@ -106,6 +106,7 @@ export function BoardPostRow({
 
   return (
     <ListItemRow
+      multiline
       className={isHidden ? "opacity-60" : undefined}
       to={`/clans/${clanId}/board/${post.id}`}
       panel="board-view"

@@ -18,6 +18,7 @@ export function ListItemRow({
   panelParams,
   as: Tag = "li",
   chevron = false,
+  multiline = false,
   className,
   tapClassName,
 }: {
@@ -32,11 +33,13 @@ export function ListItemRow({
   as?: "li" | "div";
   /** Add the standard phone and tablet trailing chevron. */
   chevron?: boolean;
+  /** Align a leading icon with the title when the row has secondary text. */
+  multiline?: boolean;
   className?: string;
   tapClassName?: string;
 }) {
   const tappable = !!(onClick || to || href);
-  const tapClass = cn("flex w-full min-w-0 flex-1 items-center text-left", tapClassName);
+  const tapClass = cn("flex w-full min-w-0 flex-1 items-center text-left", multiline && "[&>:first-child]:self-start", tapClassName);
   const content = (
     <>
       {children}
@@ -51,7 +54,7 @@ export function ListItemRow({
         : to && panel ? <PanelLink to={to} panel={panel} panelParams={panelParams} onClick={onClick} className={tapClass}>{content}</PanelLink>
           : to ? <Link to={to} onClick={onClick} className={tapClass}>{content}</Link>
             : href ? <a href={href} onClick={onClick} className={tapClass}>{content}</a>
-              : <div className={cn("min-w-0 flex-1", tapClassName)}>{children}</div>}
+              : <div className={cn("min-w-0 flex-1", multiline && "flex items-center [&>:first-child]:self-start", tapClassName)}>{children}</div>}
       {!!actions?.length && <div className="shrink-0 pr-2"><RowMenu label={label} actions={actions} /></div>}
     </Tag>
   );

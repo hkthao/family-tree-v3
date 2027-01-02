@@ -666,7 +666,7 @@ describe("các trang danh sách", () => {
     renderAt("/share/tok/di-san");
     const card = await screen.findByRole("link", { name: /Đền Thiên Trường/ });
     expect(card).toHaveAttribute("href", "/share/tok/di-san/h1");
-    fireEvent.click(screen.getByRole("tab", { name: "Tục lệ / gia phong" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tục lệ / gia phong" }));
     await waitFor(() =>
       expect(fetchSiteHeritage).toHaveBeenLastCalledWith(
         { token: "tok" },
@@ -854,7 +854,7 @@ describe("Cùng góp", () => {
     fetchShareView.mockResolvedValue(withQuestions());
     renderAt("/share/tok/cung-gop");
     expect(await screen.findByTestId("gop")).toHaveTextContent("GOP:gop:-:-");
-    fireEvent.click(screen.getByRole("tab", { name: "Hỏi & trả lời" }));
+    fireEvent.click(screen.getByRole("button", { name: "Hỏi & trả lời" }));
     await waitFor(() =>
       expect(screen.getByTestId("gop")).toHaveTextContent("GOP:hoi"),
     );

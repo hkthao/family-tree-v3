@@ -213,7 +213,7 @@ function ClanRow({
     .filter(Boolean)
     .join(" · ");
   return (
-    <ListItemRow onClick={onOpen} chevron label={t`Thao tác với ${clan.name}`} actions={[
+    <ListItemRow onClick={onOpen} multiline chevron label={t`Thao tác với ${clan.name}`} actions={[
       { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
     ]} tapClassName={ADMIN_ROW_CLASS}>
         <AdminRowContent

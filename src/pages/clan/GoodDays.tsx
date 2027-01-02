@@ -27,7 +27,7 @@ import { IconChevronRight,
   IconArrowRight,
   IconCake,
   IconCalendar,
-  IconFlame,
+  IconLotus,
   IconGrave,
   IconLantern,
   IconPin,
@@ -587,7 +587,7 @@ const EVENT_KIND_ICON: Record<
   (p: { className?: string }) => JSX.Element
 > = {
   birthday: IconCake,
-  anniversary: IconFlame,
+  anniversary: IconLotus,
   tomb_visit: IconGrave,
   custom: IconPin,
   festival: IconLantern,

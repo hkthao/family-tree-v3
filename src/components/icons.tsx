@@ -67,7 +67,15 @@ export function IconPlus(p: IconProps) {
   );
 }
 
-// Ngọn lửa (nén nhang/nến) — dùng cho cúng lễ, cầu phúc.
+export function IconLotus(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path d="M12 19c-3-2.5-4-5-4-7 0-3 2-6 4-8 2 2 4 5 4 8 0 2-1 4.5-4 7Z" />
+      <path d="M8 12a12 12 0 0 0-6-3c0 6 4 10 10 10s10-4 10-10a12 12 0 0 0-6 3" />
+    </Svg>
+  );
+}
+
 export function IconFlame(p: IconProps) {
   return (
     <Svg {...p}>

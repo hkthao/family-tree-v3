@@ -78,7 +78,6 @@ export function NextStepCard({
         </span>
       </Link>
       <CloseButton
-        small
         label={t`Để sau`}
         title={t`Để sau`}
         onClick={() => {

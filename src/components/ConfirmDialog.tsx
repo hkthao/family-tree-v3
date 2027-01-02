@@ -1,3 +1,4 @@
+import { DIALOG_ENTER, DIALOG_EXIT, useDialogExit } from "@/hooks/useDialogExit";
 import { t } from "@lingui/core/macro";
 import {
   createContext,
@@ -24,6 +25,8 @@ const Ctx = createContext<((opts: ConfirmOptions) => Promise<boolean>) | null>(
 );
 
 interface Pending {
+  /** Mỗi lần hỏi một số mới: hộp mở lại khi đang mờ dần vẫn đặt focus lại. */
+  id?: number;
   opts: ConfirmOptions;
   resolve: Resolver;
 }
@@ -44,6 +47,9 @@ export function ConfirmDialogProvider({
   children: React.ReactNode;
 }) {
   const [pending, setPending] = useState<Pending | null>(null);
+  const active = useRef<Pending | null>(null);
+  const seq = useRef(0);
+  const { content, exiting } = useDialogExit(pending);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const titleId = useId();
@@ -53,15 +59,18 @@ export function ConfirmDialogProvider({
   const confirm = useCallback((opts: ConfirmOptions) => {
     returnFocus.current = document.activeElement as HTMLElement | null;
     return new Promise<boolean>((resolve) => {
-      setPending({ opts, resolve });
+      active.current?.resolve(false);
+      active.current = { opts, resolve, id: ++seq.current };
+      setPending(active.current);
     });
   }, []);
 
   const close = useCallback((ok: boolean) => {
-    setPending((p) => {
-      p?.resolve(ok);
-      return null;
-    });
+    const current = active.current;
+    if (!current) return;
+    active.current = null;
+    setPending(null);
+    current.resolve(ok);
   }, []);
 
   // ESC / Back huỷ · Enter theo nút đang được chọn · Tab bị giữ trong hộp thoại (focus-trap) ·
@@ -110,27 +119,30 @@ export function ConfirmDialogProvider({
   return (
     <Ctx.Provider value={confirm}>
       {children}
-      {pending && (
+      {content && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/40 animate-in fade-in"
-          data-confirm-dialog
+          className={`fixed inset-0 z-[60] flex items-center justify-center px-[var(--gutter)] py-4 bg-black/40 ${exiting ? DIALOG_EXIT : DIALOG_ENTER}`}
+          aria-hidden={exiting || undefined}
+          {...(exiting ? { inert: "" } : {})}
+          data-confirm-dialog={exiting ? undefined : true}
           onClick={() => close(false)}
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
         >
           <div
+            key={content.id}
             ref={dialogRef}
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[28px] bg-card px-[18px] pb-3.5 pt-[18px] shadow-[0_12px_36px_rgba(0,0,0,.24)]"
           >
             <div>
               <h2 id={titleId} className="break-words font-serif text-[16px] font-bold leading-[1.4] tracking-[-.01em] sm:text-[17px] sm:tracking-normal text-foreground">
-                {pending.opts.title}
+                {content.opts.title}
               </h2>
-              {pending.opts.description && (
+              {content.opts.description && (
                 <p className="mt-2.5 whitespace-pre-line text-pretty text-[17px] leading-[1.45] text-muted-foreground">
-                  {pending.opts.description}
+                  {content.opts.description}
                 </p>
               )}
             </div>
@@ -141,19 +153,19 @@ export function ConfirmDialogProvider({
                 className="min-h-[44px] min-w-24 px-[18px] text-[15px] lg:min-h-[44px]"
                 variant="outline"
                 onClick={() => close(false)}
-                autoFocus={pending.opts.destructive}
+                autoFocus={content.opts.destructive}
               >
-                {pending.opts.cancelLabel ?? t`Huỷ`}
+                {content.opts.cancelLabel ?? t`Huỷ`}
               </Button>
               <Button
                 size="sm"
                 className="min-h-[44px] min-w-24 px-[18px] text-[15px] lg:min-h-[44px]"
                 data-testid="confirm-dialog-confirm"
-                variant={pending.opts.destructive ? "destructive" : "default"}
+                variant={content.opts.destructive ? "destructive" : "default"}
                 onClick={() => close(true)}
-                autoFocus={!pending.opts.destructive}
+                autoFocus={!content.opts.destructive}
               >
-                {pending.opts.confirmLabel ?? t`Đồng ý`}
+                {content.opts.confirmLabel ?? t`Đồng ý`}
               </Button>
             </div>
           </div>

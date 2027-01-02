@@ -327,7 +327,7 @@ export function GlobalSearch({
       {!hideTrigger && trigger}
       {createPortal(
         <div
-          className="fixed inset-x-0 top-0 z-50 flex h-[100dvh] items-start justify-center bg-black/40 px-4 pt-[calc(62px+env(safe-area-inset-top))] lg:pt-24"
+          className="fixed inset-x-0 top-0 z-50 flex h-[100dvh] items-start justify-center bg-black/40 px-[var(--gutter)] pt-[calc(62px+env(safe-area-inset-top))] lg:pt-24"
           onClick={() => setOpen(false)}
         >
           <section

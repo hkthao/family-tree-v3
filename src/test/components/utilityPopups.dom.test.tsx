@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { AvatarCropDialog } from "@/components/AvatarCropDialog";
-import { ConfirmDialogProvider } from "@/components/ConfirmDialog";
+import { ConfirmDialogProvider, useConfirm } from "@/components/ConfirmDialog";
 import { QrCodeModal } from "@/components/QrCodeModal";
 import { UpdateBanner } from "@/components/UpdateBanner";
 import { applyPendingUpdate, subscribeUpdateAvailable } from "@/lib/pwa";
@@ -69,7 +69,7 @@ it.each([
   await screen.findByRole("button", { name: "Tải PDF danh thiếp" });
 });
 
-it("hộp căn ảnh giữ thao tác huỷ và dùng ảnh gốc", ({ onTestFinished }) => {
+it("hộp căn ảnh có nút đóng chung và giữ thao tác huỷ, dùng ảnh gốc", ({ onTestFinished }) => {
   // jsdom không có triển khai showModal/close.
   const prototype = HTMLDialogElement.prototype;
   const descriptors = Object.getOwnPropertyDescriptors(prototype);
@@ -104,4 +104,22 @@ it("hộp căn ảnh giữ thao tác huỷ và dùng ảnh gốc", ({ onTestFini
   expect(onUnreadable).toHaveBeenCalledWith(file);
   fireEvent.click(screen.getByRole("button", { name: "Huỷ" }));
   expect(onCancel).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole("button", { name: "Đóng" }));
+  expect(onCancel).toHaveBeenCalledTimes(2);
+});
+
+it("ẩn hộp xác nhận khỏi tương tác trong lúc chạy hiệu ứng đóng", async () => {
+  const resolved = vi.fn();
+  function Trigger() {
+    const confirm = useConfirm();
+    return <button type="button" onClick={() => void confirm({ title: "Xoá ảnh?" }).then(resolved)}>Xoá ảnh</button>;
+  }
+  render(<ConfirmDialogProvider><Trigger /></ConfirmDialogProvider>);
+  fireEvent.click(screen.getByRole("button", { name: "Xoá ảnh" }));
+  const dialog = screen.getByRole("dialog", { name: "Xoá ảnh?" });
+  fireEvent.click(screen.getByRole("button", { name: "Huỷ" }));
+  expect(dialog).toHaveAttribute("inert");
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  await waitFor(() => expect(resolved).toHaveBeenCalledWith(false));
+  await waitFor(() => expect(dialog).not.toBeInTheDocument());
 });

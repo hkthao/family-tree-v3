@@ -295,7 +295,7 @@ function FeedbackRowItem({
     ? (sender?.display_name || sender?.email || t`Người dùng`)
     : t`Khách (chưa đăng nhập)`;
   return (
-    <ListItemRow onClick={onOpen} chevron label={t`Thao tác với góp ý`} actions={[
+    <ListItemRow onClick={onOpen} multiline chevron label={t`Thao tác với góp ý`} actions={[
       { label: t`Sửa`, icon: <IconPencil />, onSelect: onEdit },
     ]} tapClassName={ADMIN_ROW_CLASS}>
         <AdminRowContent

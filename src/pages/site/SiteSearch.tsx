@@ -128,7 +128,7 @@ export function SiteSearch({ pageLabel }: { pageLabel: (p: SitePageKey) => strin
           role="dialog"
           aria-modal="true"
           aria-label={t`Tìm kiếm`}
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-3 pt-[8vh] sm:pt-[12vh]"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-[var(--gutter)] pt-[8vh] sm:pt-[12vh]"
           onClick={() => setOpen(false)}
         >
           <SelectPopup className="flex max-h-[80vh] w-full max-w-xl flex-col" onClick={(e) => e.stopPropagation()}>

@@ -1,3 +1,4 @@
+import { useSwipeClose } from "@/hooks/useSwipeClose";
 import { lockBodyScroll } from "@/lib/scrollLock";
 import { DRAWER_WIDTH, useExitAnimation } from "@/lib/drawerExit";
 import { SheetHeader } from "@/components/ui/sheet-parts";
@@ -134,6 +135,8 @@ export function SidePanel({
     }
     if (canCloseRef.current?.() !== false) animateClose();
   }, [confirm, animateClose]);
+
+  useSwipeClose(panelRef, () => void requestClose(), open);
 
   useEffect(() => {
     if (!open) return;
@@ -335,7 +338,7 @@ export function SidePanel({
       // Cao theo khung nhìn THỰC (100dvh), không `inset-0`: trên Safari iOS `inset-0` = khung nhìn lớn nhất (thanh
       // công cụ đã thu) nên khi thanh công cụ dưới đang hiện nó che mất đáy ngăn kéo (thanh nút, nội dung cuối).
       className={cn(
-        "print-hide fixed inset-x-0 top-0 z-50 flex h-[100dvh] items-end justify-end bg-black/40 px-4 pb-[max(8px,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top)+56px)] lg:px-0 lg:pr-[14px] lg:pt-[max(8px,env(safe-area-inset-top))]",
+        "print-hide fixed inset-x-0 top-0 z-50 flex h-[100dvh] items-end justify-end bg-black/40 px-[var(--gutter)] pb-[max(8px,env(safe-area-inset-bottom))] pt-[calc(env(safe-area-inset-top)+56px)] lg:px-0 lg:pr-[14px] lg:pt-[max(8px,env(safe-area-inset-top))]",
         closing ? "animate-out fade-out duration-200 fill-mode-forwards" : "animate-in fade-in",
         compact && "bg-black/[.45] px-2 pt-[max(8px,env(safe-area-inset-top))] lg:pr-2",
         center && "items-center justify-center bg-black/[.45] pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))] lg:px-4 lg:pr-4",

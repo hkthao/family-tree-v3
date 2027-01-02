@@ -1,3 +1,4 @@
+import { useSwipeClose } from "@/hooks/useSwipeClose";
 import { cn } from "@/lib/utils";
 import { InSidePanelContext } from "@/components/panel/context";
 import { SHEET_FOOTER_CLASS, SheetHeader } from "@/components/ui/sheet-parts";
@@ -74,6 +75,8 @@ export function FilterDrawer({
     }
     closeRef.current();
   };
+
+  useSwipeClose(panelRef, () => void requestClose(), open);
 
   useLayoutEffect(() => {
     if (!open || !panelRef.current) return;
@@ -174,7 +177,7 @@ export function FilterDrawer({
             (items[event.shiftKey ? items.length - 1 : 0] ?? panel).focus();
           }
         }}
-        className={cn("absolute inset-x-4 bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "popover" && "lg:w-[400px] lg:rounded-2xl",
+        className={cn("absolute inset-x-[var(--gutter)] bottom-[max(8px,env(safe-area-inset-bottom))] flex max-h-[calc(100%-max(8px,env(safe-area-inset-bottom))-max(8px,env(safe-area-inset-top)))] flex-col rounded-[28px] bg-background shadow-xl outline-none lg:left-auto lg:right-[var(--filter-right)] lg:top-[var(--filter-top)] lg:bottom-[var(--filter-bottom)] lg:max-h-[var(--filter-height)] lg:w-[380px] lg:rounded-[20px] lg:border", presentation === "popover" && "lg:w-[400px] lg:rounded-2xl",
           "duration-200 max-lg:animate-in max-lg:slide-in-from-bottom",
           // Ngăn kéo nhập liệu / xem chi tiết: cùng chỗ đứng, cỡ và hiệu ứng với SidePanel.
           presentation === "drawer" && cn("lg:bottom-2 lg:right-[14px] lg:top-2 lg:max-h-none lg:rounded-[28px] lg:border-0 lg:slide-in-from-right", DRAWER_WIDTH, "lg:animate-in"),
@@ -187,6 +190,7 @@ export function FilterDrawer({
           "--filter-height": "calc(100% - 80px)",
         } as CSSProperties}
       >
+        {presentation !== "dialog" && <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 lg:hidden" />}
         <SheetHeader titleId={titleId} title={heading} subtitle={subtitle} onClose={() => void requestClose()} />
         <ActionArea>
           <InSidePanelContext.Provider value>
