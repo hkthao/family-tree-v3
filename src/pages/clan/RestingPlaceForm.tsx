@@ -19,6 +19,7 @@ import {
   IconMapPin,
   IconPencil,
   IconX,
+  IconInfo,
 } from "@/components/icons";
 import { AddressPicker, type AddressValue } from "@/components/AddressPicker";
 import { PageHeader } from "@/components/PageHeader";
@@ -255,7 +256,7 @@ export default function RestingPlaceForm({
           className={`m-0 min-w-0 border-0 p-0 ${readOnly ? "[&_:disabled]:!cursor-default [&_:disabled]:!opacity-100 [&_[data-edit-only]]:hidden" : ""}`}
         >
           <div className="space-y-4">
-          <FormSection title={t`Thông tin`}>
+          <FormSection title={t`Thông tin`} icon={<IconInfo />} subtitle={t`Tên và loại nơi an nghỉ.`}>
           
             <SelectRow
                 id="kind"
@@ -326,7 +327,7 @@ export default function RestingPlaceForm({
           />
 
           </FormSection>
-          <FormSection title={t`Vị trí`}>
+          <FormSection title={t`Vị trí`} icon={<IconMapPin />} subtitle={t`Nơi đặt mộ hoặc tro cốt.`}>
           
             <TextField
                 id="loc-name"

@@ -11,6 +11,7 @@ import {
   IconSparkles,
   IconExternalLink,
   IconX,
+  IconTree,
 } from "@/components/icons";
 import {
   getDemoClanIds,
@@ -128,7 +129,7 @@ export function ConfigTab() {
             </Alert>
           ) : (
             <>
-              <FormSection title={t`Dòng họ demo`} footer={t`Chọn một hoặc nhiều dòng họ công khai cho nút “Xem thử gia phả mẫu” ở trang Đăng nhập.`}>
+              <FormSection title={t`Dòng họ demo`} icon={<IconTree />} subtitle={t`Dòng họ dùng cho nút xem thử.`} footer={t`Chọn một hoặc nhiều dòng họ công khai cho nút “Xem thử gia phả mẫu” ở trang Đăng nhập.`}>
               <RichSelect
                 variant="row"
                 label={t`Dòng họ`}

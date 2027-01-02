@@ -91,7 +91,7 @@ export function EditPersonPanel({
       open={!!person && !!values}
       onClose={onClose}
       title={t`Sửa thông tin`}
-      subtitle={person?.full_name}
+      subtitle={(person?.full_name) ?? t`Cập nhật hồ sơ.`}
     >
       {person && values && (
         <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">

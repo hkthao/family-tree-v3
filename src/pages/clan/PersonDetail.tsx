@@ -1,6 +1,5 @@
 import { roleText, rootRoleText } from "@/lib/personRoleText";
 import { CollapsibleCard } from "@/components/CollapsibleCard";
-import { CardIcon } from "@/components/CardIcon";
 import { CollapsibleBio } from "@/components/BioText";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -357,7 +356,7 @@ export default function PersonDetail({
               <div role="tabpanel" aria-label={t`Hồ sơ`} tabIndex={0} className="space-y-3">
                 {person.bio && (
                   <CollapsibleCard
-                    description={t`Đọc tiểu sử của người này.`}
+                    description={t`Cuộc đời người này.`}
                     title={t`Tiểu sử`}
                   >
                     <CollapsibleBio key={personId} text={person.bio} />
@@ -365,14 +364,8 @@ export default function PersonDetail({
                 )}
 
                 <CollapsibleCard
-                  description={t`Xem những tên khác, ngày âm lịch và nơi an táng của người này.`}
-                  title={
-                    <>
-                      <CardIcon><IconUser /></CardIcon>
-                      {t`Thông tin cá nhân`}
-                    </>
-                  }
-                  titleClassName="inline-flex items-center gap-2"
+                  description={t`Tên khác, ngày âm, nơi an táng.`}
+                  icon={<IconUser />} title={t`Thông tin cá nhân`}
                   contentClassName="space-y-2 text-base"
                 >
                   <DetailRow label={t`Tên tự`} value={person.courtesy_name} />
@@ -514,14 +507,8 @@ export default function PersonDetail({
               <div role="tabpanel" aria-label={t`Quan hệ`} tabIndex={0} className="space-y-3">
                 {relationships && (
                   <CollapsibleCard
-                    description={t`Xem cha mẹ, vợ chồng, anh chị em và con của người này.`}
-                    title={
-                      <>
-                        <CardIcon><IconUsers /></CardIcon>
-                        {t`Quan hệ`}
-                      </>
-                    }
-                    titleClassName="inline-flex items-center gap-2"
+                    description={t`Người thân trong nhà.`}
+                    icon={<IconUsers />} title={t`Quan hệ`}
                     contentClassName="space-y-5"
                   >
                     <PersonRelationsPanel
@@ -958,14 +945,8 @@ function InLawLinksSection({
   const onlyInlaw = links.every((l) => l.link_type === "same_person");
   return (
     <CollapsibleCard
-      description={t`Xem người này có liên hệ với những dòng họ nào.`}
-      title={
-        <>
-          <CardIcon><IconLink /></CardIcon>
-          {onlyInlaw ? t`Liên kết thông gia` : t`Liên kết dòng họ`}
-        </>
-      }
-      titleClassName="inline-flex items-center gap-2"
+      description={t`Liên hệ với họ khác.`}
+      icon={<IconLink />} title={onlyInlaw ? t`Liên kết thông gia` : t`Liên kết dòng họ`}
       contentClassName="space-y-3"
     >
       {links.map((l) => (
@@ -1164,13 +1145,8 @@ function RelatedPostsSection({
 
   return (
     <CollapsibleCard
-      description={t`Đọc các tin của dòng họ có nhắc đến người này.`}
-      title={
-        <>
-          <CardIcon><IconBell /></CardIcon>
-          {t`Tin liên quan`}
-        </>
-      }
+      description={t`Tin có nhắc đến.`}
+      icon={<IconBell />} title={t`Tin liên quan`}
       titleClassName="inline-flex items-center gap-2 text-base"
     >
       <ul className="space-y-3">

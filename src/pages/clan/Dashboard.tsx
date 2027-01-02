@@ -41,9 +41,10 @@ import {
   IconTree,
   IconMoon,
   IconClock,
-  IconScroll,
-  IconUser,
   IconList,
+  IconSparkles,
+  IconCalendar,
+  IconCompass,
 } from "@/components/icons";
 import { ClanStatsPanel } from "@/components/ClanStatsPanel";
 import {
@@ -51,7 +52,6 @@ import {
   useCommunitySummary,
 } from "@/components/community/CommunityCard";
 import { recordMemberVisit } from "@/lib/queries/community";
-import { MyProfileCard } from "@/components/MyProfileCard";
 import { FamilyPhotoCard } from "@/components/mosaic/FamilyPhotoCard";
 import { CARD_TEXT_ACTION, SectionCard } from "@/components/SectionCard";
 import { PageHelpVideo } from "@/components/PageHelpVideo";
@@ -84,11 +84,6 @@ import {
 import { clanAccess } from "@/lib/clanHubs";
 import { cn } from "@/lib/utils";
 import { getClanContentCounts, getClanStats } from "@/lib/queries/clan-stats";
-import { getClansInlawLinks } from "@/lib/queries/clans";
-import {
-  getClansLinkedClans,
-  LINKED_CLAN_RELATION_LABEL,
-} from "@/lib/queries/person-links";
 import { listAnniversaryCandidates, listEvents } from "@/lib/queries/events";
 import {
   getClanCompletion,
@@ -203,20 +198,6 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
     enabled: !!userId && isMember,
     staleTime: 60_000,
   });
-  const { data: inlawMap } = useQuery({
-    queryKey: ["clan-inlaw-links", [clan.id]],
-    queryFn: () => getClansInlawLinks([clan.id]),
-    enabled: !!userId,
-    staleTime: 5 * 60 * 1000,
-  });
-  const inlaws = inlawMap?.get(clan.id) ?? [];
-  const { data: linkedMap } = useQuery({
-    queryKey: ["clan-linked-clans", clan.id],
-    queryFn: () => getClansLinkedClans([clan.id]),
-    staleTime: 5 * 60 * 1000,
-  });
-  const linked = linkedMap?.get(clan.id) ?? [];
-
   // Sự kiện 30 ngày tới cho thẻ "Hôm nay". Lễ tết ghép ở TẦNG HIỂN THỊ (không nằm trong computeUpcomingEvents —
   // hàm đó là nguồn cho cron gửi mail, mà không ai đăng ký nhận thư nhắc Trung Thu).
   const cardEvents: UpcomingEvent[] = useMemo(() => {
@@ -327,27 +308,6 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
     hasToday && t`Lịch âm, ngày tốt`,
   ].filter(Boolean).join(" · ");
 
-  const linkedClans =
-    (inlaws.length > 0 || linked.length > 0) && (
-      <SectionCard
-        id="overview-linked-clans"
-        icon={<IconLink />}
-        title={t`Liên kết dòng họ`}
-        description={t`Liên kết với ${inlaws.length + linked.length} dòng họ`}
-      >
-        <LinkedClanChips
-          items={[
-            ...inlaws.map((c) => ({ key: `inlaw-${c.clan_id}`, id: c.clan_id, label: t`Thông gia`, name: c.clan_name })),
-            ...linked.map((c) => ({
-              key: `${c.linked_clan_id}-${c.relation}`,
-              id: c.linked_clan_id,
-              label: LINKED_CLAN_RELATION_LABEL[c.relation],
-              name: c.linked_clan_name,
-            })),
-          ]}
-        />
-      </SectionCard>
-    );
   const hasCommunityCard = !!tree?.persons.length && communityOn && show("community");
   const openInvite = () => setInviteFor(clan.id);
   const shortcuts = (
@@ -381,9 +341,9 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
           openTitle={t`Mở cột phụ`}
           closeLabel={t`Thu gọn cột phụ`}
         >
-          <div className="grid content-start gap-4 leading-[1.4]">
+          <div className="grid content-start gap-[8px] leading-[1.4]">
             {hasNextStep && (
-              <SideColumnGroup title={t`Gợi ý tiếp theo`}>
+              <SideColumnGroup title={t`Gợi ý`} icon={<IconSparkles />} subtitle={t`Việc nên làm.`} storageKey="side-goi-y">
                 <div className={`overview-side-card ${SIDE_COLUMN_CARD}`}>
                   <TrackedCard card="nextstep">
                     <NextStepCard clanId={clan.id} input={nextStepInput} sideColumn />
@@ -392,7 +352,7 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
               </SideColumnGroup>
             )}
             {hasToday && (
-              <SideColumnGroup title={t`Lịch ngày`}>
+              <SideColumnGroup title={t`Lịch ngày`} icon={<IconCalendar />} subtitle={t`Âm lịch, giờ tốt.`} storageKey="side-lich-ngay">
                 <div className={`overview-side-card ${SIDE_COLUMN_CARD}`}>
                   <TrackedCard card="almanac">
                     <SideDayCard
@@ -409,14 +369,14 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
               </SideColumnGroup>
             )}
             {(hasQuiz || news) && (
-              <SideColumnGroup title={t`Khám phá`}>
-                <div className={`overview-side-card ${SIDE_COLUMN_CARD} ${SIDE_COLUMN_DIVIDERS} [&>*+*]:before:left-[46px]`}>
+              <SideColumnGroup title={t`Khám phá`} icon={<IconCompass />} subtitle={t`Đố vui, tin mới.`} storageKey="side-kham-pha">
+                <div className={`overview-side-card ${SIDE_COLUMN_CARD} ${SIDE_COLUMN_DIVIDERS} [&>*+*]:before:left-[54px]`}>
                   {quizCard}
                   {news && <TrackedCard card="news"><WhatsNewCard item={news} /></TrackedCard>}
                 </div>
               </SideColumnGroup>
             )}
-            <SideColumnGroup title={t`Trang chủ`}>
+            <SideColumnGroup title={t`Trang chủ`} icon={<IconSliders />} subtitle={t`Chọn thẻ muốn hiện.`} storageKey="side-trang-chu">
               <div className={SIDE_COLUMN_CARD}>
                 <button type="button" className={SIDE_COLUMN_LINK} aria-label={t`Tuỳ chỉnh trang chủ`} aria-describedby="side-customize-phu" onClick={() => setCustomizeOpen(true)}>
                   <SideColumnRowContent icon={<IconSliders />} subtitle={t`Chọn thẻ và thao tác muốn hiện`} subtitleId="side-customize-phu">
@@ -541,11 +501,9 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
           />
         </TrackedCard>
       )}
-      {/* Sau đó tới Tư liệu dòng họ; các thẻ còn lại xếp bên dưới. */}
+      {/* Sau đó tới Số liệu và Bản đồ: hai thẻ một hàng; các thẻ còn lại xếp bên dưới. */}
       {tree && tree.persons.length > 0 && (
-        <OverviewGroup icon={<IconScroll />} title={t`Tư liệu dòng họ`} split>
-          {/* Máy tính: hai cột độc lập để mục đang mở không chiếm cả hàng; điện thoại: một cột. */}
-          <div className="overview-col">
+        <div className="overview-pair overview-pair--stretch">
           {show("stats") &&
             (() => {
               const useStatsRpc = isMember && stats && stats.total_persons > 0;
@@ -627,10 +585,8 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
                 </TrackedCard>
               );
             })()}
-          {!desktop && mapCard}
-          </div>
-          <div className="overview-col">
-          {desktop && mapCard}
+          <div className="overview-stack">
+          {mapCard}
           {isMember &&
             userId &&
             show("photos") &&
@@ -638,7 +594,7 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
               <TrackedCard card="photos"><FamilyPhotoCard clanId={clan.id} userId={userId} /></TrackedCard>
             )}
           </div>
-        </OverviewGroup>
+        </div>
       )}
       {/* Dòng thời gian là thẻ riêng, trọn một hàng: poster ngang cần bề rộng. */}
       {tree && tree.persons.length > 0 && isMember && show("timeline") && (
@@ -730,33 +686,15 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
               </TrackedCard>
             )}
           </div>
-            <OverviewGroup icon={<IconUser />} title={t`Của tôi`} split>
-              {/* Máy tính: hai cột độc lập; điện thoại: một cột theo đúng thứ tự. */}
-              <div className="overview-col overview-col-mine overview-col-dau">
-                {isMember && userId && show("profile") && (
-                  <TrackedCard card="profile">
-                    <MyProfileCard
-                      clanId={clan.id}
-                      userId={userId}
-                      persons={tree?.persons}
-                    />
-                  </TrackedCard>
-                )}
-                {linkedClans && <div data-home-card="linked">{linkedClans}</div>}
-              </div>
-              <div className="overview-col overview-col-mine">
-                {show("podcast") && <TrackedCard card="podcast"><PodcastTodayCard /></TrackedCard>}
-              </div>
-              {/* Máy tính: trải hết bề ngang, dưới hai cột. */}
-              <div className="overview-col overview-col-full">
-                {effectiveRole(clan) !== null && show("activity") && (
-                  <TrackedCard card="activity"><RecentActivityPanel clanId={clan.id} /></TrackedCard>
-                )}
-              </div>
-            </OverviewGroup>
+          <div className="overview-pair">
+            {show("podcast") && <TrackedCard card="podcast"><PodcastTodayCard /></TrackedCard>}
+            {effectiveRole(clan) !== null && show("activity") && (
+              <TrackedCard card="activity"><RecentActivityPanel clanId={clan.id} /></TrackedCard>
+            )}
+          </div>
           {!hasSide && nextStepCard}
           {!hasSide && (
-            <OverviewGroup icon={<IconList />} title={t`Khác`}>
+            <OverviewGroup icon={<IconList />} title={t`Khác`} subtitle={t`Xem thêm và chỉnh trang chủ.`}>
               {hasToday && (
                 <TrackedCard card="almanac">
                   <SectionCard
@@ -780,11 +718,10 @@ export default function Dashboard({ sideOnly = false }: { sideOnly?: boolean }) 
       ) : null}
 
       {treeEmpty && showQuick && (
-        <OverviewGroup icon={<IconList />} title={t`Khác`}>
+        <OverviewGroup icon={<IconList />} title={t`Khác`} subtitle={t`Xem thêm và chỉnh trang chủ.`}>
           <CustomizeRow onOpen={() => setCustomizeOpen(true)} />
         </OverviewGroup>
       )}
-      {treeEmpty && linkedClans}
       {!loadingTree && (!tree || tree.persons.length === 0 || hasSide) && (
         <div className="overview-help"><PageHelpVideo size="text" /></div>
       )}
@@ -819,33 +756,6 @@ function CustomizeRow({ onOpen }: { onOpen: () => void }) {
 // Điện thoại: biểu tượng trên, chữ dưới để ba nút không rớt dòng; máy tính: một hàng dạng viên thuốc.
 const SHORTCUT_TILE =
   "flex min-h-[58px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[14px] border-[0.5px] bg-card px-1 py-1.5 text-center text-[13px] whitespace-nowrap leading-tight transition-colors hover:bg-hover lg:h-11 lg:min-h-0 lg:flex-row lg:gap-2 lg:rounded-full lg:px-3.5 lg:py-0 lg:text-[15px] [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-primary";
-
-/** Số dòng họ liên kết hiện sẵn; nhiều hơn thì gộp vào nút "+n" để không vỡ bố cục. */
-const LINKED_CLANS_SHOWN = 2;
-
-function LinkedClanChips({ items }: { items: { key: string; id: string; label: string; name: string }[] }) {
-  const [all, setAll] = useState(false);
-  const rest = items.length - LINKED_CLANS_SHOWN;
-  return (
-    <div className="flex min-w-0 flex-wrap items-center gap-2">
-      {(all ? items : items.slice(0, LINKED_CLANS_SHOWN)).map((c) => (
-        <Link
-          key={c.key}
-          to={`/clans/${c.id}`}
-          className="inline-flex max-w-full items-center gap-1.5 rounded-full border bg-muted/40 px-3 py-1 text-sm transition-colors hover:border-primary"
-        >
-          <span className="shrink-0 text-xs text-muted-foreground">{c.label}</span>
-          <span className="truncate">{c.name}</span>
-        </Link>
-      ))}
-      {rest > 0 && (
-        <button type="button" aria-expanded={all} onClick={() => setAll((v) => !v)} className={CARD_TEXT_ACTION}>
-          {all ? t`Thu gọn` : t`+${rest} dòng họ nữa`}
-        </button>
-      )}
-    </div>
-  );
-}
 
 export function DashboardShortcuts({
   clan,
@@ -1046,8 +956,8 @@ function CompletionTile({
     <SectionCard
       id="completion"
       icon={<IconCheck />}
-      title={t`Gia phả đã đầy đủ ${percent}%`}
-      description={t`Xem đã điền đủ thông tin cho bao nhiêu người và còn cần bổ sung gì.`}
+      title={t`Đầy đủ ${percent}%`}
+      description={t`Còn thiếu gì trong gia phả.`}
       footer={
         <Link to={`/clans/${clanId}/todo`} className={`${CARD_TEXT_ACTION} -mr-2`}>
           {t`Bổ sung ngay`} <IconArrowRight className="h-4 w-4" />

@@ -25,7 +25,7 @@ export function AvatarPresetDrawer({
     <FilterDrawer
       open={open}
       onClose={onClose}
-      title={t`Chọn ảnh mẫu`}
+      title={t`Chọn ảnh mẫu`} subtitle={t`Dùng khi chưa có ảnh thật.`}
       footer={
         <Button type="button" variant="outline" onClick={onClose}>
           {t`Đóng`}

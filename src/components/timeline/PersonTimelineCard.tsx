@@ -3,7 +3,6 @@ import { useMemo } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { CardIcon } from "@/components/CardIcon";
 import { IconClock } from "@/components/icons";
 import { TIMELINE_ICON_KEYS } from "@/components/timeline/TimelineIcon";
 import { TimelinePoster } from "@/components/timeline/TimelinePoster";
@@ -119,14 +118,8 @@ export function PersonTimelineCard({
 
   return (
     <CollapsibleCard
-      description={t`Xem những mốc đáng nhớ trong đời người này theo từng năm.`}
-      title={
-        <>
-          <CardIcon><IconClock /></CardIcon>
-          {t`Dòng thời gian`}
-        </>
-      }
-      titleClassName="inline-flex items-center gap-2"
+      description={t`Mốc đời theo từng năm.`}
+      icon={<IconClock />} title={t`Dòng thời gian`}
       contentClassName="space-y-4"
     >
       {milestones.length === 0 ? (

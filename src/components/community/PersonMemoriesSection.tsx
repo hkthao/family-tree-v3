@@ -139,7 +139,7 @@ export function PersonMemoriesSection({
       <SidePanel
         open={formOpen}
         onClose={() => setFormOpen(false)}
-        title={t`Đóng góp về ${personName}`}
+        title={t`Đóng góp về ${personName}`} subtitle={t`Chuyện và ảnh bạn nhớ.`}
       >
         <MemoryForm
           mode="member"

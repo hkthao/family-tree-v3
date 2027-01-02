@@ -58,7 +58,7 @@ export function AccountPanel({
     : t`Thành viên #…`;
 
   return (
-    <SidePanel open={open} onClose={onClose} title={t`Tài khoản của bạn`}>
+    <SidePanel open={open} onClose={onClose} title={t`Tài khoản của bạn`} subtitle={t`Hồ sơ và đóng góp của bạn.`}>
       <form onSubmit={save} className="flex flex-1 flex-col space-y-4">
         <div className="flex flex-wrap gap-1.5">
           <Chip

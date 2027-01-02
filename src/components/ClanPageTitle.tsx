@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { useLocation } from "react-router-dom";
 
 import { ClanDescription } from "@/components/ClanDescription";
+import { useLinkedClanItems } from "@/components/ClanLinkedText";
 import { IconHome, IconUsers } from "@/components/icons";
 import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
@@ -20,17 +21,19 @@ export function ClanPageTitle({ clanId, about }: { clanId: string; /** Lá»i giá
   };
   const key = pathname.replace(`/clans/${clanId}`, "").replace(/^\/|\/$/g, "");
   const page = pages[key];
+  const links = useLinkedClanItems(clanId, key === "");
   if (!page) return null;
   const [Icon, title, description] = page;
+  const intro = key === "" && (!!about || links.length > 0);
   return (
-    <div className={`mb-2 space-y-2 ${key === "" && about ? "on-bg" : ""}`}>
+    <div className={`mb-2 space-y-2 ${intro ? "on-bg" : ""}`}>
       <PageHeader
         icon={<Icon className="h-7 w-7" />}
         title={title}
         description={description}
         helpLink={key === "members" ? <PageGuide page="members" /> : undefined}
       />
-      {key === "" && about && <ClanDescription text={about} />}
+      {intro && <ClanDescription text={about ?? ""} links={links} />}
     </div>
   );
 }

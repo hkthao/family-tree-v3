@@ -189,7 +189,7 @@ export default function Cemeteries() {
       {panel?.mode === "view" ? (
       <FilterDrawer
         open
-        title={t`Chi tiết cơ sở`}
+        title={t`Chi tiết cơ sở`} subtitle={t`Vị trí và phần mộ.`}
         onClose={closePanel}
         presentation="drawer"
         footer={canEdit ? <>

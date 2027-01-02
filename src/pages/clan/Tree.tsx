@@ -1838,7 +1838,7 @@ export default function Tree() {
         <FilterDrawer
           open={showOpts}
           onClose={() => setShowOpts(false)}
-          title={t`Tuỳ chọn cây`}
+          title={t`Tuỳ chọn cây`} subtitle={t`Chỉnh cách xem cây.`}
           presentation="popover"
           footer={treeDrawerFooter && isMember ? renderActions("footer") : undefined}
           noFooter={!treeDrawerFooter || !isMember}
@@ -2203,6 +2203,7 @@ export default function Tree() {
         <RelationSheet
           open={editPersonId !== null}
           title={t`Sửa thông tin`}
+          subtitle={t`Cập nhật hồ sơ.`}
           onClose={() => setEditPersonId(null)}
         >
           {editPersonId && (
@@ -2334,8 +2335,8 @@ function InlawBadgeDialog({
   onClose: () => void;
 }) {
   return (
-    <SidePanel open={!!personId} title={t`Liên kết`} onClose={onClose} size="sm" guard={false}>
-      <CollapsibleCard title={t`Dòng họ liên kết`} description="">
+    <SidePanel open={!!personId} title={t`Liên kết`} subtitle={t`Nối hai người với nhau.`} onClose={onClose} size="sm" guard={false}>
+      <CollapsibleCard title={t`Dòng họ liên kết`} description={t`Thông gia với dòng họ khác.`}>
         {personId && (
           <InlawBadgeBody personId={personId} userId={userId} viewingClanId={viewingClanId} />
         )}

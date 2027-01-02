@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { InCardContext } from "@/components/form/inCard";
 import { ActionArea } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -43,12 +44,13 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
         <div
           ref={ref}
           className={cn(
-            "rounded-xl border bg-card text-card-foreground shadow-sm",
+            "rounded-[18px] bg-card text-card-foreground",
             className,
           )}
           {...props}
         >
-          {children}
+          {/* Nhóm nằm trong thẻ chỉ để nhãn nhỏ, không dựng thẻ lồng thẻ. */}
+          <InCardContext.Provider value>{children}</InCardContext.Provider>
         </div>
       </CardContext.Provider>
     );
@@ -68,9 +70,9 @@ const CardHeader = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "relative flex flex-col space-y-1 rounded-t-xl border-b bg-muted/30 px-4 py-3 sm:px-5 [&:last-child]:rounded-b-xl [&:last-child]:border-b-0",
-        collapsible && "cursor-pointer pr-12 sm:pr-14",
-        closed && "rounded-b-xl border-b-0",
+        "relative flex flex-col gap-[3px] rounded-t-[18px] border-b px-3.5 pt-3.5 pb-[7px] [&:last-child]:rounded-b-[18px] [&:last-child]:border-b-0 [&:last-child]:pb-3.5",
+        collapsible && "cursor-pointer pr-14",
+        closed && "rounded-b-[18px] border-b-0 pb-3.5",
         className,
       )}
       onClick={(e) => {
@@ -100,11 +102,11 @@ const CardHeader = React.forwardRef<
           aria-expanded={ctx!.open}
           aria-label={ctx!.open ? t`Thu gọn` : t`Mở rộng`}
           aria-describedby={closed && collapsedDescription ? descriptionId : undefined}
-          className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-hover"
+          className="absolute right-[9px] top-[9px] inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:bg-hover"
         >
           <svg
-            width="16"
-            height="16"
+            width="22"
+            height="22"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -129,7 +131,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-base font-semibold leading-tight sm:text-lg",
+      "text-[17px] font-semibold leading-[1.35]",
       className,
     )}
     {...props}
@@ -143,7 +145,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-sm text-muted-foreground", className)}
+    className={cn("text-[15px] text-muted-foreground sm:text-[13px]", className)}
     {...props}
   />
 ));
@@ -152,15 +154,17 @@ CardDescription.displayName = "CardDescription";
 const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+>(({ className, children, ...props }, ref) => {
   const ctx = React.useContext(CardContext);
   const closed = !!ctx?.collapsible && !ctx.open;
   return (
     <div
       ref={ref}
-      className={cn("p-4 sm:p-5", closed && "hidden", className)}
+      className={cn("p-3.5", closed && "hidden", className)}
       {...props}
-    />
+    >
+      {children}
+    </div>
   );
 });
 CardContent.displayName = "CardContent";
@@ -176,7 +180,7 @@ const CardFooter = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "flex items-center border-t px-4 py-3 sm:px-5",
+          "mt-auto flex items-center justify-end gap-2 border-t px-3.5 py-1.5",
           closed && "hidden",
           className,
         )}

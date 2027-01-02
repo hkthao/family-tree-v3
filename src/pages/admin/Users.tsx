@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { Chip } from "@/components/Chip";
 import { DividedList } from "@/components/DividedList";
 import { ListItemRow } from "@/components/ListItemRow";
-import { IconPencil, IconTrash } from "@/components/icons";
+import { IconPencil, IconTrash, IconUsers } from "@/components/icons";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/EmptyState";
@@ -196,7 +196,7 @@ export function UsersTab({ callerId }: { callerId: string }) {
       <SidePanel
         open={panel !== null}
         title={panel?.mode === "edit" ? t`Sửa người dùng` : t`Người dùng`}
-        subtitle={panel?.profile.display_name ?? panel?.profile.email ?? undefined}
+        subtitle={(panel?.profile.display_name ?? panel?.profile.email ?? undefined) ?? t`Quyền và trạng thái.`}
         onClose={closePanel}
         guard={panel?.mode === "edit"}
       >
@@ -331,7 +331,7 @@ function UserForm({
       }}
     >
       <ReadOnlyFieldset readOnly={readOnly}>
-        <FormSection title={t`Thông tin tài khoản`} footer={t`Platform admin và khoá tài khoản không thể tự thay đổi trên tài khoản đang đăng nhập.`}>
+        <FormSection title={t`Thông tin tài khoản`} icon={<IconUser />} subtitle={t`Tên, quyền và trạng thái.`} footer={t`Platform admin và khoá tài khoản không thể tự thay đổi trên tài khoản đang đăng nhập.`}>
           <TextField placeholder={t`Vd: Nguyễn Văn A`} id="u-name" label={t`Tên hiển thị`} icon={<IconUser />} value={profile.display_name ?? ""} readOnly />
           <TextField id="u-email" label="Email" icon={<IconMail />} value={profile.email ?? ""} readOnly />
           <TextField
@@ -356,7 +356,7 @@ function UserForm({
         </FormSection>
       </ReadOnlyFieldset>
 
-      <FormSection title={t`Thuộc dòng họ`}>
+      <FormSection title={t`Thuộc dòng họ`} icon={<IconUsers />} subtitle={t`Các dòng họ tài khoản này tham gia.`}>
         {clans === undefined ? (
           <p className="px-4 py-3 text-muted-foreground">{t`Đang tải…`}</p>
         ) : clans.length === 0 ? (

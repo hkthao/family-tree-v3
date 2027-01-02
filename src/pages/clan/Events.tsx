@@ -20,6 +20,7 @@ import {
   IconPlus,
   IconTag,
   IconX,
+  IconClock,
 } from "@/components/icons";
 import { ViewModeSelect } from "@/components/ViewModeSelect";
 import { FilterGroup } from "@/components/form/FilterGroup";
@@ -33,7 +34,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { CollapsibleFilters } from "@/components/CollapsibleFilters";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
-import { IconBellOff, IconClock, IconDownload } from "@/components/icons";
+import { IconBellOff, IconDownload } from "@/components/icons";
 import { CalendarFeedPanel } from "@/components/CalendarFeedPanel";
 import { EmptyState } from "@/components/EmptyState";
 import { useToast } from "@/components/Toast";
@@ -254,7 +255,7 @@ export default function Events() {
               ]}
             />
 
-            <FilterGroup title={t`Khoảng thời gian`}>
+            <FilterGroup title={t`Khoảng thời gian`} icon={<IconClock />} subtitle={t`Xem dịp trong bao lâu tới.`}>
                 <Select
                   aria-label={t`Khoảng thời gian`}
                   icon={<IconClock />}
@@ -273,7 +274,7 @@ export default function Events() {
             </FilterGroup>
 
             {effectiveRole(clan) !== null && (
-              <FilterGroup title={t`Đăng ký và tải lịch`}>
+              <FilterGroup title={t`Đăng ký và tải lịch`} icon={<IconCalendar />} subtitle={t`Đưa lịch vào điện thoại.`}>
                 <ActionRow
                   icon={<IconCalendar />}
                   label={t`Đăng ký lịch Google / Apple`}

@@ -119,7 +119,7 @@ export function QrCodeModal({
     <SidePanel
       open
       title={title ?? t`Mã QR`}
-      subtitle={description}
+      subtitle={(description) ?? t`Quét bằng camera điện thoại.`}
       onClose={onClose}
       guard={false}
       layout={center ? "center" : personal ? "compact" : undefined}

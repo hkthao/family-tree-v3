@@ -232,7 +232,7 @@ export function LadderBackgroundPanel({
         size="sm"
         guard={false}
         onClose={close}
-        title={t`Xem hình nền`}
+        title={t`Xem hình nền`} subtitle={t`Xem trước khi dùng.`}
       >
         <div>
           <LadderBackgroundSummary row={original} />
@@ -258,7 +258,7 @@ export function LadderBackgroundPanel({
       size="xl"
       guard={false}
       onClose={() => void leave(close)}
-      title={original ? t`Sửa hình nền` : t`Thêm hình nền`}
+      title={original ? t`Sửa hình nền` : t`Thêm hình nền`} subtitle={t`Ảnh nền và vị trí bậc.`}
     >
       <form
         onSubmit={save}

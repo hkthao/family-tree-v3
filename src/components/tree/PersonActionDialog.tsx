@@ -1,8 +1,5 @@
 import { ActionRows, type ActionRow } from "@/components/ActionRows";
-import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { FilterDrawer } from "@/components/FilterDrawer";
-
-import { t } from "@lingui/core/macro";
 
 export type PersonAction = ActionRow & { desc: string };
 
@@ -33,11 +30,8 @@ export function PersonActionDialog({
       noFooter
       className="z-[80]"
     >
-      <CollapsibleCard
-        title={t`Thao tác`}
-        description=""
-        contentClassName="p-0 sm:p-0"
-      >
+      {/* Hộp thoại đã có đầu và thân: danh sách việc nằm thẳng trong thân, không lồng thêm một thẻ. */}
+      <div className="overflow-hidden rounded-[18px] bg-card">
         <ActionRows
           rows={actions.map((a) => ({
             ...a,
@@ -47,8 +41,7 @@ export function PersonActionDialog({
             },
           }))}
         />
-      </CollapsibleCard>
-      <div className="pb-2.5" />
+      </div>
     </FilterDrawer>
   );
 }

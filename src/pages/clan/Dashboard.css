@@ -28,6 +28,20 @@ main.container.app-frame:has(> .clan-overview) {
 .overview-pair--stretch > [data-home-card] > section {
   height: 100%;
 }
+/* Thẻ đã gập thì thu đúng chiều cao đầu thẻ, không bị kéo cao bằng thẻ bên cạnh. */
+.overview-pair > :has(section[data-open="false"]) { align-self: start; }
+.overview-pair--stretch > [data-home-card] > section[data-open="false"] { height: auto; }
+
+/* Bản đồ và Ảnh gia đình xếp chồng bên cạnh Số liệu; thẻ cuối giãn cho hai cột bằng đáy. */
+.overview-stack { display: flex; flex-direction: column; gap: 8px; min-width: 0; container-type: inline-size; }
+/* Thẻ hẹp: bản đồ ở trên, số liệu ở dưới, không ép chữ thành cột vài chục px. */
+@container (max-width: 380px) { .overview-stack [data-map-summary] { grid-template-columns: minmax(0, 1fr); } }
+.overview-stack:not(:has(> :not(:empty))),
+.overview-stack > [data-home-card]:empty { display: none; }
+.overview-stack > [data-home-card]:last-child { flex: 1 0 auto; }
+.overview-stack > [data-home-card]:last-child > section[data-open="true"] { height: 100%; }
+/* Nửa hàng thì bản đồ nhỏ lại, chữ bên cạnh không bị bóp thành cột hẹp. */
+@media (min-width: 1024px) { .overview-stack [data-map-summary] { --map-w: 11rem; } }
 
 .overview-top { display: grid; gap: 12px; min-width: 0; }
 .overview-top:not(:has(> :not(:empty))),
@@ -81,7 +95,7 @@ main.container.app-frame:has(> .clan-overview) {
 }
 
 .clan-overview [data-section-card] > header > button:last-child {
-  margin-inline-end: 5px;
+  margin-inline-end: 3px;
   border-radius: 0;
   color: hsl(var(--muted-foreground));
 }
@@ -194,7 +208,7 @@ main.container.app-frame:has(> .clan-overview) {
 @media (min-width: 1024px) {
   .clan-overview { --overview-row-size: 15px; }
   .overview-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-  main.container.app-frame:has(> .clan-overview) { padding-bottom: 18px; padding-inline: 14px; }
+  main.container.app-frame:has(> .clan-overview) { padding-bottom: 8px; padding-inline: var(--gutter); }
   .clan-overview [data-section-card="row"] > header,
   .overview-row { min-height: 48px; }
   .overview-cta { width: fit-content; margin-inline-start: auto; }
@@ -263,7 +277,7 @@ div:has(> main > .clan-overview [data-overview-side="closed"]) {
   --home-side-w: 52px;
 }
 
-section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-card]:not(:empty))) {
+section[data-side-group]:has(.overview-side-card):not(:has(.overview-side-card > [data-home-card]:not(:empty))) {
   display: none;
 }
 
@@ -386,9 +400,6 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
 }
 
 @media (hover: hover) {
-  .overview-group > div > div:first-child > button:hover {
-    background: var(--soft);
-  }
   .overview-completion:hover .overview-cta { background: hsl(var(--primary) / .9); }
 }
 
@@ -421,3 +432,5 @@ section:has(> .overview-side-card):not(:has(> .overview-side-card > [data-home-c
 .clan-overview .overview-group [data-section-card="row"] > header > :is(button, div):first-child > span[aria-hidden="true"]:first-child {
   display: none;
 }
+
+.overview-group .overview-help .card-text-action { margin-left: -4px; }

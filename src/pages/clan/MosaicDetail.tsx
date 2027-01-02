@@ -260,7 +260,7 @@ export default function MosaicDetail() {
       <FilterDrawer
         open={showOpts}
         onClose={() => setShowOpts(false)}
-        title={t`Tuỳ chọn bức ảnh`}
+        title={t`Tuỳ chọn bức ảnh`} subtitle={t`Sửa, chia sẻ, tải về.`}
         presentation="popover"
         // Quản lý bức ảnh: thanh nút đáy chia đều như ngăn kéo Danh bạ (Xoá → Hoàn tất → Sửa), không còn nút Xong.
         footer={

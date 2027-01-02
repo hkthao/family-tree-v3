@@ -16,6 +16,7 @@ import { useConfirm } from "@/components/ConfirmDialog";
 import { PopupFrame } from "@/components/PopupFrame";
 import { cn } from "@/lib/utils";
 import { InSidePanelContext } from "@/components/panel/context";
+import { InCardContext } from "@/components/form/inCard";
 
 import { t } from "@lingui/core/macro";
 /** Các SidePanel đang mở (cái cuối là trên cùng) — Esc chỉ đóng cái trên cùng. */
@@ -26,7 +27,7 @@ const CLOSE_MS = 200;
 export interface SidePanelProps {
   open: boolean;
   title: string;
-  subtitle?: string;
+  subtitle: string;
   headerAction?: ReactNode;
   desktopCloseOnly?: boolean;
   onClose: () => void;
@@ -295,8 +296,8 @@ export function SidePanel({
             bare
               ? "flex min-h-0 flex-auto flex-col"
               : cn(
-                  "side-panel-body min-h-0 flex-auto overflow-y-auto rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] lg:flex-1",
-                  compact && "mt-0 pt-1",
+                  "side-panel-body min-h-0 flex-auto overflow-y-auto px-[var(--sheet-x)] [scrollbar-width:none] lg:flex-1",
+                  compact && "mt-0",
                   center && "lg:flex-auto",
                 )
           }
@@ -322,9 +323,12 @@ export function SidePanel({
             // Cột flex cao tối thiểu bằng thân panel: gốc của form + <form> giãn hết
             // chiều cao để thanh nút (mt-auto) luôn nằm sát đáy ngăn kéo.
             <InSidePanelContext.Provider value>
+              {/* Ngăn kéo mở từ trong một thẻ vẫn là mặt phẳng mới: nhóm bên trong được dựng thẻ. */}
+              <InCardContext.Provider value={false}>
               <div className="flex min-h-full flex-col [&>*]:flex [&>*]:flex-col [&>*:last-child]:flex-1 [&_form]:flex [&_form]:flex-1 [&_form]:flex-col">
                 {content}
               </div>
+              </InCardContext.Provider>
             </InSidePanelContext.Provider>
           )}
         </div>

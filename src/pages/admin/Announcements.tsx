@@ -256,7 +256,7 @@ export function AnnouncementsAdminTab() {
         title={
           panel?.mode === "new" ? t`Tin mới` : panel?.mode === "edit" ? t`Sửa tin` : t`Thông báo`
         }
-        subtitle={panel && panel.mode !== "new" ? panel.row.title : undefined}
+        subtitle={(panel && panel.mode !== "new" ? panel.row.title : undefined) ?? t`Tin gửi mọi người.`}
         onClose={closePanel}
         size="lg"
         guard={panel?.mode !== "view"}

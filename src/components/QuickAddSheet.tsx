@@ -310,7 +310,7 @@ function RelationPicker({ onPick }: { onPick: (r: Relation) => void }) {
     <div className="pb-6">
       <CollapsibleCard
         title={t`Chọn quan hệ`}
-        description=""
+        description={t`Người mới là gì của người này?`}
         contentClassName="p-0 sm:p-0"
       >
         <ActionRows

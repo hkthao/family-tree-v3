@@ -123,8 +123,7 @@ export function useReminderNotice(
     ],
     unsupported: [t`Trình duyệt này không gửi được lời nhắc. Bạn mở Lịch để xem ngày giỗ sắp tới.`],
     enable: [
-      t`Máy sẽ báo ngày giỗ ông bà, tổ tiên: trước 3 ngày và đúng ngày giỗ.`,
-      t`Bấm “Bật nhắc trên máy này”. Khi máy hỏi, chọn “Cho phép”.`,
+      t`Nhắc giỗ trước 3 ngày và đúng ngày. Bấm “Bật nhắc trên máy này” rồi chọn “Cho phép”.`,
     ],
     identify: [
       t`Còn một bước nữa: hãy chọn tên của bạn trong cây gia phả.`,

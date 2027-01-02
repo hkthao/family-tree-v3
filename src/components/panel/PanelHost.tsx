@@ -110,7 +110,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
     const isHeritage = !!directHeritageId;
     const id = directHeritageId ?? directGraveId!;
     return (
-      <FilterDrawer open onClose={closeDirectDetail} title={isHeritage ? t`Chi tiết di sản` : t`Chi tiết nơi an nghỉ`} presentation="drawer" noFooter>
+      <FilterDrawer open onClose={closeDirectDetail} title={isHeritage ? t`Chi tiết di sản` : t`Chi tiết nơi an nghỉ`} subtitle={t`Xem đầy đủ thông tin.`} presentation="drawer" noFooter>
         <Suspense fallback={<Loading />}>
           {isHeritage
             ? <HeritageDetail embedded={{ id, onClose: closeDirectDetail }} />
@@ -125,7 +125,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
     return (
       <SidePanel
         open
-        title={t`Thông tin người`}
+        title={t`Thông tin người`} subtitle={t`Hồ sơ, người thân, ký ức.`}
         onClose={close}
         size="narrow"
         guard={false}
@@ -139,7 +139,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
 
   if (current === "merge-persons") {
     return (
-      <SidePanel open title={t`Gộp người trùng`} onClose={close} size="lg">
+      <SidePanel open title={t`Gộp người trùng`} subtitle={t`Gộp hai hồ sơ làm một.`} onClose={close} size="lg">
         <HubEmbedContext.Provider value>
           <Suspense fallback={<Loading />}>
             <Merge />
@@ -179,7 +179,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
       <SidePanel
         open
         title={t`Sửa thông tin`}
-        subtitle={person?.full_name}
+        subtitle={(person?.full_name) ?? t`Cập nhật hồ sơ.`}
         onClose={close}
         size="lg"
       >
@@ -198,7 +198,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
   // Xem: trang chi tiết dạng đọc; nút "Sửa" trong đó mở ngăn kéo sửa.
   if (current === "grave-view" && pid) {
     return (
-      <FilterDrawer open title={t`Chi tiết nơi an nghỉ`} onClose={close} presentation="drawer" noFooter>
+      <FilterDrawer open title={t`Chi tiết nơi an nghỉ`} subtitle={t`Vị trí, người an nghỉ.`} onClose={close} presentation="drawer" noFooter>
         <Suspense fallback={<Loading />}>
           <RestingPlaceDetail embedded={{ id: pid, onClose: close }} />
         </Suspense>
@@ -208,7 +208,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
 
   if (current === "heritage-view" && pid) {
     return (
-      <FilterDrawer open title={t`Chi tiết di sản`} onClose={close} presentation="drawer" noFooter>
+      <FilterDrawer open title={t`Chi tiết di sản`} subtitle={t`Câu chuyện và hình ảnh.`} onClose={close} presentation="drawer" noFooter>
         <Suspense fallback={<Loading />}>
           <HeritageDetail embedded={{ id: pid, onClose: close }} />
         </Suspense>
@@ -221,7 +221,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
     return (
       <FilterDrawer
         open
-        title={isEdit ? t`Sửa nơi an nghỉ` : t`Thêm nơi an nghỉ`}
+        title={isEdit ? t`Sửa nơi an nghỉ` : t`Thêm nơi an nghỉ`} subtitle={t`Vị trí và người an nghỉ.`}
         onClose={close}
         presentation="drawer"
         guard
@@ -246,7 +246,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
     return (
       <FilterDrawer
         open
-        title={isEdit ? t`Sửa mục di sản` : t`Thêm mục di sản`}
+        title={isEdit ? t`Sửa mục di sản` : t`Thêm mục di sản`} subtitle={t`Tên, câu chuyện, ảnh.`}
         onClose={close}
         presentation="drawer"
         guard
@@ -271,7 +271,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
     return (
       <SidePanel
         open
-        title={isEdit ? t`Sửa mốc dòng thời gian` : t`Thêm mốc dòng thời gian`}
+        title={isEdit ? t`Sửa mốc dòng thời gian` : t`Thêm mốc dòng thời gian`} subtitle={t`Một việc đáng nhớ.`}
         onClose={close}
         size="lg"
       >
@@ -313,7 +313,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
     return (
       <SidePanel
         open
-        title={t`Bài viết`}
+        title={t`Bài viết`} subtitle={t`Xem bài và bình luận.`}
         onClose={close}
         size="lg"
         guard={false}
@@ -327,7 +327,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
 
   if (current === "board-new") {
     return (
-      <SidePanel open title={t`Đăng bài mới`} onClose={close} size="lg">
+      <SidePanel open title={t`Đăng bài mới`} subtitle={t`Cả họ cùng xem.`} onClose={close} size="lg">
         <Suspense fallback={<Loading />}>
           <BoardPostForm clan={clan} onDone={close} onCancel={close} />
         </Suspense>
@@ -337,7 +337,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
 
   if (current === "board-edit" && pid) {
     return (
-      <SidePanel open title={t`Sửa bài`} onClose={close} size="lg">
+      <SidePanel open title={t`Sửa bài`} subtitle={t`Chỉnh nội dung đã đăng.`} onClose={close} size="lg">
         <Suspense fallback={<Loading />}>
           <BoardPostEditBody clan={clan} postId={pid} onClose={close} />
         </Suspense>
@@ -363,7 +363,7 @@ function PanelHostInner({ clan }: { clan: ClanDetail }) {
 function TreeStartPanel({ clanId, onClose }: { clanId: string; onClose: () => void }) {
   const [rootId, setRootId] = useState<string | null>(null);
   return (
-    <SidePanel open title={rootId ? t`Dựng cây gia phả` : t`Thêm Thuỷ tổ`} onClose={onClose} size="lg">
+    <SidePanel open title={rootId ? t`Dựng cây gia phả` : t`Thêm Thuỷ tổ`} subtitle={t`Bắt đầu từ người đầu tiên.`} onClose={onClose} size="lg">
       {rootId ? (
         <QuickAddSheet open embedded clanId={clanId} personId={rootId} onClose={onClose} />
       ) : (

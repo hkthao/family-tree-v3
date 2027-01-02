@@ -179,9 +179,9 @@ export default function MyFeedback() {
                 : t`Góp ý của tôi`
           }
           subtitle={
-            panel?.mode === "new"
+            (panel?.mode === "new"
               ? t`Mọi phản hồi đều giúp app tốt hơn. Viết ngắn cũng được.`
-              : undefined
+              : undefined) ?? t`Ý kiến bạn đã gửi.`
           }
           onClose={closePanel}
           guard={panel?.mode !== "view"}

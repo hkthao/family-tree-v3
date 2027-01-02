@@ -1,6 +1,7 @@
-import { IconChevronDown } from "@/components/icons";
-import { CardIcon } from "@/components/CardIcon";
-import { useState, type ReactNode } from "react";
+import { InCardContext } from "@/components/form/inCard";
+import { CardFoot, CardHead } from "@/components/card/CardParts";
+import { cn } from "@/lib/utils";
+import { useId, useState, type ReactNode } from "react";
 
 /**
  * Thẻ thu gọn / mở rộng được của các tab Lịch: tiêu đề, đường kẻ, nội dung, chân thẻ.
@@ -11,7 +12,7 @@ export function FoldCard({
   subtitle,
   icon,
   footer,
-  bodyClassName = "px-4 py-3",
+  bodyClassName = "px-3.5 py-3",
   children,
 }: {
   title: ReactNode;
@@ -22,25 +23,18 @@ export function FoldCard({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(true);
+  const titleId = useId();
+  const descriptionId = useId();
   return (
-    <div data-slot="card" data-open={open} className="flex min-w-0 flex-col rounded-2xl border bg-card shadow-sm">
-      <h2>
-        <button
-          type="button"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left"
-        >
-          <span className="min-w-0">
-            <span className="flex items-center gap-2 font-semibold">{icon && <CardIcon>{icon}</CardIcon>}{title}</span>
-            {subtitle && <span className="block font-sans text-sm text-muted-foreground">{subtitle}</span>}
-          </span>
-          <IconChevronDown aria-hidden="true" className={`size-4 shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
-        </button>
-      </h2>
+    <div data-slot="card" data-open={open} className="app-card min-w-0 overflow-hidden rounded-[18px] bg-card">
+      <CardHead title={title} subtitle={subtitle} icon={icon} open={open} onToggle={() => setOpen((v) => !v)} level={2}
+        titleId={titleId} descriptionId={descriptionId} />
       {/* Ẩn chứ không gỡ, để lựa chọn đang sửa dở không mất khi thu gọn. */}
-      <div hidden={!open} className={`flex-1 border-t ${bodyClassName}`}>{children}</div>
-      {open && footer && <div className="flex justify-end border-t px-4 py-3">{footer}</div>}
+      <div hidden={!open} className={cn("app-card-body", bodyClassName)}>
+        {/* Nhóm nằm trong thẻ chỉ để nhãn nhỏ, không dựng thẻ lồng thẻ. */}
+        <InCardContext.Provider value>{children}</InCardContext.Provider>
+      </div>
+      {open && footer && <CardFoot>{footer}</CardFoot>}
     </div>
   );
 }

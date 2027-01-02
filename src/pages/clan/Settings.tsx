@@ -157,7 +157,7 @@ export default function Settings() {
         desc={t`Viền avatar, cách đánh số đời, ngày giỗ, số đời mặc định trên cây. Ai được xem gì chọn ở thẻ “Trang chia sẻ & người xem công khai”. Tên, mô tả và sổ gia phả sửa ở trang “Thông tin & Sổ gia phả”.`}
       />
 
-      <FoldCard title={t`Giới hạn`} subtitle={t`Do quản trị nền tảng đặt, không sửa được ở đây.`}>
+      <FoldCard title={t`Giới hạn`} subtitle={t`Do quản trị nền tảng đặt.`}>
         <div className="space-y-1 text-sm">
           <p>{t`Số người tối đa trong cây: ${clan.max_persons}`}</p>
           <p>{t`Số tài khoản tối đa: ${clan.max_users}`}</p>
@@ -229,10 +229,11 @@ function FeaturesCard({
   }
 
   return (
-    <FoldCard title={t`Tính năng hiển thị`} subtitle={t`Tắt bớt tính năng phụ để menu gọn hơn cho dòng họ này. Lõi (Cây, Danh bạ, Sự kiện, Hôm nay) luôn bật. Tắt chỉ ẩn khỏi menu — dữ liệu cũ vẫn còn, bật lại là hiện.`} bodyClassName="space-y-3 px-4 py-3">
+    <FoldCard title={t`Tính năng hiển thị`} subtitle={t`Tắt bớt cho menu gọn.`} bodyClassName="space-y-3 px-3.5 py-3">
         <FormSection>
           {CLAN_FEATURES.map((f) => (
             <CheckRow
+              toggle
               key={f.key}
               checked={isFeatureEnabled(disabled, f.key)}
               onChange={(e) => toggle(f.key, e.target.checked)}
@@ -277,7 +278,7 @@ function ThemeCard({
     onDraftChange(dirty ? { theme_mode: draft.mode, theme_id: draft.mode === "fixed" ? draft.themeId : null, theme_background: draft.mode === "fixed" ? draft.background : null } : {});
   }, [draft, dirty, onDraftChange]);
   return (
-    <FoldCard title={t`Chủ đề`} subtitle={t`Màu sắc và trang trí theo dịp. Áp dụng cho cả app của họ và trang chia sẻ.`} bodyClassName="px-4 py-3">
+    <FoldCard title={t`Chủ đề`} subtitle={t`Màu và trang trí theo dịp.`} bodyClassName="px-3.5 py-3">
         <ClanThemeFields value={draft} onChange={setDraft} />
     </FoldCard>
   );

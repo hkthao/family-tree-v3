@@ -39,7 +39,7 @@ export function AnnouncementPanel({
   return (
     <SidePanel
       open
-      title={heading ?? t`Thông báo`}
+      title={heading ?? t`Thông báo`} subtitle={t`Tin từ ban quản trị.`}
       onClose={onClose}
       size="lg"
       guard={false}

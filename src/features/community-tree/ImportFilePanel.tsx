@@ -142,7 +142,7 @@ export function ImportFilePanel({
         reset();
         onClose();
       }}
-      title={t`Thêm từ file Excel / GEDCOM`}
+      title={t`Thêm từ file Excel / GEDCOM`} subtitle={t`Nhập nhiều người một lượt.`}
     >
       <div className="flex flex-1 flex-col space-y-4">
         <Callout tone="info">

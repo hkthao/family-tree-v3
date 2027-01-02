@@ -30,7 +30,7 @@ export function UpcomingMemorialsCard({ clanId, persons, events, anniversaries, 
   return (
     <FoldCard
       title={t`Giỗ sắp tới`}
-      subtitle={t`Xem những ngày giỗ trong 30 ngày tới.`}
+      subtitle={t`Trong 30 ngày tới.`}
       bodyClassName=""
       footer={addTo && (
         <AddEventButton to={addTo} />

@@ -1,0 +1,25 @@
+.app-card { display: flex; flex-direction: column; }
+.app-card > .app-card-body { flex: 1 0 auto; }
+.app-card > .app-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding: 6px 14px;
+  border-top: .5px solid var(--ke);
+}
+
+/* Liên kết chữ ở chân thẻ: canh CHỮ thẳng lề 14px, phần đệm bo tròn của nó lấn ra ngoài. */
+.app-card > .app-card-foot > .card-text-action:last-child,
+.app-card > .app-card-foot > div > .card-text-action:last-child { margin-right: -12px; }
+
+/* Đầu thẻ: chữ cách đỉnh và icon cách mép trái 14px (nút bên trong đã đệm 10px); dưới dòng phụ tới đường kẻ
+   còn một nửa, 7px. Thẻ gập không có đường kẻ nên giữ trên dưới bằng nhau. */
+.app-card.app-card:not([data-section-card="row"]) > header { padding-block: 3px; }
+.app-card.app-card:not([data-section-card="row"]) > header.border-b { padding-bottom: 0; }
+.app-card.app-card:not([data-section-card="row"]) > header.border-b > :is(button, div):first-child { padding-bottom: 7px; }
+
+/* Khối bọc nút ở chân thẻ cũng canh phải. */
+.app-card > .app-card-foot > div { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }

@@ -181,7 +181,7 @@ export function TodayHubCard({
         id="home-events"
         icon={<IconCalendar />}
         title={t`Giỗ, sinh nhật & sự kiện`}
-        description={t`Xem giỗ, sinh nhật và những dịp sắp đến trong 30 ngày tới.`}
+        description={t`Các dịp trong 30 ngày tới.`}
         bodyClassName="pb-1"
         footer={
           canOpenEvents ? (

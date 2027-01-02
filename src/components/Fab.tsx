@@ -11,7 +11,7 @@ import { t } from "@lingui/core/macro";
 /** Vị trí chung của Fab / FabGroup (góc dưới phải, xem chú thích bên dưới). */
 /** Mép phải của cột nút nổi trên desktop: thẳng với khung nội dung, né khung chat gắn phải. */
 export const FAB_RIGHT_LG =
-  "lg:right-[calc(14px_+_var(--ai-dock-w,0px)_+_var(--home-side-w,0px))]";
+  "lg:right-[calc(var(--gutter)_+_var(--ai-dock-w,0px)_+_var(--home-side-w,0px))]";
 
 /**
  * Điện thoại: cách viên thanh tab dưới 8px và lề phải bằng `--gutter`. `--tabbar-h` (BottomTabBar khai báo) đã gồm
@@ -33,7 +33,7 @@ export const FAB_SHAPE =
  * nút này. Desktop: sát đáy (bottom-6); nút "Trợ lý" và linh vật nằm cao hơn nó. Dưới dialog (z-50) nên
  * không che hộp thoại.
  *
- * Desktop: mép phải thẳng với nội dung và thanh trên (cách mép 14px, né cột phụ `--home-side-w`).
+ * Desktop: mép phải thẳng với nội dung và thanh trên (cách mép --gutter, né cột phụ `--home-side-w`).
  *
  * Truyền `to` (liên kết) hoặc `onClick` (mở form). `active` = đang mở form →
  * hiện dấu X.

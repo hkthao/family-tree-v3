@@ -6,7 +6,7 @@ import { DividedList } from "@/components/DividedList";
 import { ListItemRow } from "@/components/ListItemRow";
 import { FieldRow } from "@/components/form/FieldRow";
 import { TextField } from "@/components/form/TextField";
-import { IconLink, IconTag, IconTrash } from "@/components/icons";
+import { IconLink, IconTag, IconTrash, IconImage } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
@@ -116,7 +116,7 @@ export function ThemeImages({
         <p className="text-sm text-muted-foreground">{t`Chưa có hình nào.`}</p>
       )}
 
-      <FormSection title={t`Thêm hình`} footer={t`Hình được nén WebP dưới 500 KB. Cần ghi nguồn và giấy phép nếu có.`}>
+      <FormSection title={t`Thêm hình`} icon={<IconImage />} subtitle={t`Tải hình mới cho chủ đề.`} footer={t`Hình được nén WebP dưới 500 KB. Cần ghi nguồn và giấy phép nếu có.`}>
         <FieldRow id="ti-kind" label={t`Dùng làm`}>
           <Select
             id="ti-kind"

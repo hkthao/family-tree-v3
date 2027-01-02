@@ -244,7 +244,7 @@ export function ClanStatsPanel({
       icon={<IconChart />}
       title={t`Số liệu dòng họ`}
       rowSummary={t`${counts.total} người`}
-      description={t`Xem số người trong dòng họ và số người ở từng đời.`}
+      description={t`Số người và từng đời.`}
       footer={footer}
     >
       <ClanStatsBody counts={counts} byGen={byGen}>

@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
+import { HeadedCard } from "@/components/form/HeadedCard";
+import "@/components/form/form.css";
 import { IconChevronDown, IconChevronRight, IconChevronsRight } from "@/components/icons";
 
 import { SIDE_COLUMN_CARD, SIDE_COLUMN_DIVIDERS, SIDE_COLUMN_ROW } from "@/components/sideColumnStyles";
@@ -9,15 +11,26 @@ const POSITION = "print-hide !mt-0 !fixed inset-y-0 right-[var(--ai-dock-w,0px)]
 
 export { SIDE_COLUMN_CARD, SIDE_COLUMN_DIVIDERS, SIDE_COLUMN_ROW };
 
-export function SideColumnGroup({ title, heading: Heading = "h3", children }: {
+/** Một nhóm trong cột phụ là một thẻ có đầu thẻ. `plain`: nằm sẵn trong thẻ khác thì chỉ để nhãn nhỏ, không lồng thẻ. */
+export function SideColumnGroup({ title, subtitle, icon, storageKey, plain = false, heading: Heading = "h3", children }: {
   title: ReactNode;
+  subtitle: ReactNode;
+  icon: ReactNode;
+  storageKey: string;
+  plain?: boolean;
   heading?: "h3" | "h4";
   children: ReactNode;
 }) {
+  if (plain)
+    return (
+      <section className="grid gap-1.5">
+        <Heading className="px-3.5 font-sans text-[13px] font-semibold text-muted-foreground">{title}</Heading>
+        {children}
+      </section>
+    );
   return (
-    <section className="grid gap-1.5">
-      <Heading className="px-3.5 font-sans text-[13px] font-semibold text-muted-foreground">{title}</Heading>
-      {children}
+    <section data-side-group>
+      <HeadedCard title={title} subtitle={subtitle} icon={icon} storageKey={storageKey} heading={Heading}>{children}</HeadedCard>
     </section>
   );
 }
@@ -34,7 +47,7 @@ export function SideColumnRowContent({ icon, children, subtitle, subtitleId, exp
   const Chevron = expanded ? IconChevronDown : IconChevronRight;
   return (
     <>
-      <span aria-hidden="true" className="mt-px shrink-0 text-primary [&>svg]:block [&>svg]:size-5">{icon}</span>
+      <span aria-hidden="true" className="mt-px grid w-7 shrink-0 justify-items-center text-primary [&>svg]:block [&>svg]:size-5">{icon}</span>
       <span className="grid min-w-0 flex-1">
         {children}
         {subtitle && <span id={subtitleId} data-section-subtitle className="text-[13px] text-muted-foreground">{subtitle}</span>}
@@ -99,7 +112,7 @@ export function SideColumn({
     >
       {/* Cùng dáng thẻ menu trái (280px, cách mép 8px) để hai bên cân nhau. */}
       <div data-side-card className="flex min-h-0 w-full flex-col overflow-hidden rounded-[28px] bg-background shadow-[0_4px_20px_rgba(0,0,0,.14)]">
-        <header className="flex shrink-0 items-center gap-2.5 pb-2 pl-[18px] pr-3 pt-3.5">
+        <header className="flex shrink-0 items-center gap-2.5 pb-[8px] pl-[18px] pr-3 pt-3.5">
           <h2 className="flex-1 text-[22px] font-bold leading-tight">{title}</h2>
           <button
             type="button"
@@ -107,14 +120,14 @@ export function SideColumn({
             onClick={handleToggle}
             aria-label={closeLabel}
             // cùng cỡ với nút ✕ của ngăn kéo; vùng bấm vẫn 44px
-            className="relative inline-flex size-8 items-center justify-center rounded-full bg-card before:absolute before:-inset-1.5 before:content-[''] hover:bg-hover"
+            className="relative inline-flex size-7 items-center justify-center rounded-full bg-card before:absolute before:-inset-2 before:content-[''] hover:bg-hover"
           >
             <IconChevronsRight className="size-4" />
           </button>
         </header>
-        <div className="mx-3 mb-3 mt-1 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mx-[8px] mb-[8px] min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {/* Tab của trang nằm ở đây khi cột đang mở; thu gọn cột thì trang hiện lại hàng tab ngang. */}
-          <div ref={sideGuideSlot.set} data-side-guide className="mb-4 empty:hidden" />
+          <div ref={sideGuideSlot.set} data-side-guide className="mb-[8px] empty:hidden" />
           {children}
         </div>
       </div>

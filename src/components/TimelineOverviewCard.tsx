@@ -27,7 +27,7 @@ export function TimelineOverviewCard({ clanId }: { clanId: string }) {
       id="timeline"
       icon={<IconCalendar />}
       title={t`Dòng thời gian`}
-      description={t`Xem những mốc đáng nhớ của dòng họ qua các đời.`}
+      description={t`Mốc đáng nhớ các đời.`}
       footer={
         <Link
           to={full}

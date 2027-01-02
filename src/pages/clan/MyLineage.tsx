@@ -636,7 +636,7 @@ function LineageView({
         open={optionsOpen}
         onClose={() => setOptionsOpen(false)}
         anchorRef={optionsButtonRef}
-        title={t`Tuỳ chọn trực hệ`}
+        title={t`Tuỳ chọn trực hệ`} subtitle={t`Chỉnh cách xem.`}
         presentation="popover"
         footer={self && (
           <KhoeButton

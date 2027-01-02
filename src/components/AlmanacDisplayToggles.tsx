@@ -79,7 +79,7 @@ export function AlmanacDisplayToggles({
     return (
       <div className="grid min-w-0 rounded-[14px] bg-card">
         {ALMANAC_PREF_ITEMS.map((it) => (
-          <CheckRow key={it.key} icon={ITEM_ICONS[it.key]} label={it.label} checked={prefs[it.key]} onChange={() => toggle(it.key)} />
+          <CheckRow toggle key={it.key} icon={ITEM_ICONS[it.key]} label={it.label} checked={prefs[it.key]} onChange={() => toggle(it.key)} />
         ))}
       </div>
     );

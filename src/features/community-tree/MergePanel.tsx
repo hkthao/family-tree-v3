@@ -46,7 +46,7 @@ export function MergePanel({
   const [busy, setBusy] = useState(false);
   if (!a || !b)
     return (
-      <SidePanel open={false} onClose={onClose} title={t`Gộp hai người`}>
+      <SidePanel open={false} onClose={onClose} title={t`Gộp hai người`} subtitle={t`Khi hai hồ sơ là một người.`}>
         {null}
       </SidePanel>
     );

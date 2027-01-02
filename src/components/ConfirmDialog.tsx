@@ -134,20 +134,20 @@ export function ConfirmDialogProvider({
             key={content.id}
             ref={dialogRef}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[28px] bg-card px-[18px] pb-3.5 pt-[18px] shadow-[0_12px_36px_rgba(0,0,0,.24)]"
+            className="w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[28px] bg-card shadow-[0_12px_36px_rgba(0,0,0,.24)]"
           >
-            <div>
+            <header className="border-b px-3.5 pb-[7px] pt-3.5">
               <h2 id={titleId} className="break-words font-serif text-[16px] font-bold leading-[1.4] tracking-[-.01em] sm:text-[17px] sm:tracking-normal text-foreground">
                 {content.opts.title}
               </h2>
-              {content.opts.description && (
-                <p className="mt-2.5 whitespace-pre-line text-pretty text-[17px] leading-[1.45] text-muted-foreground">
-                  {content.opts.description}
-                </p>
-              )}
-            </div>
+            </header>
+            {content.opts.description && (
+              <p className="whitespace-pre-line text-pretty px-3.5 py-3 text-[17px] leading-[1.45] text-muted-foreground">
+                {content.opts.description}
+              </p>
+            )}
             {/* icon-audit: ok — nhãn do nơi gọi truyền vào, mặc định là "Huỷ"/"Xác nhận" */}
-            <div className="mt-4 flex flex-wrap justify-end gap-2 max-sm:[&>button]:flex-[1_1_0%] max-sm:[&>button]:min-w-fit">
+            <footer className="flex flex-wrap justify-end gap-2 border-t px-3.5 py-1.5">
               <Button
                 size="sm"
                 className="min-h-[44px] min-w-24 px-[18px] text-[15px] lg:min-h-[44px]"
@@ -167,7 +167,7 @@ export function ConfirmDialogProvider({
               >
                 {content.opts.confirmLabel ?? t`Đồng ý`}
               </Button>
-            </div>
+            </footer>
           </div>
         </div>
       )}

@@ -27,6 +27,7 @@ import {
   IconX,
   IconSparkles,
   IconTag,
+  IconInfo,
 } from "@/components/icons";
 import { Pagination } from "@/components/Pagination";
 import { SearchInput } from "@/components/SearchInput";
@@ -286,7 +287,7 @@ export function ThemesAdminTab() {
                 ? t`Sửa chủ đề`
                 : t`Chủ đề`
         }
-        subtitle={open?.name}
+        subtitle={(open?.name) ?? t`Màu và trang trí.`}
         onClose={() => setPanel(null)}
         size="lg"
         guard={panel?.mode !== "view"}
@@ -508,7 +509,7 @@ function ThemeEditor({
     >
       <ReadOnlyFieldset readOnly={readOnly}>
         <div className="space-y-4">
-          <FormSection title={t`Thông tin chung`} footer={`${row.slug} · v${row.version}`}>
+          <FormSection title={t`Thông tin chung`} icon={<IconInfo />} subtitle={t`Tên và mô tả của chủ đề.`} footer={`${row.slug} · v${row.version}`}>
               <TextField placeholder={t`Vd: Tết Đinh Mùi`}
                 id="th-name"
                 label={t`Tên`}

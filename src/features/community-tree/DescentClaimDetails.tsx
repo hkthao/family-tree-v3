@@ -14,7 +14,7 @@ export function DescentClaimDetails({ claim, onClose, ancestorPath }: {
   ancestorPath: (id: string) => string;
 }) {
   return (
-    <SidePanel open={!!claim} onClose={onClose} title={claim?.clan_name ?? t`Lời khai hậu duệ`}>
+    <SidePanel open={!!claim} onClose={onClose} title={claim?.clan_name ?? t`Lời khai hậu duệ`} subtitle={t`Xem người khai nối ở đâu.`}>
       {claim && (
         <div className="space-y-3">
           <p>{descentLabel(claim.gap)}</p>

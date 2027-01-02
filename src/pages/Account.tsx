@@ -17,8 +17,7 @@ import {
   IconMail,
   IconTrash,
   IconUser,
-  IconX,
-} from "@/components/icons";
+  IconX, IconSliders, IconUsers } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { SidePanel } from "@/components/SidePanel";
 import { CheckRow } from "@/components/form/CheckRow";
@@ -92,14 +91,14 @@ export function AccountContent() {
 
   return (
     <>
-      <AccountGroup title={t`Hồ sơ`}>
+      <AccountGroup title={t`Hồ sơ`} icon={<IconUser />} subtitle={t`Tên và cách đăng nhập của bạn.`}>
         <div className="account-menu-list">
           <AccountMenuRow icon={<IconUser />} title={t`Tên hiển thị`} detail={profile?.display_name || t`Chưa đặt tên`} onClick={() => setPanel("name")} />
           <AccountMenuRow icon={<IconMail />} title={t`Email`} detail={user?.email ?? "—"} onClick={() => setPanel("email")} />
         </div>
       </AccountGroup>
 
-      <AccountGroup title={t`Thông báo`}>
+      <AccountGroup title={t`Thông báo`} icon={<IconBell />} subtitle={t`Bạn muốn được báo những gì.`}>
         <div className="account-menu-list">
           <WeeklyDigestCard userId={userId} enabled={profile?.notify_weekly_digest ?? true} queryClient={queryClient} />
           <MonthlyLunarCard userId={userId} enabled={profile?.notify_monthly_lunar ?? false} queryClient={queryClient} />
@@ -109,7 +108,7 @@ export function AccountContent() {
 
       <FollowedClansCard userId={userId} />
 
-      <AccountGroup title={t`Ngôn ngữ và giao diện`}>
+      <AccountGroup title={t`Ngôn ngữ và giao diện`} icon={<IconSliders />} subtitle={t`Chỉnh cho dễ đọc, dễ dùng.`}>
         <div className="account-option-list">
           <FormSection>
             <LanguageSelect />
@@ -127,7 +126,7 @@ export function AccountContent() {
           <IconLogOut className="h-4 w-4 mr-1.5" />{t`Đăng xuất`}
         </Button>
       </FormActions>
-      <SidePanel open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : t`Xoá tài khoản`} subtitle={panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "delete" ? t`Không thể hoàn tác` : undefined} onClose={() => setPanel(null)} size="sm" layout="center">
+      <SidePanel open={panel !== null} title={panel === "name" ? t`Tên hiển thị` : panel === "email" ? t`Đổi email` : t`Xoá tài khoản`} subtitle={(panel === "name" ? t`Hiện trong dòng họ và sự kiện` : panel === "delete" ? t`Không thể hoàn tác` : undefined) ?? t`Cập nhật tài khoản.`} onClose={() => setPanel(null)} size="sm" layout="center">
         {panel === "name" && <DisplayNameCard userId={userId} current={profile?.display_name ?? null} queryClient={queryClient} onCancel={() => setPanel(null)} />}
         {panel === "email" && <EmailCard currentEmail={user?.email ?? null} onCancel={() => setPanel(null)} />}
         {panel === "delete" && <DeleteAccountCard onCancel={() => setPanel(null)} userId={userId} onDeleted={async () => { await clearAllCache(); navigate("/login", { replace: true }); }} />}
@@ -136,13 +135,8 @@ export function AccountContent() {
   );
 }
 
-function AccountGroup({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section>
-      <h2 className="on-bg field-section-caption px-4 pb-1.5 [html[data-bg=on]_&]:mb-1.5 font-sans text-sm font-semibold text-muted-foreground">{title}</h2>
-      {children}
-    </section>
-  );
+function AccountGroup({ title, subtitle, icon, children }: { title: string; subtitle: string; icon: ReactNode; children: ReactNode }) {
+  return <FormSection title={title} subtitle={subtitle} icon={icon}>{children}</FormSection>;
 }
 
 function AccountMenuRow({ icon, title, detail, onClick, action, destructive = false, testId }: { icon: ReactNode; title: string; detail: string; onClick?: () => void; action?: ReactNode; destructive?: boolean; testId?: string }) {
@@ -183,7 +177,7 @@ function FollowedClansCard({ userId }: { userId: string }) {
 
   if (!clans || clans.length === 0) return null;
   return (
-    <AccountGroup title={t`Dòng họ đang theo dõi`}>
+    <AccountGroup title={t`Dòng họ đang theo dõi`} icon={<IconUsers />} subtitle={t`Các dòng họ bạn đang xem.`}>
       <div className="account-menu-list account-follow-list">
         <div className="account-follow-content">
           <ul className="divide-y rounded-md border">

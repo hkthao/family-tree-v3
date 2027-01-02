@@ -228,7 +228,7 @@ export default function GoodDays() {
   );
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-[8px]">
       {/* Máy tính: ô tìm kiếm lên đầu trang, cùng dòng với hàng tab; điện thoại giữ dưới lịch. */}
       {desktop && (
         <div className="flex flex-wrap items-center gap-2">
@@ -236,7 +236,7 @@ export default function GoodDays() {
           <div className="min-w-[13rem] flex-1">{searchBox}</div>
         </div>
       )}
-      <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-[8px] lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)]">
         <MonthCalendar
           cursor={cursor}
           setCursor={setCursor}
@@ -245,7 +245,7 @@ export default function GoodDays() {
           onSelect={chooseDay}
           eventsByDay={calendarEventsByDay}
         />
-        <div className="flex min-w-0 flex-col gap-3 lg:self-stretch">
+        <div className="flex min-w-0 flex-col gap-[8px] lg:self-stretch">
           {!desktop && searchBox}
 
       {q.trim() && (
@@ -285,7 +285,7 @@ export default function GoodDays() {
         </div>
 
       {/* Hàng 2: hai thẻ cạnh nhau, cao bằng nhau khi đang mở (điện thoại: xếp dọc). */}
-      <div className="grid grid-cols-1 min-w-0 gap-3 lg:col-span-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)] lg:items-stretch lg:[&>[data-open=false]]:self-start">
+      <div className="grid grid-cols-1 min-w-0 gap-[8px] lg:col-span-2 lg:grid-cols-[minmax(0,1.5fr)_minmax(300px,1fr)] lg:items-stretch lg:[&>[data-open=false]]:self-start">
         <UpcomingMemorialsCard
           clanId={clan.id}
           persons={tree?.persons}

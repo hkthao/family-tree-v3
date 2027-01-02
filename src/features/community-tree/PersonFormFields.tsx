@@ -111,7 +111,7 @@ export function PersonFormFields({
 
   return (
     <ReadOnlyFieldset readOnly={readOnly}>
-      <FormSection title={title} footer={sourceHint || footer ? <>{footer}{footer && sourceHint ? " " : null}{sourceHint}</> : undefined}>
+      <FormSection title={title} icon={<IconUser />} subtitle={t`Tên, giới tính, năm sinh và năm mất.`} footer={sourceHint || footer ? <>{footer}{footer && sourceHint ? " " : null}{sourceHint}</> : undefined}>
           {anchorName && (
             <SelectRow
               id="ct-rel"

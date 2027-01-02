@@ -57,19 +57,18 @@ export function useQuickEntries(
 }
 
 const TILE =
-  "group relative flex min-h-[86px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-background px-1 py-2 text-center transition-colors hover:bg-hover";
+  "group relative flex min-h-[86px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl bg-[color-mix(in_srgb,hsl(var(--foreground))_5%,hsl(var(--card)))] px-1 py-2 text-center transition-colors hover:bg-[color-mix(in_srgb,hsl(var(--foreground))_10%,hsl(var(--card)))]";
 
 function TileLabel({ text }: { text: string }) {
   return <span title={text} className="line-clamp-2 max-w-full break-words text-[15px] font-normal leading-tight lg:text-[14px]">{text}</span>;
 }
 
-/** Một ô của lưới (liên kết). `tone="muted"`: ô lối tắt "Tất cả tính năng", viền nét đứt. */
+/** Một ô của lưới (liên kết). Mọi ô cùng một màu nền, kể cả lối tắt "Tất cả tính năng". */
 export function ActionTile({
   to,
   icon,
   title,
   badge,
-  tone = "default",
   onClick,
 }: {
   to: string;
@@ -77,7 +76,6 @@ export function ActionTile({
   title: string;
   /** Badge số đếm (vd. việc cần làm). 0/undefined → không hiện. */
   badge?: number | string;
-  tone?: "default" | "muted";
   onClick?: () => void;
 }) {
   // Chuỗi đã được định dạng sẵn (vd "99+") thì giữ nguyên.
@@ -87,7 +85,7 @@ export function ActionTile({
     <Link
       to={to}
       onClick={onClick}
-      className={`${TILE} ${tone === "muted" ? "bg-soft" : ""}`}
+      className={TILE}
     >
       <span
         className="shrink-0 text-primary [&>svg]:h-5 [&>svg]:w-5"
@@ -261,7 +259,7 @@ export function QuickActionsCard({
       id="quick"
       icon={<IconGrid />}
       title={t`Thao tác nhanh`}
-      description={t`Mở nhanh những mục thường dùng của dòng họ.`}
+      description={t`Các mục hay dùng.`}
     >
       <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
         {shown.map((e) => (
@@ -276,7 +274,6 @@ export function QuickActionsCard({
           to={`/clans/${clan.id}/menu`}
           icon={<IconGrid />}
           title={t`Tất cả tính năng`}
-          tone="muted"
           onClick={() => track("quick_tile_click", { key: "menu", pinned })}
         />
       </div>

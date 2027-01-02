@@ -1,3 +1,4 @@
+import { DateTile } from "@/components/DateTile";
 import { type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -138,9 +139,8 @@ export function UpcomingEventRow({
       <div className="flex min-h-[76px] items-center gap-2 px-3 py-2.5">
         {wrap(
           <>
-            <RowLeading multiline className="w-[50px] shrink-0 rounded-xl bg-primary/10 py-1 text-center text-primary">
-              <div className="text-2xl font-semibold leading-7">{day}</div>
-              <div className="text-xs">Th{String(month).padStart(2, "0")}</div>
+            <RowLeading multiline className="flex w-11 shrink-0 justify-center">
+              <DateTile day={Number(day)} month={Number(month)} className="min-h-11 min-w-9" />
             </RowLeading>
             <div className="min-w-0 flex-1 py-0.5 text-left">
               <p className="line-clamp-2 text-[17px] font-medium leading-snug">{event.title}</p>

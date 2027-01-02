@@ -32,8 +32,6 @@ function cardLabel(k: HomeCardKey): string {
       return t`Dòng thời gian`;
     case "quick":
       return t`Thao tác nhanh`;
-    case "profile":
-      return t`Hồ sơ của tôi`;
     case "photos":
       return t`Ảnh gia đình`;
     case "completion":
@@ -92,14 +90,14 @@ export function HomeCustomizeDrawer({
     <FilterDrawer
       open={open}
       onClose={onClose}
-      title={t`Tuỳ chỉnh trang chủ`}
+      title={t`Tuỳ chỉnh trang chủ`} subtitle={t`Chọn thẻ muốn hiện.`}
       onReset={reset}
       presentation="drawer"
       className="overview-drawer"
     >
       <CollapsibleCard
         title={t`Hiển thị trên trang chủ`}
-        description=""
+        description={t`Chọn thẻ muốn thấy.`}
         defaultOpen={false}
         keepMounted
         titleClassName="text-[15px]"
@@ -123,7 +121,7 @@ export function HomeCustomizeDrawer({
 
       <CollapsibleCard
         title={t`Thao tác nhanh`}
-        description=""
+        description={t`Chọn nút bấm nhanh.`}
         keepMounted
         titleClassName="text-[15px]"
         contentClassName="p-0 sm:p-0"

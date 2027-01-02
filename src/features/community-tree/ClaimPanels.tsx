@@ -46,7 +46,7 @@ export function RedeemClaimPanel({
   }
 
   return (
-    <SidePanel open={open} onClose={onClose} title={t`Nhận hồ sơ của bạn`}>
+    <SidePanel open={open} onClose={onClose} title={t`Nhận hồ sơ của bạn`} subtitle={t`Cho biết bạn là ai trên cây.`}>
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
         <FormSection>
           <TextField

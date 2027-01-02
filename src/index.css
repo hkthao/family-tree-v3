@@ -1081,8 +1081,8 @@ input[type="checkbox"],
 .check-mark {
   display: inline-grid;
   place-content: center;
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
   flex: none;
   margin: 0;
   border: 2px solid hsl(var(--muted-foreground));
@@ -1101,15 +1101,15 @@ input[type="checkbox"],
 .check-control:checked::before { content: ""; }
 :is(input[type="checkbox"]:checked, .check-mark[data-checked="true"])::before {
   content: "";
-  width: var(--check-tick-width, 12px);
-  height: var(--check-tick-height, 7px);
+  width: var(--check-tick-width, 10px);
+  height: var(--check-tick-height, 5px);
   border: solid currentColor;
   border-width: 0 0 2px 2px;
   transform: translateY(-1px) rotate(-45deg);
 }
 .check-control[type="radio"]:checked::before {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: currentColor;
 }
@@ -1151,7 +1151,7 @@ input[type="checkbox"],
 .check-row + .check-row:not(:where(.border))::before {
   content: "";
   position: absolute;
-  inset: 0 14px auto 52px;
+  inset: 0 14px auto 46px;
   border-top: .5px solid var(--ke);
 }
 .check-row:has(.check-control:disabled) { cursor: not-allowed; }
@@ -1163,7 +1163,7 @@ input[type="checkbox"],
    --control-h: cao của nút, ô nhập, ô chọn · --control-font: cỡ chữ trong đó (dưới 16px thì Safari tự phóng to)
    --sheet-x: lề ngang của ngăn kéo (tiêu đề, nội dung, chân) · --sheet-y: đệm dọc của chân ngăn kéo. */
 /* --gutter: lề hai bên của trang trên điện thoại; thanh trên, nội dung và thanh tab dưới dùng chung một số. */
-:root { --control-h: 44px; --control-font: 16px; --sheet-x: 12px; --sheet-y: 12px; --gutter: 8px; }
+:root { --control-h: 44px; --control-font: 16px; --sheet-x: 14px; --sheet-y: 6px; --gutter: 8px; }
 @media (max-width: 1023px) {
   html .app-frame.app-frame { padding-inline: var(--gutter); }
 }
@@ -1178,9 +1178,9 @@ input[type="checkbox"],
   body:has(.app-fab) main:not([data-tree-page]) { padding-bottom: 80px; }
 }
 
-/* Máy tính: khung trang chiếm hết bề ngang cạnh menu trái, chừa 14px (bản vẽ: hai mép thẳng với thanh trên). */
+/* Máy tính: khung trang chiếm hết bề ngang cạnh menu trái, chừa đúng --gutter như điện thoại và app Lịch (hai mép thẳng với thanh trên). */
 @media (min-width: 1024px) {
-  .container.app-frame { max-width: none; padding-inline: 14px; }
+  .container.app-frame { max-width: none; padding-inline: var(--gutter); }
 }
 
 /* Khoảng trên của MỌI trang như nhau, nội dung bắt đầu ngay dưới thanh trên. Đừng đặt pt-/py- riêng ở từng trang.
@@ -1198,8 +1198,8 @@ html main.app-frame:not([data-tree-page]) { padding-top: 3px; }
 @media (max-width: 1023px) {
   .side-panel-body:has([data-panel-loading]) { min-height: 60dvh; }
 }
-/* Thân ngăn kéo tự cuộn nên cắt mất vòng sáng của ô nhập nằm sát mép trên: chừa 3px. :where để lớp pt-* vẫn thắng. */
-:where(.side-panel-body) { padding-top: 3px; }
+/* Đầu, thân, chân như thẻ: thân cách đường kẻ đầu 12px. :where để lớp pt-* vẫn thắng. */
+:where(.side-panel-body) { padding-top: 12px; }
 .side-panel-body:not(:has(.panel-action-bar, .sticky.bottom-0)) { margin-bottom: var(--sheet-x); border-bottom-left-radius: 18px; border-bottom-right-radius: 18px; }
 
 /* Mũi tên "›" ở cuối hàng danh sách chỉ cần trên điện thoại; máy tính có con trỏ và nền khi rê chuột rồi.
@@ -1262,33 +1262,6 @@ html.selection-bar-active .app-fab { visibility: hidden; pointer-events: none; }
 /* Cột phụ đã có tab của trang thì không lặp lại danh sách mục trong phần hướng dẫn. */
 [data-side-card]:has([data-side-tabs]:not(:empty)) [data-guide-sections] { display: none; }
 
-/* Thân ngăn kéo cuộn: hai mép cắt bo tròn theo khung, không cắt vuông. Vẽ bốn góc bằng màu nền của ngăn. */
-.sheet-header, .sheet-footer:not(.panel-action-bar) { position: relative; }
-.sheet-header::after,
-.sheet-footer:not(:has(> :nth-child(3)))::before {
-  content: "";
-  position: absolute;
-  left: var(--sheet-x);
-  right: var(--sheet-x);
-  height: 16px;
-  z-index: 10;
-  pointer-events: none;
-}
-.sheet-header::after {
-  top: 100%;
-  background:
-    radial-gradient(circle at 100% 100%, transparent 15.5px, hsl(var(--background)) 16px) left / 16px 16px no-repeat,
-    radial-gradient(circle at 0 100%, transparent 15.5px, hsl(var(--background)) 16px) right / 16px 16px no-repeat;
-}
-/* Hàng 3 nút trở lên còn cuộn ngang được (overflow) nên không vẽ góc ở chân. */
-.sheet-footer:not(:has(> :nth-child(3))) { overflow: visible; }
-.sheet-footer:not(:has(> :nth-child(3)))::before {
-  /* Nằm TRÊN đường kẻ của hàng nút, không thì đường kẻ bị che mất hai đầu. */
-  bottom: calc(100% + 1px);
-  background:
-    radial-gradient(circle at 100% 0, transparent 15.5px, hsl(var(--background)) 16px) left / 16px 16px no-repeat,
-    radial-gradient(circle at 0 0, transparent 15.5px, hsl(var(--background)) 16px) right / 16px 16px no-repeat;
-}
 /* Hàng nút của FilterDrawer nằm sát đáy ngăn: tự bo theo góc ngăn, không thì nền của nó che mất góc tròn. */
 [data-filter-presentation] footer.sheet-footer { border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
 @media (min-width: 1024px) {

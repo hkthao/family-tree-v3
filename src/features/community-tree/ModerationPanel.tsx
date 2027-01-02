@@ -1,3 +1,4 @@
+import { HeadedCard } from "@/components/form/HeadedCard";
 import { currentIntlTag } from "@/lib/i18n";
 import { Trans } from "@lingui/react/macro";
 import { t } from "@lingui/core/macro";
@@ -98,8 +99,8 @@ export function ModerationPanel({
             {t`${item.report_count} báo cáo đang mở, điểm ${item.score}/15 để tự ẩn.`}
           </Callout>
 
-          <section className="space-y-2">
-            <h2 className="field-section-caption px-4 font-sans text-sm font-semibold text-muted-foreground"><Trans>Các báo cáo</Trans></h2>
+          <HeadedCard title={t`Các báo cáo`} subtitle={t`Lý do người khác gửi lên.`} icon={<IconAlertTriangle />} storageKey="bao-cao">
+            <div className="space-y-2 p-3.5">
             {reports.isLoading && (
               <p className="text-sm text-muted-foreground"><Trans>Đang tải…</Trans></p>
             )}
@@ -121,7 +122,8 @@ export function ModerationPanel({
                 </li>
               ))}
             </ul>
-          </section>
+            </div>
+          </HeadedCard>
 
           <PersonFormFields
               title={t`Thông tin người`}

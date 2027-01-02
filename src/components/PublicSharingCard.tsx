@@ -9,6 +9,7 @@ import {
   IconImage,
   IconShield,
   IconTree,
+  IconUsers,
 } from "@/components/icons";
 import {
   SHARE_SECTIONS,
@@ -83,8 +84,8 @@ export function PublicSharingCard({
 
   return (
     <div id="trang-chia-se" tabIndex={-1} className="scroll-mt-20">
-      <FoldCard title={t`Trang chia sẻ & người xem công khai`} subtitle={t`Chọn ai xem được dòng họ và xem được những phần nào. Áp cho trang chia sẻ công khai và cho link chia sẻ (/share/…). Mặc định không chia sẻ thêm gì ngoài cây gia phả.`} bodyClassName="space-y-5 px-4 py-3">
-        <FormSection title={t`Chế độ hiển thị`}>
+      <FoldCard title={t`Trang chia sẻ & người xem công khai`} subtitle={t`Ai xem được, xem phần nào.`} bodyClassName="space-y-[8px] px-3.5 py-3">
+        <FormSection title={t`Chế độ hiển thị`} icon={<IconEye />} subtitle={t`Ai được xem dòng họ.`}>
           <div role="radiogroup" aria-label={t`Chế độ hiển thị`}>
             {(
               [
@@ -113,7 +114,7 @@ export function PublicSharingCard({
           </div>
         </FormSection>
 
-        <FormSection title={t`Người ngoài họ được xem`}>
+        <FormSection title={t`Người ngoài họ được xem`} icon={<IconUsers />} subtitle={t`Khách thấy những gì.`}>
             <CheckRow icon={<IconTree />}
               checked={showTree}
               disabled={isPrivate}
@@ -144,7 +145,7 @@ export function PublicSharingCard({
             })}
         </FormSection>
 
-        <FormSection title={t`Người còn sống & ảnh`}>
+        <FormSection title={t`Người còn sống & ảnh`} icon={<IconShield />} subtitle={t`Giữ kín người còn sống.`}>
             <CheckRow icon={<IconEye />}
               checked={showLiving}
               onChange={(e) => setShowLiving(e.target.checked)}

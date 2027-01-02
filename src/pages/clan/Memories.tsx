@@ -359,7 +359,7 @@ export default function Memories() {
         // Cùng khuôn ngăn kéo xem ở Danh bạ: cỡ lg, tiêu đề chung + tên ở dòng phụ.
         size="lg"
         title={viewing?.person_name ?? t`Chuyện chung của họ`}
-        subtitle={viewing ? (KIND_STYLE[viewing.kind] ?? KIND_STYLE.story).label : undefined}
+        subtitle={(viewing ? (KIND_STYLE[viewing.kind] ?? KIND_STYLE.story).label : undefined) ?? t`Do người trong họ góp.`}
         guard={false}
       >
         {viewing && (
@@ -531,7 +531,7 @@ function NewMemoryPanel({
     onClose();
   };
   return (
-    <SidePanel open={open} onClose={finish} size="lg" title={only === "info" ? t`Đề xuất sửa` : t`Câu chuyện và ảnh`}>
+    <SidePanel open={open} onClose={finish} size="lg" title={only === "info" ? t`Đề xuất sửa` : t`Câu chuyện và ảnh`} subtitle={t`Gửi chuyện và ảnh về người này.`}>
       <div>
         <MemoryForm
           key={personId || "clan"}
@@ -629,7 +629,7 @@ function ModerationPanel({
     <SidePanel
       open={open}
       onClose={onClose}
-      title={t`Cách duyệt đóng góp`}
+      title={t`Cách duyệt đóng góp`} subtitle={t`Dành cho người duyệt.`}
       guard={false}
     >
       <form

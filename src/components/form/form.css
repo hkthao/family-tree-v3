@@ -166,13 +166,24 @@
 .check-row > :first-child { flex: none; }
 /* Dòng tên cao bằng ô tích (26px) để chữ nằm ngang giữa ô, có hay không có dòng giải thích. */
 .check-row > .check-control + span > span:first-child { line-height: 26px; }
+/* Ô 20px nằm giữa dòng chữ cao 26px. */
+.check-row > :is(.check-control:not(.switch-control), .check-mark) { margin-top: 3px; }
 .check-row--icon { position: relative; padding-left: 46px; }
 .check-row-icon { position: absolute; left: 16px; top: 17px; display: flex; color: var(--primary-text, hsl(var(--primary))); }
 .check-row-icon > svg { width: 20px; height: 20px; }
 .check-row-note { display: block; font-size: 15px; color: hsl(var(--muted-foreground)); }
+/* Hàng bật/tắt: công tắc kiểu Apple bên phải, chữ thẳng cột với chỗ ô tích cũ. */
+.check-row--switch > span:not(.check-row-icon) { flex: 1; line-height: 26px; }
+.check-row--switch .check-row-note { line-height: 1.4; }
+.check-row > .switch-control { order: 2; position: relative; display: block; width: 51px; height: 31px; margin: -2px 0 0; border: 0; border-radius: 999px; background: hsl(var(--muted-foreground) / .35); transition: background-color .15s; }
+.check-row > .switch-control::before { display: none; }
+.check-row > .switch-control::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .35); transition: transform .15s; }
+.check-row > .switch-control:checked { background: hsl(var(--primary)); }
+.check-row > .switch-control:checked::after { transform: translateX(20px); }
+@media (forced-colors: active) { .check-row > .switch-control { appearance: auto; } .check-row > .switch-control::after { content: none; } }
 .field-group > * + .check-row {
   border-top: .5px solid transparent;
-  border-image: linear-gradient(90deg, transparent 52px, var(--ke) 52px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
+  border-image: linear-gradient(90deg, transparent 46px, var(--ke) 46px, var(--ke) calc(100% - 14px), transparent calc(100% - 14px)) 1;
 }
 
 /* Thanh chọn đoạn dùng radio (bản vẽ OChonDoan). */
@@ -471,9 +482,9 @@
 .field-group > .check-row + .check-row::before { display: none; }
 
 /* Trang Cài đặt: mỗi thẻ đã là một khung, nhóm form nằm trong thẻ không thụt thêm lớp nữa — chữ thẳng mép với tiêu đề thẻ. */
-.settings-cards .field-group { margin-inline: -16px; border-radius: 0; background: transparent; }
+.settings-cards .field-group { margin-inline: -14px; border-radius: 0; background: transparent; }
 .settings-cards .field-group > :is(.field-row, .check-row, .choice-row, .field-row-hint),
-.settings-cards .field-group > div > .choice-row { padding-inline: 16px; }
+.settings-cards .field-group > div > .choice-row { padding-inline: 14px; }
 .settings-cards .field-group > .check-row--icon { padding-left: 46px; }
 .settings-cards .field-section-caption { padding-inline: 0; }
 
@@ -487,3 +498,17 @@
 
 /* Trong hàng form đã có icon ở cột trái: ô chọn dòng họ không vẽ thêm icon của nó (đè lên chữ). */
 .field-row-control .clan-picker-icon { display: none; }
+
+/* Nhóm nằm trong thẻ có đầu thẻ: thẻ lo nền và góc bo. */
+.form-card > .form-card-body > *,
+.form-card .field-group { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+
+/* Nhóm hàng trong thẻ có đầu thẻ: không kéo ra ngoài thẻ, nội dung cách mép 14px như đầu thẻ. */
+.settings-cards .form-card .field-group { margin-inline: 0; }
+.settings-cards .form-card .field-group > :is(.field-row, .check-row:not(.check-row--icon), .choice-row, .field-row-hint),
+.settings-cards .form-card .field-group > div > .choice-row { padding-inline: 14px; }
+
+/* Biểu mẫu nhắc lịch (lưới nhiều cột): nhãn nhóm, ô tích và câu giải thích thẳng một cột với icon đầu thẻ. */
+.sub-fields .field-section-caption { padding-inline: 0; }
+.sub-fields .field-group { border-radius: 0; background: transparent; }
+.sub-fields .field-group > .check-row { min-height: 44px; padding: 10px 0; border: 0; }

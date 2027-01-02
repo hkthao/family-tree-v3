@@ -521,7 +521,7 @@ export default function MapStats() {
       <SidePanel
         open={!!selected}
         title={selected ? nameOf(selected) : ""}
-        subtitle={selected ? `${listItems.length} ${unit}` : undefined}
+        subtitle={(selected ? `${listItems.length} ${unit}` : undefined) ?? t`Người ở nơi này.`}
         onClose={() => setSelected(null)}
         guard={false}
       >

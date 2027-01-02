@@ -85,7 +85,7 @@ export function CollapsibleFilters({
         anchorRef={anchorRef}
         open={open}
         onClose={() => setOpen(false)}
-        title={title}
+        title={title} subtitle={t`Thu hẹp danh sách.`}
         presentation="popover"
       >
         <FilterFormContext.Provider value>

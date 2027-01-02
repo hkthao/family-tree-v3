@@ -47,7 +47,7 @@ export function EventDetailDialog({ open, onClose, event, clanId, onDeleted }: {
     <FilterDrawer
       open={open}
       onClose={onClose}
-      title={t`Chi tiết sự kiện`}
+      title={t`Chi tiết sự kiện`} subtitle={t`Ngày, người liên quan.`}
       presentation="dialog"
       footer={
         <div className="flex w-full gap-2">

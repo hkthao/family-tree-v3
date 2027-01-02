@@ -17,6 +17,7 @@ import {
   IconTree,
   IconUsers,
   IconX,
+  IconChart,
 } from "@/components/icons";
 import { PageGuide } from "@/components/PageGuide";
 import { PageHeader } from "@/components/PageHeader";
@@ -237,7 +238,7 @@ export function RelationsContent({
             guard={false}
           >
             <div className="flex flex-1 flex-col space-y-3">
-              <FormSection title={t`Biểu đồ quạt`}>
+              <FormSection title={t`Biểu đồ quạt`} icon={<IconChart />} subtitle={t`Chọn cách vẽ tổ tiên.`}>
               <p className="field-row-hint">
                 <Trans>
                   Hình quạt quanh {focal.full_name}, mỗi vòng là một đời. Chọn

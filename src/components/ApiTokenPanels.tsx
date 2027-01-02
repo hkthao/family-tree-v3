@@ -365,7 +365,7 @@ export function ApiTokenViewPanel({
     <SidePanel
       open={tk !== null}
       title={t`Token AI`}
-      subtitle={tk ? `${tk.name} · ${tk.token_prefix}…` : undefined}
+      subtitle={(tk ? `${tk.name} · ${tk.token_prefix}…` : undefined) ?? t`Quyền và lịch sử dùng.`}
       onClose={onClose}
       size="lg"
       guard={false}

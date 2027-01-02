@@ -312,7 +312,7 @@ export function EventsCalendar({
         open={panelOpen && !!selected}
         onClose={() => setPanelOpen(false)}
         title={selected ? formatDateHeader(selected, todayIso) : ""}
-        subtitle={selectedLunar}
+        subtitle={(selectedLunar) ?? t`Việc trong ngày này.`}
         guard={false}
       >
         {dayEvents.length === 0 ? (

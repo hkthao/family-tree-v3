@@ -39,7 +39,7 @@ describe("Cài đặt: một thanh lưu cho cả trang", () => {
     mount();
     expect(screen.getAllByRole("button", { name: "Lưu thay đổi" })).toHaveLength(1);
     expect(save()).toBeDisabled();
-    fireEvent.click(screen.getByRole("checkbox", { name: /Quỹ họ/ }));
+    fireEvent.click(screen.getByRole("switch", { name: /Quỹ họ/ }));
     fireEvent.click(save());
     await waitFor(() => expect(updateClan).toHaveBeenCalledTimes(1));
     expect(Object.keys(updateClan.mock.calls[0][1])).toEqual(["disabled_features"]);

@@ -103,7 +103,7 @@ export function ConvertDay({
   );
 
   return (
-    <FoldCard title={t`Đổi ngày âm dương`} bodyClassName="space-y-3 px-4 py-3">
+    <FoldCard title={t`Đổi ngày âm dương`} bodyClassName="space-y-3 px-3.5 py-3">
       <SegmentedRadio
         name="convert-direction"
         label={t`Chiều đổi ngày`}

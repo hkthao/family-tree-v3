@@ -76,7 +76,7 @@ export function ImportClanPanel({
   });
 
   return (
-    <SidePanel open={open} onClose={() => { setDescent(undefined); onClose(); }} guard={false} title={t`Thêm dòng họ vào Đại gia phả`}>
+    <SidePanel open={open} onClose={() => { setDescent(undefined); onClose(); }} guard={false} title={t`Thêm dòng họ vào Đại gia phả`} subtitle={t`Đưa gia phả họ bạn lên.`}>
       <div className="flex flex-1 flex-col space-y-4">
         <ClanShareHelp addLabel={t`Thêm vào`} />
         <FormSection footer={<Trans>Chỉ thêm được dòng họ công khai đang hiện cây.</Trans>}>

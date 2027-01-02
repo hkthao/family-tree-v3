@@ -71,7 +71,7 @@ export function CommunityCard({
       id="dashboard-community"
       icon={<IconBook />}
       title={t`Ảnh và đóng góp`}
-      description={t`Xem ảnh, chuyện kể, lời ghi âm và đề nghị sửa thông tin người thân mới gửi.`}
+      description={t`Cả nhà mới gửi gì.`}
       action={
         pending + pendingContrib + pendingFaces > 0 ? (
           <span className="text-xs text-muted-foreground">{t`${pending + pendingContrib + pendingFaces} chờ duyệt`}</span>

@@ -1,11 +1,10 @@
+import { CardFoot, CardHead } from "@/components/card/CardParts";
+import { InCardContext } from "@/components/form/inCard";
 import { createContext, useContext, useId, useState, type ReactNode } from "react";
 
-import { CardIcon } from "@/components/CardIcon";
-import { IconChevronDown, IconChevronUp } from "@/components/icons";
 import { SIDE_COLUMN_LINK, SideColumnRowContent } from "@/components/SideColumn";
 import { ActionArea } from "@/components/ui/button";
 
-import { t } from "@lingui/core/macro";
 export const SectionCardRowContext = createContext(false);
 /** Thẻ luôn mở: header chỉ là tiêu đề, không có nút thu gọn. */
 export const SectionCardFixedContext = createContext(false);
@@ -13,7 +12,7 @@ export const SectionCardFixedContext = createContext(false);
 const KEY_PREFIX = "family-tree:section-open:";
 
 export const CARD_TEXT_ACTION =
-  "inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-sm text-primary transition-colors hover:bg-hover hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "card-text-action inline-flex min-h-10 items-center gap-1 rounded-full px-3 text-sm text-primary transition-colors hover:bg-hover hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 function readOpen(id: string, def: boolean): boolean {
   try {
@@ -98,7 +97,9 @@ export function SectionCard({
           {open && (
             <>
               <div className={bodyClassName}>
-                <SectionCardRowContext.Provider value={false}>{children}</SectionCardRowContext.Provider>
+                <InCardContext.Provider value>
+                  <SectionCardRowContext.Provider value={false}>{children}</SectionCardRowContext.Provider>
+                </InCardContext.Provider>
               </div>
               {footer && (
                 <ActionArea>
@@ -114,95 +115,26 @@ export function SectionCard({
     );
   }
 
-  const heading = (
-    <>
-      <CardIcon>{icon}</CardIcon>
-      <span className="min-w-0">
-        <span
-          id={titleId}
-          role="heading"
-          aria-level={3}
-          className="block break-words text-[17px] font-semibold leading-[1.35]"
-        >
-          {title}
-        </span>
-        {(!row || !open || rowSubtitle) && (
-          <span
-            id={descriptionId}
-            {...(row && rowSubtitle ? { "data-section-subtitle": true } : { "data-section-description": true })}
-            className={row ? (rowSubtitle ? "mt-0.5 block text-[13px] leading-snug text-muted-foreground" : "sr-only") : "mt-[3px] line-clamp-2 text-[15px] text-muted-foreground sm:text-[13px]"}
-          >
-            {description}
-          </span>
-        )}
-      </span>
-    </>
-  );
-
   return (
     <section
       aria-label={title}
       data-open={open}
       data-section-card={row ? "row" : "card"}
-      className="min-w-0 overflow-hidden rounded-[18px] bg-card"
+      className="app-card min-w-0 overflow-hidden rounded-[18px] bg-card"
     >
-      <header className={`flex items-center gap-3 px-3.5 ${open && !row ? "border-b" : ""} ${fixed ? "!pr-3.5" : ""}`}>
-        {fixed ? (
-          <div className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2.5">{heading}</div>
-        ) : (
-        <button
-          type="button"
-          onClick={toggle}
-          aria-expanded={open}
-          aria-labelledby={titleId}
-          aria-describedby={!row || !open || rowSubtitle ? descriptionId : undefined}
-          className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {heading}
-        </button>
-        )}
-        {open && !row && action}
-        {row && (rowSummary ?? action) != null && (
-          <span className="overview-row-summary text-end text-[13px] text-muted-foreground">
-            {rowSummary ?? action}
-          </span>
-        )}
-        {!fixed && (
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={open ? t`Thu gọn ${title}` : t`Mở rộng ${title}`}
-          aria-expanded={open}
-          aria-describedby={!row || !open || rowSubtitle ? descriptionId : undefined}
-          className="group inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground"
-        >
-          {/* Vùng bấm 44px, vòng sáng khi rê chuột chỉ 32px. */}
-          <span className="grid size-8 place-items-center rounded-full group-hover:bg-hover">
-          {toggleStyle === "window" ? (
-            <span aria-hidden="true">{open ? "–" : "□"}</span>
-          ) : open ? (
-            <IconChevronUp className="size-[22px]" />
-          ) : (
-            <IconChevronDown className="size-[22px]" />
-          )}
-          </span>
-        </button>
-        )}
-      </header>
+      <CardHead title={title} subtitle={description} icon={icon} open={open} onToggle={fixed ? undefined : toggle}
+        titleId={titleId} descriptionId={descriptionId} action={action} row={row} rowSubtitle={rowSubtitle}
+        rowSummary={rowSummary} toggleStyle={toggleStyle} />
       {(open || row) && (
-        <div hidden={!open} className={bodyClassName}>
+        <div hidden={!open} className={`app-card-body ${bodyClassName}`}>
           <SectionCardFixedContext.Provider value={false}>
-            <SectionCardRowContext.Provider value={false}>{children}</SectionCardRowContext.Provider>
+            <InCardContext.Provider value>
+              <SectionCardRowContext.Provider value={false}>{children}</SectionCardRowContext.Provider>
+            </InCardContext.Provider>
           </SectionCardFixedContext.Provider>
         </div>
       )}
-      {open && footer && (
-        <ActionArea>
-          <footer className="flex flex-wrap items-center justify-end gap-2 border-t bg-muted/20 px-3 py-2 sm:px-4">
-            {footer}
-          </footer>
-        </ActionArea>
-      )}
+      {open && footer && <CardFoot>{footer}</CardFoot>}
     </section>
   );
 }

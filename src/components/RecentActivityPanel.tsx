@@ -33,18 +33,6 @@ const ACTION_LABEL: Record<string, string> = lazyMessages({
   delete: msg`Xoá`,
 }) as Record<string, string>;
 
-/**
- * Badge color theo action — khớp `/audit` để 2 panel cùng visual:
- *   insert = emerald, update = blue, delete = destructive.
- */
-const ACTION_BADGE: Record<string, string> = {
-  insert:
-    "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30",
-  update:
-    "bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30",
-  delete: "bg-destructive/10 text-destructive border border-destructive/30",
-};
-
 function formatRelative(iso: string): string {
   const then = new Date(iso).getTime();
   const now = Date.now();
@@ -72,11 +60,10 @@ function entityName(r: AuditRow): string {
 
 /**
  * "Hoạt động gần đây" trên Dashboard — same visual contract như trang
- * `/audit`: flat list, badge action color-coded, time relative dạt
- * phải. Chỉ ngắn (limit=8) và không có nút Khôi phục / Xem JSON
+ * `/audit`: danh sách phẳng, mỗi việc hai dòng. Chỉ ngắn (limit=5) và không có nút Khôi phục / Xem JSON
  * (those live in /audit).
  */
-export function RecentActivityPanel({ clanId, limit = 8 }: Props) {
+export function RecentActivityPanel({ clanId, limit = 5 }: Props) {
   const { user } = useAuth();
   const userId = user?.id ?? "";
 
@@ -101,7 +88,7 @@ export function RecentActivityPanel({ clanId, limit = 8 }: Props) {
       id="activity"
       icon={<IconScroll />}
       title={t`Hoạt động gần đây`}
-      description={t`Xem ai vừa thêm hoặc sửa thông tin trong gia phả.`}
+      description={t`Ai vừa thêm, sửa gì.`}
       bodyClassName="p-0"
       footer={
         <Link
@@ -112,7 +99,8 @@ export function RecentActivityPanel({ clanId, limit = 8 }: Props) {
         </Link>
       }
     >
-      <ul className="divide-y overflow-hidden">
+      {/* Mỗi việc hai dòng: tên ở trên, "việc gì · loại · lúc nào" ở dưới — một cột chữ, không ô màu, không cột phải. */}
+      <ul className="apple-lines [&>li+li]:relative [&>li+li]:before:absolute [&>li+li]:before:inset-x-3.5 [&>li+li]:before:top-0 [&>li+li]:before:border-t-[0.5px] [&>li+li]:before:border-[color:var(--ke)]">
         {data.rows.map((r) => {
           const action = (r.action as AuditAction) || "update";
           const linkTarget =
@@ -120,33 +108,16 @@ export function RecentActivityPanel({ clanId, limit = 8 }: Props) {
               ? `/clans/${clanId}/people/${r.entity_id}`
               : `/clans/${clanId}/audit`;
           return (
-            <li key={r.id} className="hover:bg-hover transition-colors">
-              <Link
-                to={linkTarget}
-                className="flex items-center gap-3 px-3 sm:px-4 py-2.5"
-              >
-                <span
-                  className={`inline-flex items-center rounded px-1.5 py-0.5 text-xs font-medium shrink-0 ${ACTION_BADGE[action] ?? "bg-muted"}`}
-                >
-                  {ACTION_LABEL[action] ?? action}
+            <li key={r.id}>
+              <Link to={linkTarget} className="block px-3.5 py-2 hover:text-primary">
+                <span className="block truncate text-[15px] font-medium">{entityName(r)}</span>
+                <span className="block truncate text-[13px] text-muted-foreground">
+                  <span className={action === "delete" ? "text-destructive" : undefined}>{ACTION_LABEL[action] ?? action}</span>
+                  {" · "}{ENTITY_LABEL[r.entity_type] ?? r.entity_type}{" · "}
+                  <time dateTime={r.changed_at} title={new Date(r.changed_at).toLocaleString(currentIntlTag())}>
+                    {formatRelative(r.changed_at)}
+                  </time>
                 </span>
-
-                <div className="flex-1 min-w-0 flex items-baseline gap-1.5 truncate">
-                  <span className="text-xs text-muted-foreground shrink-0">
-                    {ENTITY_LABEL[r.entity_type] ?? r.entity_type}
-                  </span>
-                  <span className="text-sm font-medium truncate">
-                    {entityName(r)}
-                  </span>
-                </div>
-
-                <time
-                  className="text-xs text-muted-foreground tabular-nums shrink-0"
-                  dateTime={r.changed_at}
-                  title={new Date(r.changed_at).toLocaleString(currentIntlTag())}
-                >
-                  {formatRelative(r.changed_at)}
-                </time>
               </Link>
             </li>
           );

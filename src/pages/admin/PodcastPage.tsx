@@ -259,7 +259,7 @@ export default function PodcastPage() {
         <SidePanel
           open={panel !== null}
           title={panel?.mode === "edit" ? t`Sửa tập` : t`Tập podcast`}
-          subtitle={panel?.episode.title}
+          subtitle={(panel?.episode.title) ?? t`Nội dung tập phát.`}
           onClose={() => setPanel(null)}
           guard={panel?.mode === "edit"}
         >
@@ -536,7 +536,7 @@ function FacebookConnection() {
         </Alert>
       )}
 
-      <SidePanel open={open} title={t`Nối Trang Facebook`} onClose={() => { setOpen(false); setPages([]); }} guard>
+      <SidePanel open={open} title={t`Nối Trang Facebook`} subtitle={t`Để đăng tập mới lên Trang.`} onClose={() => { setOpen(false); setPages([]); }} guard>
         <FormSection footer={<Trans>Lấy ở developers.facebook.com: App ID và App Secret trong Cài đặt › Cơ bản; token người dùng cần quyền pages_show_list, pages_read_engagement, pages_read_user_content. Token ngắn hạn cũng được — máy chủ sẽ tự đổi sang loại dài hạn.</Trans>}>
           <TextField id="fb-app-id" label="App ID" value={appId} onChange={(e) => setAppId(e.target.value)} placeholder={t`Mã ứng dụng Facebook`} />
           <TextField id="fb-app-secret" label={t`App Secret`} type="password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} placeholder={t`Không được lưu lại`} />

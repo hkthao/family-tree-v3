@@ -179,7 +179,7 @@ export function AppDrawer({ open, onClose }: Props) {
           </button>
         </header>
 
-        <div className="px-3 py-2">
+        <div className="px-[8px] pb-[8px]">
           <SearchInput
             label={t`Tìm trong menu`}
             value={menuQuery}
@@ -188,7 +188,7 @@ export function AppDrawer({ open, onClose }: Props) {
           />
         </div>
 
-        <nav className="mx-3 my-1 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[14px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav className="mx-[8px] min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-[14px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {needle && visibleSections.length === 0 && (
             <p className="px-1 py-3 text-sm text-muted-foreground">
               <Trans>Không có mục nào khớp "{menuQuery}".</Trans>
@@ -198,7 +198,7 @@ export function AppDrawer({ open, onClose }: Props) {
             const open = needle ? true : isOpen(section);
             return (
               // font-sans ở nhãn nhóm: <h2> mặc định ăn font serif của tiêu đề, phải cùng font với nhãn nhóm gập được.
-              <div key={section.id} className="mb-2 overflow-hidden rounded-[14px] bg-card">
+              <div key={section.id} className="mb-[8px] overflow-hidden rounded-[14px] bg-card last:mb-0">
                 {section.collapsible === false ? (
                   <h2 className="flex min-h-11 items-center border-b px-3.5 font-sans text-[15px] font-bold lg:text-sm">
                     {section.label}
@@ -279,7 +279,7 @@ export function AppDrawer({ open, onClose }: Props) {
         </nav>
 
         {/* Chân menu: ai đang đăng nhập + nút ⋮ cho các việc của tài khoản. */}
-        <footer className="space-y-2 px-3 pb-2 pt-2.5">
+        <footer className="space-y-[8px] px-[8px] py-[8px]">
           {profile ? (
             <div className="flex items-center gap-2 rounded-[14px] bg-card py-0.5 pl-2.5 pr-1 has-[button[title]:hover]:bg-hover">
               <button

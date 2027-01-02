@@ -67,7 +67,7 @@ export function NextStepCard({
         }}
         className={sideColumn ? `${SIDE_COLUMN_LINK} min-w-0 flex-1 !pr-0 hover:!bg-transparent` : "flex min-h-12 min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"}
       >
-        <span className={sideColumn ? "mt-0.5 shrink-0 text-primary [&>svg]:size-5" : "overview-row-icon"} aria-hidden="true"><IconSparkles /></span>
+        <span className={sideColumn ? "mt-0.5 grid w-7 shrink-0 justify-items-center text-primary [&>svg]:size-5" : "overview-row-icon"} aria-hidden="true"><IconSparkles /></span>
         <span className="min-w-0 flex-1">
           <span className={sideColumn ? "block" : `block pr-8 text-sm font-semibold leading-tight ${wrap ? "" : "truncate"}`}>
             {step.title}
@@ -86,7 +86,7 @@ export function NextStepCard({
           setTick((n) => n + 1);
         }}
         // Thẻ cùng màu với nút nên đổi nền tròn sang màu nền trang cho thấy được.
-        className={sideColumn ? "mr-2 self-center bg-background" : "absolute right-1.5 top-1.5 bg-background"}
+        className={sideColumn ? "mr-2.5 self-center bg-background" : "absolute right-1.5 top-1.5 bg-background"}
       />
     </div>
   );

@@ -32,7 +32,7 @@ export function FilterDrawer({
   onClose: () => void;
   title?: string;
   /** Dòng phụ dưới tiêu đề. */
-  subtitle?: string | null;
+  subtitle: string | null | undefined;
   /** Lớp thêm cho lớp phủ ngoài cùng, vd `z-[80]` khi phải nổi trên khung cây. */
   className?: string;
   onReset?: () => void;
@@ -143,6 +143,7 @@ export function FilterDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        aria-describedby={subtitle ? `${titleId}-sub` : undefined}
         tabIndex={-1}
         onInputCapture={() => { dirty.current = true; }}
         onChangeCapture={() => { dirty.current = true; }}
@@ -191,11 +192,11 @@ export function FilterDrawer({
         } as CSSProperties}
       >
         {presentation !== "dialog" && <div aria-hidden="true" className="mx-auto mt-2 h-1 w-9 shrink-0 rounded-full bg-muted-foreground/35 lg:hidden" />}
-        <SheetHeader titleId={titleId} title={heading} subtitle={subtitle} onClose={() => void requestClose()} />
+        <SheetHeader titleId={titleId} title={heading} subtitleId={`${titleId}-sub`} subtitle={subtitle} onClose={() => void requestClose()} />
         <ActionArea>
           <InSidePanelContext.Provider value>
           <div data-filter-body className={cn(
-            "flex min-h-0 flex-auto flex-col space-y-3 overflow-y-auto overscroll-contain rounded-[18px] px-[var(--sheet-x)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0 [&>form]:flex [&>form]:flex-[1_0_auto] [&>form]:flex-col",
+            "flex min-h-0 flex-auto flex-col space-y-3 overflow-y-auto overscroll-contain px-[var(--sheet-x)] pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0 [&>form]:flex [&>form]:flex-[1_0_auto] [&>form]:flex-col",
             noFooter ? "mb-3.5" : "pb-3",
             // Form có hàng nút: hàng nút là chân ngăn, dính sát đáy.
             "[&:has(.panel-action-bar)]:mb-0 [&:has(.panel-action-bar)]:pb-0",

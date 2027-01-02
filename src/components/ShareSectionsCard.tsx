@@ -21,7 +21,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -158,7 +157,8 @@ function useSharePicker(clanId: string, autoSave: boolean) {
     if (n.has(k)) n.delete(k);
     else n.add(k);
     setPicked(n);
-    if (autoSave) save.mutate(n, { onSuccess: () => toast.success(t`Đã lưu`) });
+    // Lưu hỏng thì trả công tắc về như cũ, kẻo tưởng đã ẩn mà người ngoài vẫn xem được.
+    if (autoSave) save.mutate(n, { onSuccess: () => toast.success(t`Đã lưu`), onError: () => setPicked(picked) });
   };
   const saveNow = () =>
     save.mutate(picked, {
@@ -193,11 +193,12 @@ function ShareSectionsList({
 }) {
   const { data, save, picked, toggle } = picker;
   return (
-    <DividedList className={compact ? "[&>*+*]:before:left-[46px]" : "grid min-w-0 !rounded-[14px] [&>*+*]:before:hidden"}>
+    <DividedList className={compact ? "[&>*+*]:before:left-[46px] [&>*+*]:before:right-[14px]" : "grid min-w-0 !rounded-[14px] [&>*+*]:before:hidden"}>
       {SHARE_SECTIONS.map((k) => {
         const l = sectionLabel(k);
         return (
           <CheckRow
+            toggle
             key={k}
             icon={SECTION_ICONS[k]}
             title={l.hint}
@@ -242,21 +243,18 @@ export function ShareSectionsPicker({
 
 /** Card "Link chia sẻ hiển thị gì" ở trang Cài đặt dòng họ. */
 export function ShareSectionsCard({ clanId }: { clanId: string }) {
-  const picker = useSharePicker(clanId, false);
+  const picker = useSharePicker(clanId, true);
   return (
     <Card>
       <CardHeader>
         <CardTitle>{t`Trang dòng họ hiển thị gì`}</CardTitle>
         <CardDescription>
-          {t`Ngoài cây gia phả, chọn các phần cho người ngoài họ xem. Áp cho link chia sẻ (/share/…) và, với dòng họ ở chế độ Công khai, cả người xem công khai: Di sản, Mộ phần, Sự kiện bỏ tick là ẩn với mọi người ngoài họ. Mặc định không chia sẻ thêm gì.`}
+          {t`Ngoài cây gia phả, chọn các phần cho người ngoài họ xem. Áp cho link chia sẻ (/share/…) và, với dòng họ ở chế độ Công khai, cả người xem công khai: Di sản, Mộ phần, Sự kiện tắt đi là ẩn với mọi người ngoài họ. Mặc định không chia sẻ thêm gì.`}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <ShareSectionsList picker={picker} compact={false} />
       </CardContent>
-      <CardFooter className="justify-end">
-        <ShareSaveButton picker={picker} />
-      </CardFooter>
     </Card>
   );
 }

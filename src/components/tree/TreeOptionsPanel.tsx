@@ -88,7 +88,7 @@ export function TreeOptionsPanel({
   const treeView = (view ?? "tree") === "tree";
   return (
     <div className="flex flex-col gap-3">
-      <CollapsibleSection title={t`Phạm vi hiển thị`}>
+      <CollapsibleSection title={t`Phạm vi hiển thị`} description={t`Chọn phần cây muốn xem.`}>
       {!hideMode && (
         <SelectRow
           id="tree-kind"
@@ -159,7 +159,7 @@ export function TreeOptionsPanel({
       </CollapsibleSection>
       {mode === "2d" && treeView && (
         <>
-          <CollapsibleSection title={t`Giao diện cây`}>
+          <CollapsibleSection title={t`Giao diện cây`} description={t`Chọn kiểu vẽ cây.`}>
           <SelectRow
             id="tree-orient"
             label={t`Hướng cây`}
@@ -219,7 +219,7 @@ export function TreeOptionsPanel({
         </>
       )}
       {treeView && (mode === "2d" || paternalOption) && (
-        <CollapsibleSection title={t`Tuỳ chọn hiển thị`}>
+        <CollapsibleSection title={t`Tuỳ chọn hiển thị`} description={t`Bật, tắt thông tin trên cây.`}>
           {mode === "2d" && (
             <CheckRow icon={<IconLink />}
               label={t`Hiện nhánh chưa nối`}
@@ -240,7 +240,7 @@ export function TreeOptionsPanel({
       )}
       {/* Font tên + avatar mặc định áp dụng cho 2D, 3D và Thư mục; biểu đồ quạt không dùng hai ô này nên ẩn. */}
       {mode !== "fan" && (
-        <CollapsibleSection title={t`Font chữ`}>
+        <CollapsibleSection title={t`Font chữ`} description={t`Chọn kiểu chữ dễ đọc.`}>
           <SelectRow
             id="tree-font"
             label={t`Font tên`}

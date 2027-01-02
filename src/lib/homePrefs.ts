@@ -30,7 +30,6 @@ export const HOME_CARD_KEYS = [
   "map",
   "timeline",
   "quick",
-  "profile",
   "photos",
   "completion",
   "podcast",

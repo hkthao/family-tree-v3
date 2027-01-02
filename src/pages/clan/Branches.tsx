@@ -265,7 +265,7 @@ export default function Branches() {
               ? t`Sửa chi`
               : t`Chi (nhánh)`
         }
-        subtitle={panel && panel.mode !== "new" ? panel.branch.name : undefined}
+        subtitle={(panel && panel.mode !== "new" ? panel.branch.name : undefined) ?? t`Một nhánh trong họ.`}
         onClose={() => setPanel(null)}
         guard={panel?.mode !== "view"}
       >

@@ -381,7 +381,7 @@ export function ContributeDialog({
                 </FormSection>}
               </div>
 
-              <FormSection className="mt-5 border-t pt-4" title={t`Thông tin liên hệ — admin có thể cần xác nhận với bạn.`}>
+              <FormSection className="mt-5 border-t pt-4" title={t`Thông tin liên hệ`} icon={<IconUser />} subtitle={t`Admin có thể cần xác nhận với bạn.`}>
                 {isGuest && <>
                   <TextField id="contribute-submitter-name" label={t`Tên của bạn`} icon={<IconUser />} value={submitterName} onChange={(e) => setSubmitterName(e.target.value)} placeholder={t`Nguyễn Văn B`} />
                   <TextField id="contribute-submitter-contact" label={t`Email hoặc số điện thoại`} icon={<IconMail />} value={submitterContact} onChange={(e) => setSubmitterContact(e.target.value)} placeholder="email@example.com" />

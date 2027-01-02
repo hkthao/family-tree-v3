@@ -71,7 +71,7 @@ export function ReportPanel({
       title={
         target?.kind === "comment" ? t`Báo cáo bình luận` : t`Báo cáo nội dung`
       }
-      subtitle={target?.name}
+      subtitle={(target?.name) ?? t`Báo cho người duyệt.`}
     >
       <form onSubmit={submit} className="flex flex-1 flex-col space-y-4">
         <FormSection footer={

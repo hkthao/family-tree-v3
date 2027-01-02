@@ -297,7 +297,7 @@ export function CalendarDateInput({
         )}
       </div>
 
-      <SidePanel open={canChiUiOpen} onClose={() => setCanChiUiOpen(false)} size="narrow" title={t`Chọn năm theo Can Chi`} guard={false}>
+      <SidePanel open={canChiUiOpen} onClose={() => setCanChiUiOpen(false)} size="narrow" title={t`Chọn năm theo Can Chi`} subtitle={t`Khi chỉ nhớ năm âm lịch.`} guard={false}>
         <div className="space-y-2">
           <SearchInput label={t`Tìm Can Chi hoặc năm`} placeholder={t`Gõ Can Chi hoặc năm`} value={canChiQuery} onChange={(e) => setCanChiQuery(e.target.value)} />
           <div className="overflow-hidden rounded-2xl bg-card">

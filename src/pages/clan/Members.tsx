@@ -350,7 +350,7 @@ export default function Members() {
       <SidePanel
         open={panel !== null}
         title={panel?.mode === "edit" ? t`Sửa thành viên` : t`Thành viên`}
-        subtitle={panel?.member.display_name ?? undefined}
+        subtitle={(panel?.member.display_name ?? undefined) ?? t`Quyền trong dòng họ.`}
         onClose={() => setPanel(null)}
         guard={panel?.mode === "edit"}
       >

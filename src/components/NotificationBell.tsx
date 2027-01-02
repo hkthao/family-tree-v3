@@ -136,7 +136,7 @@ function NotificationGroup({ title, rows, expanded, onOpen }: {
 }) {
   if (rows.length === 0) return null;
   return (
-    <CollapsibleCard title={title} description="" className="bg-transparent" contentClassName="p-0 sm:p-0">
+    <CollapsibleCard title={title} description={t`${rows.length} thông báo.`} className="bg-transparent" contentClassName="p-0 sm:p-0">
       <ul className="overflow-hidden rounded-2xl bg-card">
         {rows.map((row) => (
           <NotificationRow key={row.key} row={row} expanded={expanded === row.key} onOpen={onOpen} />
@@ -277,7 +277,7 @@ export function NotificationBell() {
 
       <SidePanel
         open={open}
-        title={t`Thông báo`}
+        title={t`Thông báo`} subtitle={t`Việc mới trong dòng họ.`}
         onClose={closePanel}
         bare
         guard={false}

@@ -1,5 +1,5 @@
 import { DividedList } from "@/components/DividedList";
-import { IconHelp } from "@/components/icons";
+import { IconHelp, IconSliders, IconUpDown } from "@/components/icons";
 import { PageHeader } from "@/components/PageHeader";
 import { FilterGroup } from "@/components/form/FilterGroup";
 import { FormSection } from "@/components/form/FormSection";
@@ -538,7 +538,7 @@ function PeopleList({
                 { value: "grid", label: t`Thẻ` },
               ]}
             />
-            <FilterGroup title={t`Lọc`}>
+            <FilterGroup title={t`Lọc`} icon={<IconSliders />} subtitle={t`Chọn ai được hiện trong danh sách.`}>
             <FilterableSelect
               icon={<IconGrid />}
               value={branchId}
@@ -569,7 +569,7 @@ function PeopleList({
                 : null}
             </Select>
             </FilterGroup>
-            <FilterGroup title={t`Sắp xếp`}>
+            <FilterGroup title={t`Sắp xếp`} icon={<IconUpDown />} subtitle={t`Chọn thứ tự danh sách.`}>
             <Select
               icon={<IconList />}
               value={sort}
@@ -597,7 +597,7 @@ function PeopleList({
       <FilterDrawer
         open={branchOpen}
         onClose={() => setBranchOpen(false)}
-        title={t`Chi họ`}
+        title={t`Chi họ`} subtitle={t`Chọn chi muốn xem.`}
         footer={
           <Button
             type="button"
@@ -611,7 +611,7 @@ function PeopleList({
           </Button>
         }
       >
-        <FormSection title={t`Đặt chi cho ${selected.size} người đã chọn`}>
+        <FormSection title={t`Đặt chi cho ${selected.size} người đã chọn`} icon={<IconTree />} subtitle={t`Chọn chi rồi bấm nút bên dưới.`}>
           <RichSelect
             variant="row"
             searchable

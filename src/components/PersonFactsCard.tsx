@@ -3,7 +3,6 @@ import { TextAreaField } from "@/components/form/TextAreaField";
 import { useState } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
-import { CardIcon } from "@/components/CardIcon";
 import { FormSection } from "@/components/form/FormSection";
 import { TextField } from "@/components/form/TextField";
 import { CheckRow } from "@/components/form/CheckRow";
@@ -113,14 +112,8 @@ export function PersonFactsCard({
   return (
     <>
       <CollapsibleCard
-        description={t`Xem người này từng làm nghề gì, sống ở đâu và có những dịp đáng nhớ nào.`}
-        title={
-          <>
-            <CardIcon><IconBook /></CardIcon>
-            {t`Nghề nghiệp & sự kiện khác`}
-          </>
-        }
-        titleClassName="inline-flex items-center gap-2"
+        description={t`Nghề, nơi ở, dịp đáng nhớ.`}
+        icon={<IconBook />} title={t`Nghề nghiệp & sự kiện khác`}
         contentClassName="space-y-2"
         footer={
           canEdit && (
@@ -389,7 +382,7 @@ function FactForm({
         });
       }}
     >
-      <FormSection title={t`Nội dung & thời gian`} footer={t`Loại mục, nội dung chính, nơi diễn ra, năm và ngày âm lịch — nhớ gì điền nấy.`}>
+      <FormSection title={t`Nội dung & thời gian`} icon={<IconScroll />} subtitle={t`Việc gì, ở đâu, khi nào.`} footer={t`Loại mục, nội dung chính, nơi diễn ra, năm và ngày âm lịch — nhớ gì điền nấy.`}>
           <RichSelect variant="row" id="pf-tag" label={t`Loại`} ariaLabel={t`Loại`} icon={<IconList />} value={tag} onChange={(v) => setTag(v as FactTag)} searchable options={FACT_TAGS.map((x) => ({ value: x, label: factLabel(x) }))} />
         {tag === "EVEN" && (
             <TextField

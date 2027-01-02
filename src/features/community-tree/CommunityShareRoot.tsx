@@ -332,7 +332,7 @@ function ShareTreePage() {
       <FilterDrawer
         open={showOpts}
         onClose={() => setShowOpts(false)}
-        title={t`Tuỳ chọn cây`}
+        title={t`Tuỳ chọn cây`} subtitle={t`Chỉnh cách xem cây.`}
         presentation="popover"
       >
         <div className="flex flex-col gap-4">

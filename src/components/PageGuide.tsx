@@ -148,7 +148,7 @@ export function PageGuide({
       {open && !column && (
         <SidePanel
           open
-          title={t`Hướng dẫn`}
+          title={t`Hướng dẫn`} subtitle={t`Cách dùng trang này.`}
           onClose={() => setOpen(false)}
           guard={false}
           trapFocus

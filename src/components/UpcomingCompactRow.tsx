@@ -1,3 +1,4 @@
+import { DateTile } from "@/components/DateTile";
 import { t } from "@lingui/core/macro";
 import { Link } from "react-router-dom";
 
@@ -33,10 +34,7 @@ export function UpcomingCompactRow({
 
   const inner = (
     <>
-      <div className="flex min-h-9 w-7 shrink-0 flex-col items-center justify-center self-start rounded-md bg-soft text-primary">
-        <span className="text-base font-bold leading-none tabular-nums">{day}</span>
-        <span className="mt-0.5 text-[11px] leading-none">{t`Th${month}`}</span>
-      </div>
+      <DateTile day={day} month={month} className="self-start" />
       <div className="min-w-0 flex-1">
         <p>{event.title}</p>
         <p className="text-[13px] text-muted-foreground">

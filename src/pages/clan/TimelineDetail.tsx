@@ -214,7 +214,7 @@ export default function TimelineDetail({ forPerson, leading }: {
       <FilterDrawer
         open={showOpts}
         onClose={() => setShowOpts(false)}
-        title={t`Tuỳ chọn dòng thời gian`}
+        title={t`Tuỳ chọn dòng thời gian`} subtitle={t`Chỉnh, chia sẻ, in.`}
         presentation="popover"
         footer={<>
                   <Button

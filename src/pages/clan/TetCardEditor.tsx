@@ -417,7 +417,7 @@ export default function TetCardEditor({
           )}
 
           {(toId || fromId) && (
-            <FormSection title={t`Nhóm người nhận`}>
+            <FormSection title={t`Nhóm người nhận`} icon={<IconUsers />} subtitle={t`Chọn ai nhận thiệp.`}>
               {audiences.map((a) => (
                 <ChoiceRow
                   key={a.id}

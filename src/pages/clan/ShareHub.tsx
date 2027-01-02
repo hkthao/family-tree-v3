@@ -405,9 +405,9 @@ export default function ShareHub({
         onClose={() => setOpenKey(null)}
         title={selected?.title ?? ""}
         subtitle={
-          selected
+          (selected
             ? `${KIND_LABEL(selected.kind)} · ${selected.subtitle}`
-            : undefined
+            : undefined) ?? t`Gửi cho người thân.`
         }
         guard={false}
       >
@@ -577,7 +577,7 @@ function Detail({
         </div>
       </div>
 
-      <FormSection title={t`Đường dẫn`} footer={scopeNote(item.kind)}>
+      <FormSection title={t`Đường dẫn`} icon={<IconLink />} subtitle={t`Link đang được chia sẻ.`} footer={scopeNote(item.kind)}>
         <div className="flex min-h-[52px] items-center gap-2 px-4 py-2">
           <code className="min-w-0 flex-1 truncate text-sm" title={url}>
             {url}
@@ -590,7 +590,7 @@ function Detail({
       </FormSection>
 
       {canExtend && (
-        <FormSection title={t`Gia hạn`} footer={item.source === "card" ? t`Thiệp giới thiệu gia phả tối đa 90 ngày kể từ lúc gia hạn.` : undefined}>
+        <FormSection title={t`Gia hạn`} icon={<IconClock />} subtitle={t`Cho link dùng thêm thời gian.`} footer={item.source === "card" ? t`Thiệp giới thiệu gia phả tối đa 90 ngày kể từ lúc gia hạn.` : undefined}>
           {EXTEND.map((e) => (
             <ActionRow key={e.d} icon={<IconPlus />} label={e.label()} disabled={extend.isPending} onClick={() => extend.mutate(e.d)} />
           ))}

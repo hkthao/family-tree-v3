@@ -4,9 +4,9 @@ import { CollapsibleCard } from "@/components/CollapsibleCard";
 import { FormSection } from "@/components/form/FormSection";
 
 /** Một thẻ thu gọn được chứa các hàng chọn (ngăn kéo Tuỳ chọn cây, Xuất sổ). */
-export function CollapsibleSection({ title, description = "", children }: {
+export function CollapsibleSection({ title, description, children }: {
   title: string;
-  description?: string;
+  description: string;
   children: ReactNode;
 }) {
   return (

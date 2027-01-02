@@ -164,7 +164,7 @@ export function ClansTab() {
       <SidePanel
         open={panel !== null}
         title={panel?.mode === "edit" ? t`Sửa hạn mức dòng họ` : t`Dòng họ`}
-        subtitle={panel?.clan.name}
+        subtitle={(panel?.clan.name) ?? t`Hạn mức và thông tin.`}
         onClose={closePanel}
         guard={panel?.mode === "edit"}
       >

@@ -36,7 +36,7 @@ export function CustomViewPanel({
   return (
     <SidePanel
       open
-      title={t`Sổ tay Văn hoá`}
+      title={t`Sổ tay Văn hoá`} subtitle={t`Phong tục, lễ nghi.`}
       onClose={onClose}
       size="lg"
       guard={false}

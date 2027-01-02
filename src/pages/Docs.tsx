@@ -119,7 +119,7 @@ function Index() {
       {viewingArticle && (
         <SidePanel
           open
-          title={t`Hướng dẫn`}
+          title={t`Hướng dẫn`} subtitle={t`Chọn bài để đọc.`}
           onClose={closeDoc}
           size="lg"
           guard={false}

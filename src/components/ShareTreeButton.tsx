@@ -14,6 +14,7 @@ import {
   IconCheck,
   IconCopy,
   IconExternalLink,
+  IconEye,
   IconLink,
   IconQrCode,
 } from "@/components/icons";
@@ -143,7 +144,7 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
 
           {shareUrl && (
             <>
-              <FormSection title={t`Gửi link xem cây`}>
+              <FormSection title={t`Gửi link xem cây`} icon={<IconLink />} subtitle={t`Ai có link đều xem được cây.`}>
                 <FieldRow id="share-tree-url" label={t`Link chia sẻ`} icon={<IconLink />}
                   note={expiresAt && (
                     <Trans>
@@ -183,7 +184,7 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
                 clanId={clanId}
                 clanName={clanName}
                 trigger={(open, busy) => (
-                  <FormSection title={t`Nhờ cả nhà góp chuyện, ảnh cũ`}>
+                  <FormSection title={t`Nhờ cả nhà góp chuyện, ảnh cũ`} icon={<IconQrCode />} subtitle={t`Đăng ảnh kèm mã QR vào nhóm gia đình.`}>
                     <ActionRows
                       rows={[{
                         key: "invite",
@@ -205,13 +206,9 @@ export function ShareTreeButton({ clanId, clanName, compact, trigger, overview }
               {/* Chọn phần nào hiện ở tab Tổng quan của link (cài đặt cả họ, chỉ admin đổi được). */}
               {isClanAdmin(clan) && (
                 <>
-                  <section>
-                    <h2 className="field-section-caption px-4 pb-1.5 font-sans text-sm font-semibold text-muted-foreground">{t`Người nhận xem được thêm`}</h2>
+                  <FormSection title={t`Người nhận xem được thêm`} icon={<IconEye />} subtitle={t`Cây gia phả luôn có. Bật là lưu ngay, cho mọi link của dòng họ.`}>
                     <ShareSectionsPicker clanId={clanId} autoSave compact />
-                    <p className="field-section-caption px-4 pt-1.5 text-[15px] text-muted-foreground">
-                      {t`Cây gia phả luôn có. Tick là lưu ngay, áp dụng cho mọi link của dòng họ.`}
-                    </p>
-                  </section>
+                  </FormSection>
                 </>
               )}
             </>

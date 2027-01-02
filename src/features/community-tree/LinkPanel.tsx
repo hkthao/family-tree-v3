@@ -44,7 +44,7 @@ export function LinkPanel({
   });
   if (!person)
     return (
-      <SidePanel open={false} onClose={onClose} title={t`Nối với người đã có`}>
+      <SidePanel open={false} onClose={onClose} title={t`Nối với người đã có`} subtitle={t`Chọn đúng người để nối.`}>
         {null}
       </SidePanel>
     );

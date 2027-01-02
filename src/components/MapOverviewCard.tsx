@@ -67,7 +67,7 @@ export function MapOverviewCard({ clanId }: { clanId: string }) {
       id="map"
       icon={<IconMapPin />}
       title={t`Bản đồ dòng họ`}
-      description={t`Xem người trong họ sống ở những tỉnh nào.`}
+      description={t`Con cháu ở tỉnh nào.`}
       footer={
         <Link
           to={full}

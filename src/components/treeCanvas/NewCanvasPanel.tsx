@@ -43,7 +43,7 @@ export function NewCanvasPanel({
       guard={false}
     >
       <div className="flex flex-1 flex-col space-y-3">
-        <FormSection title={t`Bắt đầu với`} footer={warnUnsaved ? t`Thay đổi chưa lưu ở cây hiện tại sẽ không được giữ.` : undefined}>
+        <FormSection title={t`Bắt đầu với`} icon={<IconTree />} subtitle={t`Chọn cách dựng cây mới.`} footer={warnUnsaved ? t`Thay đổi chưa lưu ở cây hiện tại sẽ không được giữ.` : undefined}>
           <TextField
             id="new-canvas-name"
             label={t`Tên cây`}

@@ -212,7 +212,7 @@ export default function Mosaics() {
 
       <FilterDrawer
         open={creating}
-        title={t`Tạo bức ảnh ghép`}
+        title={t`Tạo bức ảnh ghép`} subtitle={t`Mỗi người góp một mảnh.`}
         onClose={() => setCreating(false)}
         guard
         noFooter

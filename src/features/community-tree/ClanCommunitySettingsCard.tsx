@@ -1,3 +1,4 @@
+import { HeadedCard } from "@/components/form/HeadedCard";
 import { CheckRow } from "@/components/form/CheckRow";
 import { FormSection } from "@/components/form/FormSection";
 import { t } from "@lingui/core/macro";
@@ -9,6 +10,8 @@ import {
   IconCheck,
   IconRefresh,
   IconTrash,
+  IconShield,
+  IconTree,
 } from "@/components/icons";
 import { useToast } from "@/components/Toast";
 import { Button } from "@/components/ui/button";
@@ -122,7 +125,7 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
 
   return (
     <Card id="dai-gia-pha" tabIndex={-1} className="scroll-mt-20">
-      <CardHeader className="sm:px-4">
+      <CardHeader>
         <CardTitle>{t`Đại gia phả`}</CardTitle>
         <CardDescription>
           {saved.data && (saved.data.has_imported_people
@@ -130,7 +133,7 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
             : t`Dòng họ chưa có hồ sơ trên Đại gia phả.`)}
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4 sm:px-4">
+      <CardContent className="space-y-[8px]">
         <ClanShareHelp addLabel={t`Lưu và đưa lên`} />
         {!sourceReady && (
           <Callout tone="info">
@@ -162,7 +165,7 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
         )}
         {preferences && (
           <fieldset disabled={busy || !sourceReady || !mayWrite || status.isError || saved.isError}>
-            <FormSection title={t`Người còn sống`} footer={t`Nếu bật, thông tin được chọn và quan hệ gia đình của người còn sống sẽ công khai cho mọi người.`}>
+            <FormSection title={t`Người còn sống`} icon={<IconShield />} subtitle={t`Có đưa lên hay không.`} footer={t`Nếu bật, thông tin được chọn và quan hệ gia đình của người còn sống sẽ công khai cho mọi người.`}>
               <CheckRow
                 checked={consent}
                 onChange={(event) => {
@@ -191,8 +194,8 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
           </fieldset>
         )}
         {(clan.kind !== "historical" || claimExists.data) && (
-          <div className="space-y-3">
-            <h3 className="field-section-caption px-4 font-sans text-sm font-semibold text-muted-foreground">{t`Lời khai hậu duệ`}</h3>
+          <HeadedCard title={t`Lời khai hậu duệ`} subtitle={t`Cho biết họ bạn nối với ai trên cây.`} icon={<IconTree />} storageKey="loi-khai">
+          <div className="space-y-3 p-3.5">
             {currentClaim && (
               <div className="space-y-1 text-sm">
                 <p>{descentAncestorLabel(currentClaim.ancestor_name)} · {descentLabel(currentClaim.gap)}</p>
@@ -218,9 +221,10 @@ function CommunitySettings({ clan, userId }: { clan: Clan; userId: string }) {
               </>
             )}
           </div>
+          </HeadedCard>
         )}
       </CardContent>
-      <CardFooter className="flex-wrap justify-end gap-2 sm:px-4">
+      <CardFooter className="flex-wrap">
         {claimExists.data && (
           <Button variant="outline" disabled={busy} onClick={() => claimAction.mutate("remove")}>
             <IconTrash className="mr-1.5 h-4 w-4" />{t`Gỡ lời khai`}

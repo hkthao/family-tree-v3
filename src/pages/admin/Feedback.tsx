@@ -251,7 +251,7 @@ export function FeedbackTab() {
       <SidePanel
         open={panel !== null}
         title={panel?.mode === "edit" ? t`Xử lý góp ý` : t`Góp ý`}
-        subtitle={panel ? formatTime(panel.row.created_at) : undefined}
+        subtitle={(panel ? formatTime(panel.row.created_at) : undefined) ?? t`Ý kiến người dùng.`}
         onClose={closePanel}
         guard={panel?.mode === "edit"}
       >

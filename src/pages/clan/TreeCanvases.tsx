@@ -310,7 +310,7 @@ export default function TreeCanvases() {
 
       <SidePanel
         open={!!editing}
-        title={t`Đổi tên cây`}
+        title={t`Đổi tên cây`} subtitle={t`Đặt tên dễ nhớ.`}
         onClose={() => setEditing(null)}
         guard={false}
       >

@@ -1,5 +1,4 @@
 import { CollapsibleCard } from "@/components/CollapsibleCard";
-import { CardIcon } from "@/components/CardIcon";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 
@@ -111,13 +110,7 @@ function ReignCard({
   return (
     <CollapsibleCard
       description={t`Xem tước hiệu, thời gian ở ngôi và thông tin về cha mẹ nuôi nếu có.`}
-      title={
-        <>
-          <CardIcon><IconScroll /></CardIcon>
-          {reigns.length > 0 ? t`Trị vì & tước hiệu` : t`Tước hiệu`}
-        </>
-      }
-      titleClassName="inline-flex items-center gap-2"
+      icon={<IconScroll />} title={reigns.length > 0 ? t`Trị vì & tước hiệu` : t`Tước hiệu`}
       contentClassName="space-y-4 text-base"
     >
       {reigns.map((r) => (

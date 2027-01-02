@@ -420,7 +420,7 @@ export function LadderView({
       <FilterDrawer
         open={optionsOpen}
         onClose={() => setOptionsOpen(false)}
-        title={t`Tuỳ chọn bậc thang`}
+        title={t`Tuỳ chọn bậc thang`} subtitle={t`Chỉnh cách hiển thị.`}
         presentation="popover"
         noFooter={desktop}
         footer={

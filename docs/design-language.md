@@ -6,6 +6,7 @@ code, chỉ lộ ra trên máy người dùng.** Phần ngăn kéo gom cách xem
 ghi và thứ tự nút. Hai phần cuối nói về **cỡ ô nhập / nút / form** và **Sổ gia
 phả PDF** (bố cục, bảng, thẻ, số trang và các bẫy của react-pdf).
 
+- [Quy tắc chốt](#quy-tắc-chốt-đọc-trước-dùng-cho-mọi-app)
 - [Control phải có icon](#control-phải-có-icon)
 - [Hiển thị ngày](#hiển-thị-ngày)
 - [Lưới trên màn hẹp](#lưới-trên-màn-hẹp)
@@ -16,6 +17,320 @@ phả PDF** (bố cục, bảng, thẻ, số trang và các bẫy của react-pd
 - [Thẻ và trang Tổng quan](#thẻ-và-trang-tổng-quan)
 - [Cột phụ và hướng dẫn trang](#cột-phụ-và-hướng-dẫn-trang)
 - [Điện thoại: lỗi đã gặp](#điện-thoại-lỗi-đã-gặp)
+
+---
+
+# Quy tắc chốt (đọc trước, dùng cho mọi app)
+
+Áp dụng cho app gia phả, app Lịch và app Nghi Lễ. Mục nào bên dưới (hoặc trong file thiết kế của app phụ)
+nói khác phần này thì **theo phần này**. Thêm quy tắc mới thì ghi vào đây, thay dòng cũ, không chép thêm bản thứ hai.
+
+## Người dùng và cách làm
+- Đa số là người lớn tuổi, dùng điện thoại. Vẽ và thử ở 360–390px trước, rồi máy tính (1440px). Luôn thử cả sáng và tối.
+- Màn mới đặt cạnh màn đã có để so. Cùng một việc thì cùng một control, cùng một chỗ.
+- Dùng từ 2 chỗ trở lên thì tách component: sửa một chỗ là đổi mọi nơi. Sửa quy tắc chung thì sửa cho cả ba app.
+- Kiểu Apple: nhóm trong thẻ, ít đường kẻ, không đường kẻ dọc, không vạch màu trang trí.
+
+## Chữ và màu
+
+### Chữ (typography)
+
+- **Họ chữ:** Be Vietnam Pro cho giao diện. App gia phả dùng thêm Noto Serif cho tiêu đề trang, tiêu đề ngăn kéo và tên dòng họ;
+  app Lịch và Nghi Lễ **chỉ** dùng Be Vietnam Pro.
+- **Cỡ gốc 17px**, dùng biến, không viết số lẻ:
+
+| Bậc | Điện thoại | Máy tính (≥1024px) | Dùng cho |
+|---|---|---|---|
+| `xs` | 13px | 13px | nhãn phụ nhỏ nhất, huy hiệu |
+| `sm` | 15px | 14px | dòng phụ, ghi chú |
+| `base` | 17px | 15px | chữ thân |
+| `lg` | 19px | 17px | tiêu đề thẻ (17px) |
+| `xl` | 21px | 19px | tiêu đề mục |
+| `2xl` | 24px | 24px | tiêu đề lớn (ngăn kéo 22px) |
+
+- **Không dưới 12px.** Nội dung người già phải đọc thì từ 15px. Chữ trong ô nhập từ 16px.
+- **Số ngày lớn** 48–64px đậm; ngày âm đi kèm 18–22px. Số dùng `tabular-nums` để cột thẳng.
+- **Độ đậm:** 400 chữ thân, 600 tiêu đề, nút và giá trị đã nhập, 700 cho tiêu đề lớn và số. Đổi trạng thái không đổi độ đậm (dùng viền chữ).
+- Chữ hoa đầu câu; không viết hoa toàn bộ. Đoạn dài căn đều hai bên; tiêu đề thì không.
+- Dòng cao: tiêu đề 1,3; chữ thân 1,4–1,6.
+
+### Màu, sáng và tối
+
+Dùng **biến màu**, không viết mã màu cứng trong component. Bảng dưới là chủ đề mặc định (ba app cùng màu).
+
+| Vai trò | Gia phả | Lịch, Nghi Lễ | Sáng | Tối |
+|---|---|---|---|---|
+| Nền trang | `--background` | `--bg` | `#E4E1DA` | `#0F0D0C` |
+| Thẻ | `--card` | `--card` | `#F1EFEA` | `#211C1A` |
+| Chữ | `--foreground` | `--ink` | `#292019` | `#F5F1EA` |
+| Chữ phụ | `--muted-foreground` | `--mut` | `#564C45` | `#BEB4A8` |
+| Đường kẻ, viền | `--border`, `--ke` | `--line` | `#C7C2B8` | `#4A413D` |
+| Đỏ son: nền nút, nhấn | `--primary` | `--son` | `#792A2A` | `#B03A3A` |
+| Đỏ son: **chữ, viền** | `--primary` / `--primary-text` | `--sont` | `#792A2A` | đỏ sáng hồng (khoảng `#F2A9A9`) |
+| Nền đang chọn | `--soft` | `--redbg` | `#EBDDD8` | `#4A3230` |
+
+Màu ý nghĩa: `--warn` cảnh báo, `--ok` thành công, `--del` nền nút xoá, `--destructive` lỗi và xoá hẳn, `--gold` viền và dấu nhấn nhỏ.
+
+**Quy tắc sáng tối**
+- Mọi màn đều có bản tối, kể cả máy tính. Có ba lựa chọn: Sáng, Tối, Theo máy; nút đổi ở thanh trên.
+- Bản tối tách lớp **bằng độ sáng**, không bằng bóng: nền < thẻ < lớp nổi (ngăn kéo, hộp thoại, menu: nền `#1C1816`, thẻ `#2D2725`). Menu trái phải sáng hơn nền trang.
+- Trong bản tối, chữ đỏ trên nền tối phải dùng màu đỏ sáng, không dùng màu nền nút.
+- Viền ô nhập đứng riêng ở bản tối sáng hơn viền thẻ để đạt tương phản 3:1.
+- Chữ đạt tương phản ít nhất 4,5:1. Không dùng riêng màu để báo ý nghĩa: kèm icon hoặc chữ.
+- Ảnh nền có chữ đè lên luôn có lớp phủ tối. Ô nền vàng (Rằm) dùng màu chữ cố định.
+- Chủ đề mùa (Tết, Noel…) chỉ đổi biến màu, nên component không được viết màu cứng.
+- Thanh trạng thái điện thoại: sáng màu đỏ son, tối cùng màu nền.
+
+## Sắp xếp và thứ tự ưu tiên thông tin
+
+### Thứ tự ưu tiên (chung cho mọi màn)
+Xếp theo câu hỏi người dùng mang tới khi mở màn, từ trên xuống:
+
+1. **Đang ở đâu:** tiêu đề trang, một câu mô tả.
+2. **Làm nhanh việc hay làm nhất:** ô tìm, các lối tắt.
+3. **Việc có hạn:** giỗ, sinh nhật, sự kiện sắp tới, nhắc việc.
+4. **Đi đến đâu:** thao tác nhanh, các mục chính.
+5. **Xem cho biết:** số liệu, bản đồ, ảnh, dòng thời gian.
+6. **Cần bổ sung:** mức đầy đủ, đóng góp mới.
+7. **Tham khảo:** hoạt động gần đây, podcast, hướng dẫn, tuỳ chỉnh.
+
+- Thứ thay đổi theo ngày đứng trên thứ ít đổi. Thứ phải làm đứng trên thứ để xem.
+- Thông tin phụ, ít dùng thì gập sẵn hoặc chuyển xuống cuối, không xoá khỏi tầm tìm.
+- Mỗi thông tin chỉ hiện một chỗ trên một màn.
+- Không có dữ liệu thì ẩn thẻ hoặc hiện lời mời bắt đầu, không để thẻ rỗng.
+- Trong một hàng, thứ quan trọng nhất đứng đầu: tên trước, ngày giờ sau, chi tiết phụ ở dòng hai.
+- Trong một form: ô bắt buộc trước, tuỳ chọn gập sau.
+
+### Điện thoại (dưới 1024px): một cột
+- Đúng thứ tự ưu tiên ở trên, không hai cột thẻ. Ô nhỏ đều nhau (lối tắt, thao tác nhanh, số liệu) thì được chia nhiều cột.
+- Màn đầu tiên (chưa cuộn) phải thấy tiêu đề, việc hay làm và việc sắp tới.
+- Điều hướng ở thanh tab dưới; menu đầy đủ mở bằng ngăn kéo.
+- Phần của cột phụ (gợi ý, lịch ngày, đố vui) xếp vào trong dòng nội dung, gom ở nhóm "Khác" cuối trang.
+- Nút Thêm là nút nổi, ẩn khi cuộn xuống, hiện khi cuộn lên.
+- Xem, sửa, thêm mở ngăn kéo từ đáy, không chuyển trang khi không cần.
+- Không cuộn ngang cả trang; chỉ hàng chip, hàng tab được cuộn ngang.
+
+### Máy tính (từ 1024px): chia cột
+- **Menu trái** (điều hướng, đủ mục) · **nội dung chính** · **cột phụ "Dành cho bạn"** khi màn đủ rộng (từ 1200px).
+- Nội dung chính xếp **2 thẻ một hàng** cho các thẻ cùng mức ưu tiên, đọc trái sang phải rồi xuống dưới. Hai thẻ một hàng cao bằng nhau.
+- Thẻ dài cạnh thẻ ngắn thì xếp chồng hai thẻ ngắn cùng cột (Số liệu bên trái; Bản đồ và Ảnh gia đình bên phải).
+- Thẻ cần bề ngang (thao tác nhanh, dòng thời gian, bảng) chiếm cả hàng.
+- Nửa hàng bị hẹp thì nội dung trong thẻ tự xếp dọc (theo bề rộng thẻ, không theo bề rộng màn).
+- Không bỏ trống bề ngang; không kéo một dòng chữ hay một nút ra hết màn rộng.
+- Đỉnh và mép các cột thẳng nhau; đáy khung nội dung ngang đáy menu trái.
+- Cột phụ chỉ chứa thứ tham khảo và gợi ý; việc chính không được chỉ nằm ở đó. Đóng được, và nhớ lựa chọn.
+- Ngăn kéo mở bên phải, cao hết màn; hộp thoại ở giữa.
+
+### Giữa hai cỡ
+- Cùng một nội dung, cùng thứ tự đọc: đổi số cột, không đổi thứ tự hay bớt tính năng.
+- Kiểm ở 360, 390, khoảng 1100 và 1440px.
+
+## Khoảng cách (đo bằng số, không nhìn bằng mắt)
+| Chỗ | Số đo |
+|---|---|
+| Lề trang, lề cột bên và menu trái | 8px |
+| Khe giữa hai thẻ, **cả dọc lẫn ngang** | 8px |
+| Đầu thẻ: đỉnh → chữ, mép trái → icon | 14px |
+| Dưới dòng phụ → đường kẻ đầu thẻ | 7px (thẻ đang gập: 14px) |
+| Thân thẻ và chân thẻ: hai bên | 14px |
+| Bo góc thẻ | 18px, không viền, không bóng |
+| Khe ô lịch | hàng bằng cột (điện thoại 4px, máy tính 6px) |
+
+- Cỡ chữ gốc khoảng 17px nên `gap-2` là 8,5px. Cần đúng 8px thì viết `gap-[8px]`.
+- Đừng cộng dồn: `gap` của khung cộng `margin` của con thành gấp đôi. Đo cả khe ngang.
+
+## Thẻ
+- Ba phần: **đầu** (icon tròn + tiêu đề cùng một hàng, dòng phụ một câu ngắn, mũi tên thu gọn), **thân**, **chân**.
+- Mọi thẻ có tiêu đề đều có dòng phụ (trừ thẻ menu trái). Có đường kẻ dưới đầu thẻ khi thẻ đang mở và có thân.
+- Mọi nút hành động nằm ở chân thẻ, canh phải.
+- **Không lồng thẻ trong thẻ**, không hộp viền trong thẻ. Khối con bên trong thẻ chỉ có tiêu đề chữ thường.
+- Một thẻ chứa nhiều thứ không liên quan thì tách thành nhiều thẻ. Màn rộng xếp 2 thẻ một hàng, đừng bỏ trống bề ngang.
+- Khung trống hoặc hướng dẫn cũng là thẻ có tiêu đề. Không có nội dung thì không có mũi tên thu gọn.
+- Component: `SectionCard`, `FoldCard`, `card/CardParts` (`CardHead`, `CardFoot`), `form/HeadedCard`.
+
+## Ngăn kéo, hộp thoại
+- Cũng đủ đầu (tiêu đề, **dòng phụ bắt buộc**, đường kẻ dưới), thân, chân; đệm như thẻ; nút ở chân canh phải.
+- Cao vừa nội dung (máy tính: ngăn kéo giữ chiều cao đầy), quá dài thì cuộn bên trong.
+- Điện thoại: cách mép 8px, vuốt xuống để đóng (menu trái vuốt sang trái), đóng trượt mượt; không cần nút "Đóng" riêng.
+- Nút ✕ một kiểu duy nhất. Không hiện thanh cuộn.
+- Hộp hỏi xác nhận cũng đủ đầu, thân, chân; lời nhắn nằm ở thân.
+
+## Danh sách
+- Màn để xem thì chỉ xem: không ô nhập, không chip mẫu. Thêm nhanh và gợi ý nằm trong hộp Thêm.
+- Đường kẻ bắt đầu từ cột chữ, không qua icon; bỏ sau dòng cuối. Có đường kẻ giữa mọi hàng, cùng một cột chữ.
+- Một hàng tối đa hai dòng: tên ở trên, thông tin phụ nối bằng "·" ở dưới. Tránh ô màu, chip và cột phải khi chữ thường đủ nói.
+- Trạng thái rê chuột, bấm, chọn, focus: theo bảng ngay dưới.
+- Từ 2 thao tác trên một hàng thì gom vào menu ⋮ (`RowMenu`).
+- Thông tin ngắn gắn với một đoạn mô tả (ví dụ dòng họ liên kết) thì viết nối vào đoạn đó và gắn link, không dựng thẻ riêng.
+
+### Trạng thái của mục trong danh sách (rê chuột, bấm, chọn, focus)
+
+Áp cho mọi mục bấm được: dòng danh sách, menu trái, menu ⋮, danh sách trong ô chọn, dòng có ô tích.
+
+| Trạng thái | Nền | Chữ | Viền |
+|---|---|---|---|
+| Rê chuột (chỉ máy có con trỏ, `@media (hover: hover)`) | **không tô** | đổi sang màu chính | không |
+| Đang bấm | xám: 8% màu chữ pha vào nền thẻ (app Lịch: `--seg`), hiện ngay, không co hàng | giữ nguyên | không |
+| Đang chọn / đang mở | hồng nhạt: `bg-soft` (app Lịch: `--redbg`) | như cũ (menu trái: màu chính, đậm) | không |
+| Focus bàn phím | 18% màu chính (đậm hơn rê chuột) | giữ nguyên | **không viền**, không bóng |
+| Focus trên mục đang chọn | 36% màu chính | màu chữ chính | không |
+| Chế độ tương phản cao (`forced-colors`) | như hệ thống | | viền 2px vẽ vào trong |
+
+- Nền tô (bấm, chọn, focus) **phủ sát hai mép thẻ, không lùi vào, không bo góc**; chữ và icon vẫn đúng cột như khi không tô.
+- Dòng đang được tô thì **ẩn đường kẻ ngay trên và dưới nó**.
+- Danh sách có ô ngày: rê chuột chỉ tên đổi màu, ô ngày và số ngày còn lại giữ nguyên.
+- Dòng tích chọn: rê chuột đổi màu tên việc, con trỏ bàn tay.
+- Không chồng hai viền (viền hàng và viền ô tích), không viền bao riêng phần chữ.
+- Rê chuột lên mục đang mở không được đổi độ sáng hay đổi nền.
+- Màu rê chuột và màu tô phải phân biệt được với nền trang và nền thẻ, cả sáng lẫn tối.
+- Vùng bấm là cả hàng, cao ít nhất 44px. Trên máy tính không hiện mũi tên "›" cuối hàng.
+- **Khác với hàng ô nhập trong form:** không tô nền khi rê chuột hay đang focus, chỉ nhãn đậm và đổi màu chính.
+- Nơi đặt luật: gia phả ở `src/index.css` (bọc danh sách bằng `.apple-lines` hoặc `.divide-y` là có sẵn);
+  app Lịch ở `apps/web/src/styles.css`; Nghi Lễ ở `apps/nghi-le/src/styles.css`. Đừng viết hover riêng cho từng màn.
+
+## Form
+- Form nằm trong thẻ; hàng theo kiểu Apple: icon trái, nhãn, ô không viền. Dùng bộ `components/form`.
+- Nhãn viết như câu hỏi thân thiện ("Bạn muốn xem gì?"); nút và tên trang thì ngắn gọn.
+- Rê chuột và focus của ô nhập: theo bảng ở mục "Rê chuột và focus của ô nhập" bên dưới.
+- Không dùng nút dạng tab trong form. Chọn một trong vài mục dùng ô chọn hoặc hàng có dấu tích. **Từ 5 mục** thì ô chọn có ô lọc.
+- Switch hay ô tích tròn: theo mục "Switch hay ô tích tròn" bên dưới.
+- Chữ hướng dẫn dùng "chọn", không dùng "chạm".
+- Báo lỗi: dải nền đỏ nhạt có dấu chấm than, không viền.
+
+### Switch hay ô tích tròn
+
+Hỏi một câu: **người dùng đang bật/tắt một thứ, hay đang chọn/đánh dấu các mục trong một danh sách?**
+
+| Việc | Dùng | Ví dụ |
+|---|---|---|
+| Bật/tắt một tính năng, một cách hiển thị, một quyền | **Switch** | tính năng của dòng họ, mục hiện trên trang chia sẻ, dòng hiện trong lịch ngày |
+| Danh sách mà mỗi dòng là "hiện / ẩn", "cho / không cho" | **Switch** (mỗi dòng một cái) | cài đặt |
+| Chọn nhiều mục trong một tập (chọn cái nào cũng được) | **Ô tích tròn** | loại sự kiện muốn nhắc, nhắc trước mấy ngày, kênh nhận, chọn nhiều dòng họ |
+| Đánh dấu việc đã làm xong | **Ô tích tròn** | việc cần làm, danh sách chuẩn bị lễ |
+| Đồng ý, xác nhận một câu | **Ô tích tròn** | đồng ý điều khoản |
+| Chỉ chọn được một trong vài mục | **Dấu tích** (`ChoiceRow type="radio"`) hoặc ô chọn; từ 5 mục thì ô chọn có lọc | cách áp dụng chủ đề |
+
+- Cách thử nhanh: đọc dòng đó với "đang bật / đang tắt" mà xuôi tai thì là switch; đọc với "đã chọn / đã xong" thì là ô tích.
+- Switch nằm **bên phải**, icon bên trái, nhãn và dòng giải thích ở giữa. Ô tích tròn nằm **bên trái**, chữ bên phải.
+- Icon và ô tích của hàng hai dòng đứng ngang dòng tiêu đề.
+- Ô tích một kiểu duy nhất là hình tròn, dấu tích cỡ nhỏ; không dùng ô vuông.
+- Trong một danh sách chỉ dùng một loại, không trộn switch với ô tích.
+- Không dùng nút dạng tab thay cho switch hay ô tích.
+- Component: `CheckRow toggle` là switch, `CheckRow` là ô tích; ô đứng riêng dùng `CheckControl` (`switch-control` cho switch, có `role="switch"`).
+
+### Rê chuột và focus của ô nhập
+
+Có hai kiểu ô, mỗi kiểu một luật. Đừng trộn.
+
+**1. Hàng nhập trong form** (kiểu Apple: `TextField`, `SelectRow`, `FieldRow`; app Lịch `.ui-form-row`)
+
+| Trạng thái | Nền, viền | Nhãn | Giá trị, chữ gợi ý |
+|---|---|---|---|
+| Rê chuột | **không đổi gì** | không đổi | không đổi |
+| Đang focus (chuột, chạm hay bàn phím) | không nền, không viền, không bóng | đậm và đổi sang màu chính | không đổi |
+| Đã có giá trị | | | giá trị **in đậm** (600) |
+| Còn trống | | | chữ gợi ý chữ thường (400), màu phụ |
+| Tương phản cao (`forced-colors`) | viền 2px vẽ vào trong quanh cả hàng | | |
+
+- Nhãn đậm bằng `-webkit-text-stroke: .4px currentColor`, **không** đổi `font-weight` (chữ giãn ra làm xô hàng).
+- Nút xoá trong ô chỉ hiện khi hàng đang focus (hoặc ô loại cần thấy luôn khi đã có giá trị).
+- Nút mở lịch, mở danh sách nằm trong hàng cũng không tô nền, không viền.
+
+**2. Ô có khung đứng riêng** (`Input`, `Textarea`, ô tìm; dùng ngoài thẻ form)
+
+| Trạng thái | Viền | Nền |
+|---|---|---|
+| Bình thường | 1px màu `--input` (bằng màu viền thẻ), bo 14px | nền thẻ (tối: `muted`) |
+| Rê chuột | viền đậm hơn (màu chữ phụ 60%) | không đổi |
+| Focus | viền màu chính + 1px vẽ vào trong (nhìn như viền 2px) | không đổi |
+| Bị khoá | mờ 55%, con trỏ cấm, rê chuột không đổi viền | |
+
+- Không viền ngoài (`outline`), không quầng sáng lan ra, không đổi kích thước ô khi focus.
+- Ô chọn đứng riêng (`select-row`) theo cùng bảng; nền tối dùng màu chữ chính-đỏ sáng (`--primary-text`) cho viền focus.
+- Ô tìm của app Lịch (`.ui-search`): focus viền ngoài 2px quanh cả khung, ô bên trong không viền.
+- Dùng sẵn `fieldSurface`, `fieldInteraction`, `fieldPlaceholder` (`ui/field-layout.ts`); đừng tự viết `focus:` ở từng màn.
+
+**Ô tích, nút tròn, switch**
+- Đứng riêng: focus bàn phím viền 2px màu chính, cách ô 2px.
+- Trong hàng chọn (`ChoiceRow`): cả hàng tô nhạt (`--soft`), ô không viền riêng. Không chồng hai viền.
+- Chữ trong ô nhập luôn từ 16px trở lên (iOS tự phóng to nếu nhỏ hơn).
+
+### Gom nhóm trong form
+
+**Chia nhóm**
+- Gom theo việc người dùng đang nghĩ tới (tên và giới tính; sinh và mất; liên hệ), không theo bảng dữ liệu. Các ô cùng một việc nằm chung một thẻ.
+- Một hàng một trường. Không lồng hộp, không lồng thẻ, không khung viền quanh ô.
+- Tối đa 3 thẻ một form: **Thông tin chính** (luôn mở, nhãn "Bắt buộc") rồi các nhóm **tuỳ chọn** (gập sẵn; tự mở khi đã có dữ liệu).
+- Form ngắn chỉ cần một thẻ. Hai nhóm cùng một việc (ví dụ "Lặp lại" và "Giờ nhắc") gộp thành một thẻ.
+- Không trộn hai loại trong một nhóm nếu chúng lưu riêng: mỗi thẻ có nút Lưu riêng thì đặt nút ở chân thẻ đó.
+
+**Đầu nhóm**
+- Nhóm là một thẻ có icon, tiêu đề, dòng phụ một câu, đường kẻ, gập/mở được và nhớ trạng thái.
+- Nhóm con bên trong một thẻ chỉ có **nhãn nhỏ đậm màu phụ** (viết hoa chữ đầu câu, không viết hoa hết), không dựng thẻ thứ hai.
+- Giải thích cho cả nhóm nằm ở dòng phụ. Ghi chú cho một ô nằm dưới nhãn, trước ô. Ghi chú cuối nhóm (hiếm) nằm ngay dưới thẻ.
+- Không ghi "(tuỳ chọn)" trong chữ gợi ý: nhãn nhóm đã nói.
+
+**Trong nhóm**
+- Đường kẻ giữa các hàng bắt đầu từ cột chữ, chừa lề phải 14px, bỏ sau hàng cuối. Khối đã là thẻ riêng thì không kẻ thêm giữa các thẻ.
+- Icon, ô tích thẳng cột với icon đầu thẻ; chữ thẳng cột với tiêu đề. Chữ của hàng switch thẳng cột với chữ của ô nhập.
+- Khoảng cách giữa các thẻ trong form 8px, như mọi nơi.
+- Ô bắt buộc bị thiếu mà nằm trong thẻ đang gập thì tự mở thẻ ra.
+- Nút của cả form ở chân ngăn kéo hoặc hộp thoại, canh phải; nút chỉ của một nhóm ở chân nhóm đó.
+
+**Component** (`src/components/form`)
+
+| Cần | Dùng |
+|---|---|
+| Nhóm hàng trong một thẻ | `FormSection` (có `title` và `subtitle` thì thành thẻ đủ đầu; đang nằm trong thẻ thì tự thành nhãn nhỏ) |
+| Thẻ gập được, nhớ trạng thái | `HeadedCard`, `CollapsibleSection` |
+| Hàng nhập | `TextField`, `TextAreaField`, `SelectRow`, `FieldRow` |
+| Hàng chọn, hàng tích, hàng bấm | `ChoiceRow`, `CheckRow`, `ActionRow` |
+| Nhóm bộ lọc | `FilterGroup` |
+
+`<form>` bọc **ngoài** các thẻ, không nhét `<form>` vào trong thẻ.
+
+### Nút chính, nút phụ, nút xoá, nút ✕
+
+**Loại nút**
+
+| Loại | Kiểu | Dùng cho |
+|---|---|---|
+| Chính | nền đỏ đặc, chữ sáng (`default`; app Lịch `ui-pill-primary`) | việc người dùng đến để làm: Lưu, Thêm, Gửi. **Mỗi vùng chỉ một nút chính** |
+| Phụ | viền, nền thẻ (`outline`; `ui-pill-outline`) | Huỷ, Để sau, việc đi kèm |
+| Nhấn nhẹ | nền hồng nhạt, chữ đỏ (`secondary`; `ui-pill-soft`) | việc phụ cần dễ thấy hơn nút viền |
+| Chữ | liên kết chữ ở chân thẻ (`CARD_TEXT_ACTION`) | "Xem tất cả →", hành động của thẻ chỉ để xem |
+| Xoá | `destructive-outline`; chỉ icon trong dòng: `destructive-ghost` | xoá được, có hỏi lại |
+| Xoá hẳn | `destructive` (đỏ đặc) | việc không hoàn tác được |
+
+**Hình và cỡ**
+- Dạng viên thuốc, cao 44px trên điện thoại, 36px trên máy tính (chân ngăn kéo và hộp thoại: 44px; app Lịch chân hộp thoại điện thoại 48px).
+- Rộng vừa chữ, không kéo hết bề ngang; nút chữ rộng tối thiểu 96px ở chân ngăn. Chữ không rớt dòng, đặt nhãn ngắn.
+- Nút có chữ thì có icon đứng trước. Nút chỉ icon phải có `aria-label`, vùng chạm 44px.
+- Rê chuột sáng nhẹ lên, bấm thì lún nhẹ, focus bàn phím viền 2px cách nút 2px, khoá thì mờ 45%.
+
+**Vị trí và thứ tự**
+- Luôn ở chân thẻ, chân ngăn kéo hoặc chân hộp thoại, **canh phải**.
+- Thứ tự trái sang phải: **Xoá → phụ → chính**; chính ngoài cùng phải. Điện thoại chật thì xuống dòng, vẫn dồn phải, không giấu nút sau thanh cuộn.
+- Form tạo và sửa luôn có "Huỷ". Xác nhận xoá thì nút chính là nút đỏ, nút kia là "Huỷ".
+- Nút thuộc một dòng (xoá một link, thêm vào một nhóm) nằm ngay tại dòng đó, không kéo xuống chân.
+- Chọn là áp dụng ngay thì không thêm nút xác nhận.
+
+**Nút ✕ (đóng)**
+- Một kiểu duy nhất cho ngăn kéo, hộp thoại, menu trượt, thẻ gợi ý: dùng `CloseButton`, không tự vẽ.
+- Hình tròn nhỏ, nền nhạt, icon màu phụ, không viền; **vùng chạm vẫn 44px**. Gia phả: tròn 28px, icon 16px. Lịch: tròn 34px (máy tính 32px), icon 16–17px.
+- Nằm góc trên bên phải, ngang dòng tiêu đề (không rơi xuống giữa tiêu đề và dòng phụ).
+- Luôn có `aria-label` "Đóng". Rê chuột đổi màu, focus bàn phím viền 2px.
+- Đang nhập dở mà bấm ✕ (hoặc vuốt đóng, Esc) thì hỏi lại trước khi bỏ.
+- ✕ chỉ để đóng hoặc bỏ một gợi ý. Xoá dữ liệu dùng nút Xoá, không dùng ✕.
+
+## Nút, thanh trên, chi tiết
+- Chữ trên nút không rớt dòng, kể cả cửa sổ khoảng 1100px.
+- Chỉ một kiểu nút quay lại. Nút sáng/tối ở thanh trên.
+- Nút nổi không được đè lên nút của thẻ.
+- Chữ đoạn dài căn đều hai bên.
+
+## Kiểm trước khi báo xong
+Chụp màn hình các màn đã đổi (điện thoại và máy tính, sáng và tối, cả trạng thái focus và mở dropdown) và đo khoảng cách bằng script.
 
 ---
 
@@ -687,15 +1002,37 @@ Mẫu: `ImportFilePanel` (Đại gia phả).
 4. Nút xác nhận ghi rõ số lượng ("Thêm 12 người"), khoá khi chưa đủ điều kiện.
 5. Máy chủ kiểm lại toàn bộ và ghi trong **một giao dịch** (lỗi thì không ghi gì); có chế độ chạy thử (`dry run`).
 
-## Ô chọn: hơn 5 lựa chọn thì có ô gõ để lọc
+## Ô chọn: từ 5 lựa chọn thì có ô gõ để lọc
 
-- Hơn 5 lựa chọn (tính cả dòng "Tất cả"), hoặc danh sách động có thể dài (chi, quỹ, dòng họ,
-  tỉnh) → `FilterableSelect`, không `<select>`.
-- Ô bắt buộc: `required` — danh sách không có dòng rỗng "bỏ chọn" (`emptyLabel` chỉ là chữ khi
-  chưa chọn). Có `id` cho `<Label htmlFor>`; không có nhãn hiện thì truyền `aria-label`.
-- Nhóm nút tròn chọn một (Loại bài 5 loại) cũng đổi sang ô chọn — 5 nút rời luôn rớt dòng.
-- Khi xem (`read-view`) ô chọn có lọc hiện như chữ thường (quy tắc
-  `.read-view button[role="combobox"]`).
+**Khi nào dùng**
+
+| Trường hợp | Dùng |
+|---|---|
+| 2–4 lựa chọn cố định, chỉ cần chữ | ô chọn thường (`OptionSelect`) hoặc hàng có dấu tích |
+| **Từ 5 lựa chọn** (tính cả dòng "Tất cả" hay dòng bỏ chọn) | ô chọn có lọc (`FilterableSelect`) |
+| Danh sách động có thể dài: người, chi, quỹ, dòng họ, tỉnh, xã | ô chọn có lọc, kể cả khi lúc này còn ít mục |
+| Mục cần hình, ảnh hoặc dòng giải thích | `RichSelect` (từ 5 mục tự có ô lọc) |
+| Danh sách rất lớn, tìm trên máy chủ | `FilterableSelect` với `onQueryChange` |
+
+- Nhóm nút tròn hay nút rời có từ 5 mục cũng đổi sang ô chọn có lọc.
+- Không dùng `<select>` trần cho danh sách dài, không tự dựng ô tìm riêng ở từng màn.
+
+**Ô và danh sách**
+- Ô đóng trông y như ô chọn thường: cùng chiều cao, bo góc, mũi tên chừa lề phải.
+- Mở ra: ô lọc nằm trên cùng, có icon kính lúp, con trỏ đặt sẵn; chữ gợi ý "Gõ để tìm (không cần dấu)".
+- Lọc **không phân biệt dấu**, tìm cả tên và dòng mô tả. Không có gì khớp thì hiện "Không có kết quả khớp."
+- Mục gọn; tên ở trên, phụ đề ở dưới; người thì có ảnh. Dấu tích ở mục đang chọn.
+- Đường kẻ từ cột chữ, chừa lề phải. Rê chuột, focus theo bảng "Trạng thái của mục trong danh sách".
+- Danh sách vẽ nổi qua portal: không bị ngăn kéo, thẻ cắt; tự mở lên trên khi dưới hết chỗ; dài thì cuộn bên trong, không hiện thanh cuộn.
+- Bàn phím: ↑ ↓ để đi, Enter chọn, Esc hoặc bấm ra ngoài để đóng.
+- Chọn là áp dụng ngay, đóng danh sách; không có nút xác nhận phụ.
+
+**Khai báo**
+- Ô bắt buộc: `required`, danh sách không có dòng rỗng (`emptyLabel` chỉ là chữ khi chưa chọn).
+- Luôn có nhãn: `id` cho `<Label htmlFor>`, hoặc `aria-label`. Trong form dùng `variant="row"` để thành hàng như các ô khác.
+- Trong hộp thoại thì truyền `withinDialog` để focus không thoát ra ngoài.
+- Khi xem (`read-view`) ô chọn hiện như chữ thường.
+- App Lịch và Nghi Lễ **chưa có** component này; gặp ô từ 5 mục thì làm một bản trong `packages/ui` rồi dùng chung.
 
 ## Tab trang: hàng tab gạch chân, không khung (nội dung dùng trọn bề rộng)
 
@@ -735,12 +1072,6 @@ sau; bấm tab thì `scrollIntoView` tab đó. Từ `sm` cho xuống dòng như 
   Bọc `<form>` bên trong thẻ là mất nút thu gọn → đặt `<form>` **ngoài** các thẻ; mỗi thẻ có nút
   Lưu riêng (`type="submit"`, cùng lưu cả form).
 
-## Khối gom trong thẻ
-
-Một công cụ nhiều bước nằm dưới nội dung chính (Tìm ngày đẹp cho việc lớn) → gom trong **một**
-thẻ `rounded-xl border bg-card p-4 shadow-sm`, tiêu đề `clan-name text-xl` ở đầu thẻ — không để
-trôi tự do sau một đường kẻ.
-
 ## Thông báo nội tuyến: dùng `Callout`
 
 Mọi ghi chú, cảnh báo, kết quả, lỗi nằm trong trang/form dùng **một** component `Callout`
@@ -778,7 +1109,7 @@ Mọi ghi chú, cảnh báo, kết quả, lỗi nằm trong trang/form dùng **m
   `OptionSelect` (`ui/select.tsx`). **Không dùng dãy nút dạng tab (`SegmentedControl`) nữa** — chọn chế độ, cách xem, kiểu mời… đều dùng `Select`.
 - Mục cần hình hoặc lời giải thích (Con chung với ai, Viền avatar, năm/tháng trên lịch):
   `RichSelect` (`ui/rich-select.tsx`) — ô cao `h-12` như `Input`, danh sách có hình + mô tả,
-  hơn 7 mục tự có ô lọc không dấu.
+  từ 5 mục tự có ô lọc không dấu.
 
 ## Ngày: `DatePicker`, không `<input type="date">`
 
@@ -1016,8 +1347,8 @@ Màn nhập sở hữu file đã chọn và tiếp tục đọc, kiểm tra nộ
 và nhập theo luồng hiện có.
 
 ## Đầu trang Tổng quan
-Thứ tự: tiêu đề → **mô tả dòng họ** → ô tìm → **lối tắt + dòng họ liên kết** → các hàng thẻ.
-- Lối tắt là các ô đều nhau trên MỘT hàng (icon trên, chữ dưới, `bg-card` viền), không dùng dãy nút rời dễ rớt hàng. Dòng họ liên kết nằm cùng dòng khi đủ chỗ; chỉ hiện sẵn 2 họ, còn lại gộp vào "+n dòng họ nữa".
+Thứ tự: tiêu đề → **mô tả dòng họ, nối liền các dòng họ liên kết (có link)** → ô tìm và lối tắt → các thẻ.
+- Lối tắt là các ô đều nhau trên MỘT hàng (icon trên, chữ dưới), không dùng dãy nút rời dễ rớt hàng.
 - Lời nhắc bước tiếp theo: một dòng bấm được nền đỏ nhạt + nút × tách cột; màn rộng nằm đầu cột phụ.
 - Nhắc ngày giỗ trên máy nằm TRONG thẻ "Theo dõi sự kiện", không làm thẻ riêng.
 

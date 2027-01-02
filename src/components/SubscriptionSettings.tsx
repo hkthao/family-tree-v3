@@ -15,6 +15,8 @@ import {
   IconBellOff,
   IconCheck,
   IconTrash,
+  IconCalendar,
+  IconClock,
 } from "@/components/icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -208,12 +210,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
   );
 
   const fields = (
-    <CardContent className={isHome ? "space-y-4 p-0 sm:p-0" : "space-y-4"}>
-      {isHome && (
-        <p className="text-sm text-muted-foreground">
-          {t`Chọn dịp bạn muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào.`}
-        </p>
-      )}
+    <CardContent className={isHome ? "sub-fields space-y-[8px] p-0 sm:p-0" : "sub-fields space-y-[8px]"}>
       {current && (
         <div className="flex items-center gap-3 flex-wrap">
           <span
@@ -229,8 +226,8 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         </div>
       )}
 
-      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 sm:gap-0 sm:[&_.check-row]:gap-2 sm:[&_.check-row]:px-1">
-      <FormSection title={t`Loại sự kiện`}>
+      <div className="grid grid-cols-1 items-start gap-[8px] sm:grid-cols-2">
+      <FormSection title={t`Loại sự kiện`} icon={<IconCalendar />} subtitle={t`Dịp cần nhắc.`}>
         {TYPE_OPTIONS.map((opt) => (
           <CheckRow
             key={opt.value}
@@ -242,7 +239,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
           />
         ))}
       </FormSection>
-      <FormSection title={t`Báo trước`}>
+      <FormSection title={t`Báo trước`} icon={<IconClock />} subtitle={t`Nhắc trước ngày đó bao lâu.`}>
         {LEAD_OPTIONS.map((opt) => (
           <CheckRow
             key={opt.value}
@@ -256,7 +253,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
       </FormSection>
       </div>
 
-      <FormSection title={t`Kênh nhận`} className="[&_.field-group]:grid [&_.field-group]:grid-cols-2">
+      <FormSection title={t`Kênh nhận`} icon={<IconBell />} subtitle={t`Nhận lời nhắc qua đâu.`} className="[&_.field-group]:grid [&_.field-group]:grid-cols-2">
         <CheckRow
           label="Email"
           checked={channels.includes("email")}
@@ -305,7 +302,7 @@ export function SubscriptionSettings({ clanId, variant = "calendar" }: Props) {
         id={`home:follow:${clanId}:${userId}`}
         icon={<IconBell />}
         title={t`Theo dõi sự kiện`}
-        description={t`Chọn dịp muốn được nhắc, nhắc trước mấy ngày và nhận bằng cách nào.`}
+        description={t`Chọn dịp và cách nhắc.`}
         footer={
           <>
             {reminder?.later}

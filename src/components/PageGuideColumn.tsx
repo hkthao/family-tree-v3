@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 
 import { GuideLink } from "@/components/GuideLink";
 import { GuideText } from "@/components/GuideText";
-import { IconBook, IconChevronDown, IconChevronRight, IconPlay } from "@/components/icons";
+import { IconBook, IconChevronDown, IconChevronRight, IconPlay, IconList } from "@/components/icons";
 import {
   getPageGuide,
   pageGuideIntro,
@@ -62,11 +62,11 @@ export function PageGuideColumn({
           id={detailId}
           role={single ? undefined : "region"}
           aria-labelledby={single ? undefined : `${id}-${shownId}-button`}
-          className="grid gap-4"
+          className="grid gap-[8px]"
         >
           <h3 className="sr-only">{tabs.find((entry) => entry.id === shownId)?.label}</h3>
           {guide.tasks.map((task) => (
-            <SideColumnGroup key={task.title} heading="h4" title={<GuideText text={task.title} plain />}>
+            <SideColumnGroup key={task.title} heading="h4" plain={!single} storageKey={`guide-${page}-${task.title}`} icon={<IconList />} subtitle={t`Làm lần lượt ${task.steps.length} bước.`} title={<GuideText text={task.title} plain />}>
               <ol className={`${CARD} ${LINE} [counter-reset:buoc] [&>*+*]:before:left-[50px]`}>
                 {task.steps.map((step, index) => (
                   <li key={index} className="flex gap-3 px-3.5 py-[11px]">
@@ -113,7 +113,7 @@ export function PageGuideColumn({
   );
 
   return (
-    <div className="grid content-start gap-4 text-[15px] leading-normal">
+    <div className="grid content-start gap-[8px] text-[15px] leading-normal">
       <section>
         <h3 className="sr-only">{t`Trang này dùng để làm gì?`}</h3>
         <p className="px-1.5"><GuideText text={pageGuideIntro(page, options)} plain /></p>
@@ -121,7 +121,7 @@ export function PageGuideColumn({
 
       {!single && (
         <div data-guide-sections>
-        <SideColumnGroup title={t`Các mục trong trang`}>
+        <SideColumnGroup title={t`Các mục trong trang`} icon={<IconList />} subtitle={t`Bấm một mục để xem cách làm.`} storageKey="guide-muc">
           <ul className={`${CARD} ${LINE} [&>*+*]:before:left-3.5`}>
             {tabs.map((entry) => {
               const item = getPageGuide(page, entry.id, options);

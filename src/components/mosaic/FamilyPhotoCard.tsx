@@ -53,7 +53,7 @@ export function FamilyPhotoCard({
       id="family-photo"
       icon={<IconCamera />}
       title={t`Ảnh gia đình`}
-      description={t`Xem ảnh ghép gia đình gần đây hoặc vào mục tạo ảnh mới.`}
+      description={t`Bức ghép của cả nhà.`}
       action={latest ? t`${data.length} bức` : undefined}
       footer={
         <Link
