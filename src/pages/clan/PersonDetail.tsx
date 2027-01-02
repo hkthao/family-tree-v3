@@ -253,14 +253,14 @@ export default function PersonDetail({
                     <PersonAvatar
                       gender={person.gender}
                       photoUrl={photoUrl}
-                      size={88}
+                      size={64}
                     />
                   </button>
                 ) : (
                   <PersonAvatar
                     gender={person.gender}
                     photoUrl={null}
-                    size={88}
+                    size={64}
                   />
                 )
               }

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 /**
- * Thẻ người kiểu danh thiếp: ảnh, tên, vài thông tin chính chia hai cột và hàng nút.
- * Thông tin chưa nhập vẫn hiện "—" để người xem biết còn thiếu gì.
+ * Thẻ người gọn: ảnh bên trái, tên cạnh ảnh; bên dưới đủ các ô thông tin (ô chưa nhập hiện "—" để biết còn thiếu),
+ * mỗi ô một dòng nhãn – giá trị, rộng thì nhiều cột; nút ở chân thẻ canh phải.
  */
 export function PersonCard({
   avatar,
@@ -18,33 +18,29 @@ export function PersonCard({
   /** Nút ở góc trên phải, vd. theo dõi. */
   corner?: ReactNode;
   fields: { label: string; value: ReactNode }[];
-  /** Các nút ở đáy thẻ, chia đều bề ngang. */
+  /** Các nút ở chân thẻ. */
   actions?: ReactNode;
 }) {
   return (
-    <article className="overflow-hidden rounded-[18px] border-t-4 border-primary bg-card">
-      <header className="relative flex flex-col items-center gap-2 px-3.5 pb-3.5 pt-[18px] text-center">
-        {avatar}
-        <div className="w-full min-w-0 space-y-0.5">
-          <h1 className="clan-name break-words text-[21px] font-bold leading-tight">
-            {name}
-          </h1>
-          {subtitle && (
-            <p className="text-[15px] text-muted-foreground">{subtitle}</p>
-          )}
+    <article className="overflow-hidden rounded-[18px] bg-card">
+      <header className="flex items-center gap-3 px-3.5 py-2.5">
+        <div className="shrink-0">{avatar}</div>
+        <div className="min-w-0 flex-1">
+          <h1 className="clan-name break-words text-[21px] font-bold leading-tight">{name}</h1>
+          {subtitle && <p className="text-[15px] text-muted-foreground">{subtitle}</p>}
         </div>
-        {corner && <div className="absolute right-2 top-2">{corner}</div>}
+        {corner && <div className="-mr-2 shrink-0 self-start">{corner}</div>}
       </header>
-      <dl className="mx-3.5 grid grid-cols-2 gap-x-3 gap-y-2.5 border-t py-3">
+      <dl className="mx-3.5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,130px),1fr))] gap-x-4 border-t py-2 text-[15px] leading-snug">
         {fields.map((f) => (
-          <div key={f.label} className="min-w-0">
-            <dt className="text-[15px] text-muted-foreground">{f.label}</dt>
-            <dd className="break-words">{f.value || "—"}</dd>
+          <div key={f.label} className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 py-0.5">
+            <dt className="text-muted-foreground">{f.label}</dt>
+            <dd className="min-w-0 break-words font-medium">{f.value || "—"}</dd>
           </div>
         ))}
       </dl>
       {actions && (
-        <div className="mx-3.5 flex gap-2 border-t py-1.5 empty:hidden [&>*]:h-11 [&>*]:min-w-0 [&>*]:flex-1 [&>*]:rounded-full [&>*]:border-0 [&>*]:bg-transparent [&>*]:text-[17px] [&>*]:font-semibold [&>*]:text-primary [&>*]:shadow-none">
+        <div className="flex flex-wrap justify-end gap-2 border-t px-3.5 py-1.5 empty:hidden [&>*]:h-11 [&>*]:rounded-full [&>*]:border-0 [&>*]:bg-transparent [&>*]:px-3 [&>*]:text-[16px] [&>*]:font-semibold [&>*]:text-primary [&>*]:shadow-none">
           {actions}
         </div>
       )}

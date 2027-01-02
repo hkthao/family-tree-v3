@@ -7056,6 +7056,10 @@ msgstr "Chuyện dòng họ và phong tục để nghe."
 msgid "Chuyển lên"
 msgstr "Chuyển lên"
 
+#: src/components/timeline/EmbeddedTimeline.tsx
+msgid "Chuyển mốc"
+msgstr "Chuyển mốc"
+
 #: src/components/TodayHubCard.tsx
 msgid "Chuyển ngày"
 msgstr "Chuyển ngày"
@@ -18089,6 +18093,14 @@ msgstr "Mốc gắn với người sẽ hiện thêm ở trang của người đ
 msgid "Mốc này được chọn từ gia phả nên sẽ hiện lại trong phần gợi ý."
 msgstr "Mốc này được chọn từ gia phả nên sẽ hiện lại trong phần gợi ý."
 
+#: src/components/timeline/EmbeddedTimeline.tsx
+msgid "Mốc sau"
+msgstr "Mốc sau"
+
+#: src/components/timeline/EmbeddedTimeline.tsx
+msgid "Mốc trước"
+msgstr "Mốc trước"
+
 #: src/components/NewBadge.tsx
 #: src/pages/admin/Feedback.tsx
 msgid "Mới"
@@ -26529,7 +26541,6 @@ msgid "Trang nhã (Playfair)"
 msgstr "Trang nhã (Playfair)"
 
 #: src/components/Pagination.tsx
-#: src/components/Pagination.tsx
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteListParts.tsx
 msgid "Trang sau"
@@ -26574,7 +26585,6 @@ msgstr "Trang trọng"
 msgid "Trang trống hoàn toàn"
 msgstr "Trang trống hoàn toàn"
 
-#: src/components/Pagination.tsx
 #: src/components/Pagination.tsx
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteListParts.tsx

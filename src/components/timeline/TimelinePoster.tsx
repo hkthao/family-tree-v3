@@ -52,6 +52,7 @@ export function TimelinePoster({
   quote,
   iconFrames = !bare,
   compact = false,
+  plain = false,
 }: {
   /** Tên hiện trong tiêu đề (dòng họ); bỏ qua khi `bare`. */
   clanName: string;
@@ -82,6 +83,8 @@ export function TimelinePoster({
   iconFrames?: boolean;
   /** Bản gọn cho thẻ nhúng trên máy tính: bỏ đầu đề và chân poster, cột hẹp — cả poster vừa một màn hình. */
   compact?: boolean;
+  /** Trong thẻ: mốc là chính, xếp một phía; bối cảnh thời đại chỉ còn một dòng chữ mờ, bấm mới mở. */
+  plain?: boolean;
 }) {
   const appThemeId = useAppPosterThemeId();
   const th = getPosterTheme(themeId || appThemeId);
@@ -94,8 +97,9 @@ export function TimelinePoster({
   return (
     <ThemeCtx.Provider value={th}>
     <div
-      className="overflow-hidden rounded-[calc(var(--radius)-2px)] border text-[1rem]/[1.6] shadow-sm"
-      style={{ background: th.bg, color: th.text, borderColor: th.border, "--tl-panel": th.panel ?? "rgba(255,255,255,.35)" } as React.CSSProperties}
+      // Trong thẻ (plain): không nền, không viền riêng — khỏi thành hộp lồng trong thẻ.
+      className={`overflow-hidden text-[1rem]/[1.6] ${plain ? "" : "rounded-[calc(var(--radius)-2px)] border shadow-sm"}`}
+      style={{ background: plain ? undefined : th.bg, color: th.text, borderColor: th.border, "--tl-panel": th.panel ?? "rgba(255,255,255,.35)" } as React.CSSProperties}
     >
       <SealFilter />
       {!bare && !compact && (
@@ -120,7 +124,9 @@ export function TimelinePoster({
       </header>
       )}
 
-      {layout === "vertical" ? (
+      {plain ? (
+        <Plain items={shown} onSelect={onSelect} horizontal={layout === "horizontal"} />
+      ) : layout === "vertical" ? (
         <Vertical items={shown} onSelect={onSelect} iconFrames={iconFrames} />
       ) : (
         <Horizontal items={shown} onSelect={onSelect} iconFrames={iconFrames} compact={compact} />
@@ -439,14 +445,15 @@ function Text({ c, align, tight }: { c: PosterEntry; align: Align; tight?: boole
   );
 }
 
-/** Điện thoại: bối cảnh thu thành một dòng, bấm mới mở (xuất file thì mở sẵn, xem exportPoster). */
-function PhoneContext({ era }: { era: MilestoneContext }) {
+/** Bối cảnh thu thành một dòng, bấm mới mở (điện thoại và trong thẻ; xuất file thì mở sẵn, xem exportPoster). */
+function ContextLine({ era, quiet, className = "" }: { era: MilestoneContext; quiet?: boolean; className?: string }) {
   const th = useTheme();
   return (
-    <details className="order-2 mt-1 text-[15px] sm:hidden" style={{ color: th.text }}>
-      <summary className="flex min-h-11 cursor-pointer items-center gap-2">
-        <TimelineIcon name={era.iconKey} className="h-5 w-5 shrink-0" />
-        <span className="min-w-0 underline decoration-dotted underline-offset-4">
+    <details className={`group min-w-0 ${quiet ? "text-[14px]" : "text-[15px]"} ${className}`} style={{ color: quiet ? th.muted : th.text }}>
+      {/* Trong thẻ: đúng một dòng sát tiêu đề (mở ra mới xuống dòng); vùng bấm nới bằng lớp giả, không chiếm chỗ. */}
+      <summary className={`flex cursor-pointer gap-2 ${quiet ? "relative list-none items-start before:absolute before:inset-x-0 before:-inset-y-2.5" : "min-h-11 items-center"}`}>
+        {!quiet && <TimelineIcon name={era.iconKey} className="h-5 w-5 shrink-0" />}
+        <span className={`min-w-0 underline decoration-dotted underline-offset-4 ${quiet ? "truncate group-open:whitespace-normal" : ""}`}>
           {!era.title || era.title === t`Bối cảnh` ? t`Bối cảnh` : t`Bối cảnh: ${era.title}`}
         </span>
       </summary>
@@ -534,6 +541,66 @@ function SealFilter() {
   );
 }
 
+// ─── Kiểu trong thẻ: thẳng hàng, một mép trái ──────────────────────
+// Mỗi mốc: năm → chấm trên trục → tiêu đề, mô tả → bối cảnh. Xếp ngang thì các hàng bằng nhau giữa các mốc (subgrid).
+
+function Plain({
+  items,
+  onSelect,
+  horizontal,
+}: {
+  items: PosterMilestone[];
+  onSelect?: (c: PosterEntry) => void;
+  horizontal: boolean;
+}) {
+  const th = useTheme();
+  const dot = (
+    <span aria-hidden="true" className="relative z-10 block size-3.5 rounded-full border-[3px]" style={{ borderColor: th.seal, background: th.solid }} />
+  );
+  // Cột chia vừa khít khung (2, 3 hoặc 4 mốc) để không mốc nào bị cắt ngang.
+  return (
+    <div className={horizontal ? "snap-x snap-mandatory overflow-x-auto [container-type:inline-size]" : ""}>
+      <ol className={horizontal ? "grid grid-flow-col grid-rows-[repeat(5,auto)] justify-start gap-x-4 [grid-auto-columns:calc((100cqw-1rem)/2)] [@container(min-width:720px)]:[grid-auto-columns:calc((100cqw-2rem)/3)] [@container(min-width:960px)]:[grid-auto-columns:calc((100cqw-3rem)/4)]" : "space-y-4"}>
+        {items.map(({ c, photoUrl }, i) => (
+          <li key={c.key} data-tl-stop className={horizontal ? "row-span-5 grid min-w-0 snap-start grid-rows-subgrid content-start gap-y-1" : "relative pl-7"}>
+            <p className="whitespace-nowrap font-serif text-[18px]/[1.4] font-bold" style={{ color: th.seal }}>
+              {c.era ? `${c.year} · ${c.era}` : String(c.year)}
+            </p>
+            {horizontal ? (
+              <span className="relative flex h-3.5 items-center">
+                {/* Trục nối sang mốc sau, qua cả khe cột. */}
+                {i < items.length - 1 && <span className="absolute -right-4 left-3.5 h-0.5" style={{ background: th.line }} />}
+                {dot}
+              </span>
+            ) : (
+              <span className="absolute left-0 top-[5px]">{dot}</span>
+            )}
+            <Clickable c={c} onSelect={onSelect} className="mt-1 min-w-0 rounded-md">
+              <p className="line-clamp-2 break-words text-[17px]/[1.35] font-bold max-sm:text-[18px]/[1.4]" style={{ color: th.ink }} title={c.title}>
+                {c.title}
+              </p>
+            </Clickable>
+            {c.context ? <ContextLine era={c.context} quiet /> : <span />}
+            <div className="min-w-0">
+              {c.body && (
+                <ClampedBlock title={c.title} tooltip={c.body} full={<p className="whitespace-pre-line break-words">{c.body}</p>} lines={TEXT_LINES} className="break-words text-[14px]/[1.45] max-sm:text-[16px]/[1.55]">
+                  {c.body}
+                </ClampedBlock>
+              )}
+              {/* Ảnh đặt cuối để các hàng chữ luôn ngang nhau. */}
+              {(c.imageUrl || photoUrl) && (
+                <div className="mt-2 max-w-sm">
+                  <Photo c={c} photoUrl={photoUrl} tilt={0} />
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 // ─── Kiểu ngang: SO LE trên / dưới trục ────────────────────────────
 // Mốc lẻ (1, 3, …): thẻ bối cảnh PHÍA TRÊN trục, ảnh + mô tả PHÍA DƯỚI; mốc chẵn đảo lại.
 
@@ -607,6 +674,7 @@ function Horizontal({
           {items.map(({ c }, i) => (
             <div
               key={`d-${c.key}`}
+              data-tl-stop
               className={`relative z-10 my-4 flex h-14 items-center ${oneSide ? "justify-start" : "justify-center"}`}
               style={{ gridRow: 2, gridColumn: i + 1 }}
             >
@@ -711,7 +779,7 @@ function Vertical({
               {c.era ? `${c.year} · ${c.era}` : String(c.year)}
             </div>
 
-            {c.context && <PhoneContext era={c.context} />}
+            {c.context && <ContextLine era={c.context} className="order-2 mt-1 sm:hidden" />}
 
             {/* Thẻ bối cảnh thời đại: sát trục, căn giữa hàng (không có thì không vẽ) */}
             {c.context && (

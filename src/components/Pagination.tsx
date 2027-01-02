@@ -1,7 +1,32 @@
 import { IconChevronRight } from "@/components/icons";
 import { Select } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
 import { t } from "@lingui/core/macro";
+const ARROW =
+  "grid size-10 place-items-center rounded-full bg-soft text-primary disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-40 lg:h-8 lg:w-10 lg:rounded-none lg:border lg:bg-card lg:text-foreground lg:hover:bg-hover lg:disabled:bg-card";
+
+/** Nút mũi tên của thanh phân trang, dùng chung với nút chuyển mốc ở dòng thời gian. */
+export function PagerArrow({
+  back = false,
+  label,
+  disabled,
+  onClick,
+  className = "",
+}: {
+  back?: boolean;
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  className?: string;
+}) {
+  return (
+    <button type="button" className={cn(ARROW, className)} disabled={disabled} onClick={onClick} aria-label={label} title={label}>
+      <IconChevronRight className={cn("size-[22px] lg:size-[18px]", back && "rotate-180")} />
+    </button>
+  );
+}
+
 /**
  * Component phân trang chuẩn cho toàn app — style lấy từ `/people`
  * làm canonical. Cấu trúc:
@@ -43,9 +68,6 @@ export function Pagination({
     total > 0
       ? `${Math.min((page - 1) * pageSize + 1, total)}–${Math.min(page * pageSize, total)}/${total}`
       : "—";
-  const arrow =
-    "grid size-10 place-items-center rounded-full bg-soft text-primary disabled:pointer-events-none disabled:bg-transparent disabled:text-muted-foreground disabled:opacity-40 lg:h-8 lg:w-10 lg:rounded-none lg:border lg:bg-card lg:text-foreground lg:hover:bg-hover lg:disabled:bg-card";
-
   return (
     <div className="flex items-center justify-center gap-2 max-lg:!mt-2 lg:justify-end lg:gap-3">
       {showPages && (
@@ -53,9 +75,7 @@ export function Pagination({
           aria-label={t`Phân trang`}
           className="grid min-w-0 max-w-[360px] flex-1 grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-1 rounded-full border bg-card px-0.5 text-muted-foreground max-lg:h-[48px] shadow-[0_2px_8px_rgba(44,26,17,.08)] lg:flex lg:max-w-none lg:flex-none lg:gap-0 lg:border-0 lg:bg-transparent lg:px-0 lg:shadow-none"
         >
-          <button type="button" className={`${arrow} lg:order-2 lg:rounded-l-lg`} disabled={page <= 1} onClick={() => onPageChange(Math.max(1, Math.min(page - 1, totalPages)))} aria-label={t`Trang trước`} title={t`Trang trước`}>
-            <IconChevronRight className="size-[22px] rotate-180 lg:size-[18px]" />
-          </button>
+          <PagerArrow back className="lg:order-2 lg:rounded-l-lg" label={t`Trang trước`} disabled={page <= 1} onClick={() => onPageChange(Math.max(1, Math.min(page - 1, totalPages)))} />
           <p className="text-center leading-tight tabular-nums lg:order-1 lg:mr-3 lg:flex lg:items-baseline lg:gap-1.5">
             <strong className="block whitespace-nowrap text-[16px] text-foreground lg:text-[13px] lg:font-medium lg:text-muted-foreground">
               {t`Trang ${page} / ${totalPages}`}
@@ -65,9 +85,7 @@ export function Pagination({
               {isFetching && ` · ${t`đang tải…`}`}
             </small>
           </p>
-          <button type="button" className={`${arrow} lg:order-3 lg:rounded-r-lg lg:border-l-0`} disabled={page >= totalPages} onClick={() => onPageChange(page + 1)} aria-label={t`Trang sau`} title={t`Trang sau`}>
-            <IconChevronRight className="size-[22px] lg:size-[18px]" />
-          </button>
+          <PagerArrow className="lg:order-3 lg:rounded-r-lg lg:border-l-0" label={t`Trang sau`} disabled={page >= totalPages} onClick={() => onPageChange(page + 1)} />
         </nav>
       )}
       {showSize && (

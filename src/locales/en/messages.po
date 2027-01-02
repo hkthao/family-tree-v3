@@ -1598,7 +1598,7 @@ msgstr "See who recently added or edited records in the National Family Tree."
 
 #: src/components/RecentActivityPanel.tsx
 msgid "Ai vừa thêm, sửa gì."
-msgstr ""Who added or edited what."
+msgstr "\"Who added or edited what."
 
 #: src/components/PublicSharingCard.tsx
 msgid "Ai xem được, xem phần nào."
@@ -7055,6 +7055,10 @@ msgstr ""
 #: src/components/HomeCustomizeDrawer.tsx
 msgid "Chuyển lên"
 msgstr "Move up"
+
+#: src/components/timeline/EmbeddedTimeline.tsx
+msgid "Chuyển mốc"
+msgstr "Move between milestones"
 
 #: src/components/TodayHubCard.tsx
 msgid "Chuyển ngày"
@@ -18089,6 +18093,14 @@ msgstr "A milestone linked to a person also shows on that person's page in Peopl
 msgid "Mốc này được chọn từ gia phả nên sẽ hiện lại trong phần gợi ý."
 msgstr "This milestone was picked from the family tree, so it will reappear in the suggestions."
 
+#: src/components/timeline/EmbeddedTimeline.tsx
+msgid "Mốc sau"
+msgstr "Next"
+
+#: src/components/timeline/EmbeddedTimeline.tsx
+msgid "Mốc trước"
+msgstr "Previous"
+
 #: src/components/NewBadge.tsx
 #: src/pages/admin/Feedback.tsx
 msgid "Mới"
@@ -26529,7 +26541,6 @@ msgid "Trang nhã (Playfair)"
 msgstr "Elegant (Playfair)"
 
 #: src/components/Pagination.tsx
-#: src/components/Pagination.tsx
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteListParts.tsx
 msgid "Trang sau"
@@ -26574,7 +26585,6 @@ msgstr "Formal"
 msgid "Trang trống hoàn toàn"
 msgstr "A completely blank page"
 
-#: src/components/Pagination.tsx
 #: src/components/Pagination.tsx
 #: src/pages/site/SiteBoard.tsx
 #: src/pages/site/SiteListParts.tsx

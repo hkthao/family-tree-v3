@@ -81,6 +81,45 @@ Màu ý nghĩa: `--warn` cảnh báo, `--ok` thành công, `--del` nền nút xo
 - Chủ đề mùa (Tết, Noel…) chỉ đổi biến màu, nên component không được viết màu cứng.
 - Thanh trạng thái điện thoại: sáng màu đỏ son, tối cùng màu nền.
 
+## Thiết kế quanh ai, mỗi màn trả lời câu gì
+
+### Người ở trung tâm
+**Người lớn tuổi trong họ, cầm điện thoại, không rành công nghệ.** Khi hai nhu cầu chọi nhau thì chọn người này.
+
+| Đối tượng | Vai | Thiết kế cho họ |
+|---|---|---|
+| Người lớn tuổi trong họ | **trung tâm** | chữ to, nút to có chữ, một việc mỗi bước, không phải nhớ gì từ màn trước |
+| Người lo việc họ (trưởng tộc, quản trị, người nhập liệu) | thứ hai | làm được nhiều, nhanh, nhất là trên máy tính; công cụ quản trị không chen vào đường của người xem |
+| Con cháu trẻ, người góp ảnh, góp thông tin | thứ ba | làm một việc rồi đi: ít bước, không bắt học cả app |
+| Khách xem qua link, mã QR | khách | đọc được ngay, không cần tài khoản, không thấy thứ riêng tư |
+
+Thử một màn: đưa cho một người lớn tuổi chưa dùng bao giờ, họ có biết đây là gì và bấm gì tiếp không, mà không cần ai chỉ?
+
+### Mỗi màn trả lời câu hỏi của người dùng
+Trước khi vẽ, viết ra **một câu hỏi chính** mà người dùng mang tới. Câu trả lời phải thấy được mà không cần bấm.
+
+| Màn | Câu hỏi chính |
+|---|---|
+| Tổng quan | Sắp tới có gì, tôi cần làm gì? |
+| Cây gia phả | Nhà mình gồm những ai, nối với nhau thế nào? |
+| Danh bạ | Người này ở đâu, liên lạc thế nào? |
+| Trang một người | Người này là ai, tôi gọi là gì? |
+| Lịch | Hôm nay ngày gì, sắp giỗ ai? |
+| Lễ (Nghi Lễ) | Lễ này cần chuẩn bị gì, làm khi nào? |
+
+- Màn không trả lời được câu nào rõ ràng thì gộp hoặc bỏ.
+- Mọi màn cũng phải trả lời: **Đang ở đâu? Làm được gì? Bấm rồi chuyện gì xảy ra? Quay lại thế nào?**
+
+### Nguyên tắc UX
+- **Nói tiếng của người dùng:** nhãn là câu hỏi đời thường, không thuật ngữ kỹ thuật; thuật ngữ bắt buộc thì giải thích một câu.
+- **Nhận ra hơn là nhớ:** icon kèm chữ, cùng một việc cùng một chỗ, cùng một hình.
+- **Ít bước:** chọn là áp dụng, không xác nhận thừa; điền sẵn được thì điền sẵn.
+- **Không sợ bấm nhầm:** xoá thì hỏi lại, làm được khôi phục thì cho khôi phục; đang nhập dở thì không mất.
+- **Luôn phản hồi:** đang tải, đã lưu, lỗi gì và sửa thế nào, viết bằng chữ dễ hiểu.
+- **Đừng bắt học:** không giấu việc chính sau cử chỉ hay nhấn giữ; cử chỉ vuốt chỉ là lối tắt, luôn có nút.
+- **Xem trước, sửa sau:** mở ra là xem, muốn sửa mới bấm Sửa.
+- **Riêng tư:** thông tin người còn sống chỉ ra công khai khi người quản trị chủ động bật.
+
 ## Sắp xếp và thứ tự ưu tiên thông tin
 
 ### Thứ tự ưu tiên (chung cho mọi màn)
@@ -146,6 +185,12 @@ Xếp theo câu hỏi người dùng mang tới khi mở màn, từ trên xuốn
 - **Không lồng thẻ trong thẻ**, không hộp viền trong thẻ. Khối con bên trong thẻ chỉ có tiêu đề chữ thường.
 - Một thẻ chứa nhiều thứ không liên quan thì tách thành nhiều thẻ. Màn rộng xếp 2 thẻ một hàng, đừng bỏ trống bề ngang.
 - Khung trống hoặc hướng dẫn cũng là thẻ có tiêu đề. Không có nội dung thì không có mũi tên thu gọn.
+- Không phí chỗ: thẻ người, thẻ hồ sơ để ảnh bên trái, tên và thông tin cạnh ảnh; không xếp mọi thứ vào giữa theo cột dọc.
+  Gọn bằng cách xếp, **không bớt thông tin**: đủ các ô như dữ liệu có, ô chưa nhập hiện "—"; mỗi ô một dòng "nhãn giá trị", rộng thì nhiều cột.
+- Cùng một khối hiện ở hai màn (dòng thời gian ở Tổng quan và ở trang một người: `timeline/EmbeddedTimeline`) thì dùng một component, không truyền tuỳ chọn khác nhau ở từng nơi.
+- Khối dài đi từng mục (dòng thời gian trong thẻ): nút chuyển cùng kiểu thanh phân trang (`PagerArrow`), cỡ nhỏ, nổi ở góc dưới phải khối, chừa đáy để không đè chữ, vùng bấm 44px.
+- Nhấn đúng chỗ: nội dung của chính người / dòng họ (mốc, tên, ngày) là thứ to và rõ nhất; thông tin phụ trợ (bối cảnh thời đại, giải thích) chỉ một dòng chữ mờ, bấm mới mở. Thẻ người không viền màu trang trí.
+- Nội dung đặt trong thẻ dùng đúng token màu của app (sáng / tối), không mang bảng màu riêng (mẫu poster chỉ ở trang poster và file in); không vẽ thêm hộp có nền / viền bên trong thẻ.
 - Component: `SectionCard`, `FoldCard`, `card/CardParts` (`CardHead`, `CardFoot`), `form/HeadedCard`.
 
 ## Ngăn kéo, hộp thoại

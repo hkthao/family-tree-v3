@@ -2,10 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
 import { CollapsibleCard } from "@/components/CollapsibleCard";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { IconClock } from "@/components/icons";
 import { TIMELINE_ICON_KEYS } from "@/components/timeline/TimelineIcon";
-import { TimelinePoster } from "@/components/timeline/TimelinePoster";
+import { EmbeddedTimeline } from "@/components/timeline/EmbeddedTimeline";
 import { yearToCanChi } from "@/lib/canChi";
 import { suggestIcon } from "@/lib/timeline/titleBody";
 import { bioTimelineRows, lifeEvents, yearOf } from "@/lib/personTimeline";
@@ -57,8 +56,6 @@ export function PersonTimelineCard({
   kids?: { full_name: string; birth_date: string | null }[];
   parents?: { full_name: string; gender: "M" | "F"; death_date: string | null }[];
 }) {
-  // Điện thoại: poster ngang rộng hơn màn hình, không đọc được — xếp dọc.
-  const wide = useMediaQuery("(min-width: 640px)");
   const { data: rows } = useQuery({
     queryKey: queryKeys.timelineRows(clanId, userId ?? "", personId),
     queryFn: () => listTimelineRows(clanId, { personId }),
@@ -127,13 +124,11 @@ export function PersonTimelineCard({
           {t`Chưa có mốc nào cho người này.`}
         </p>
       ) : (
-        // Poster NGANG (như poster dòng họ): nhiều mốc thì cuộn ngang trong thẻ, không kéo dài cả trang.
+        // Cùng kiểu với thẻ ở Tổng quan.
         <div className="rounded-xl">
-          <TimelinePoster
+          <EmbeddedTimeline
             clanName=""
             bare
-            iconFrames
-            layout={wide ? "horizontal" : "vertical"}
             items={milestones.map((m) => ({ c: m }))}
           />
         </div>
