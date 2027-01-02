@@ -42,7 +42,7 @@ export function SectionCard({
   defaultOpen = true,
   toggleStyle = "chevron",
   sideColumnSubtitle,
-  bodyClassName = "p-3 sm:p-4",
+  bodyClassName = "p-3.5",
   children,
 }: {
   id: string;
@@ -126,7 +126,7 @@ export function SectionCard({
         >
           {title}
         </span>
-        {(!open || (row && rowSubtitle)) && (
+        {(!row || !open || rowSubtitle) && (
           <span
             id={descriptionId}
             {...(row && rowSubtitle ? { "data-section-subtitle": true } : { "data-section-description": true })}
@@ -146,7 +146,7 @@ export function SectionCard({
       data-section-card={row ? "row" : "card"}
       className="min-w-0 overflow-hidden rounded-[18px] bg-card"
     >
-      <header className={`flex items-center gap-3 px-3.5 ${fixed ? "!pr-3.5" : ""}`}>
+      <header className={`flex items-center gap-3 px-3.5 ${open && !row ? "border-b" : ""} ${fixed ? "!pr-3.5" : ""}`}>
         {fixed ? (
           <div className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2.5">{heading}</div>
         ) : (
@@ -155,7 +155,7 @@ export function SectionCard({
           onClick={toggle}
           aria-expanded={open}
           aria-labelledby={titleId}
-          aria-describedby={!open ? descriptionId : undefined}
+          aria-describedby={!row || !open || rowSubtitle ? descriptionId : undefined}
           className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {heading}
@@ -173,7 +173,7 @@ export function SectionCard({
           onClick={toggle}
           aria-label={open ? t`Thu gọn ${title}` : t`Mở rộng ${title}`}
           aria-expanded={open}
-          aria-describedby={!open ? descriptionId : undefined}
+          aria-describedby={!row || !open || rowSubtitle ? descriptionId : undefined}
           className="group inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground"
         >
           {/* Vùng bấm 44px, vòng sáng khi rê chuột chỉ 32px. */}

@@ -198,9 +198,9 @@ export function AppDrawer({ open, onClose }: Props) {
             const open = needle ? true : isOpen(section);
             return (
               // font-sans ở nhãn nhóm: <h2> mặc định ăn font serif của tiêu đề, phải cùng font với nhãn nhóm gập được.
-              <div key={section.id} className="py-1">
+              <div key={section.id} className="mb-2 overflow-hidden rounded-[14px] bg-card">
                 {section.collapsible === false ? (
-                  <h2 className="pb-1 pl-1.5 pt-2 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground lg:text-[13px]">
+                  <h2 className="flex min-h-11 items-center border-b px-3.5 font-sans text-[15px] font-bold lg:text-sm">
                     {section.label}
                   </h2>
                 ) : (
@@ -210,12 +210,15 @@ export function AppDrawer({ open, onClose }: Props) {
                     aria-expanded={open}
                     // 44px: nhóm gập được là thứ người dùng bấm thật,
                     // không phải nhãn trang trí như tiêu đề nhóm cố định.
-                    className="flex min-h-[44px] w-full items-center gap-2.5 pl-1.5 pr-3.5 font-sans text-[15px] font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground lg:text-[13px]"
+                    className={cn(
+                      "flex min-h-11 w-full flex-row-reverse items-center gap-2.5 px-3.5 font-sans text-[15px] font-bold hover:text-primary focus-visible:bg-primary/20 focus-visible:outline-none forced-colors:focus-visible:outline forced-colors:focus-visible:-outline-offset-2 lg:text-sm",
+                      open && "border-b",
+                    )}
                   >
                     <IconChevronDown
                       className={cn(
-                        "-ml-[5px] size-5 shrink-0 transition-transform",
-                        open ? "" : "-rotate-90",
+                        "size-5 shrink-0 transition-transform",
+                        open ? "rotate-180" : "",
                       )}
                     />
                     <span className="flex-1 text-left">{section.label}</span>
@@ -230,7 +233,7 @@ export function AppDrawer({ open, onClose }: Props) {
                   </button>
                 )}
                 {open && (
-                  <ul className="apple-lines overflow-hidden rounded-[14px] bg-card">
+                  <ul className="apple-lines">
                     {section.items.map((item) => (
                       <li
                         key={item.to}
@@ -251,7 +254,7 @@ export function AppDrawer({ open, onClose }: Props) {
                                 item.alsoActive,
                               )
                                 ? "bg-soft font-semibold text-primary"
-                                : "text-foreground hover:bg-hover",
+                                : "text-foreground hover:text-primary active:bg-hover focus-visible:bg-primary/20 focus-visible:outline-none forced-colors:focus-visible:outline",
                             )
                           }
                         >

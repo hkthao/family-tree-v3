@@ -62,7 +62,14 @@ main.container.app-frame:has(> .clan-overview) {
   padding-inline: 14px 0;
 }
 
-.clan-overview [data-section-card] [data-section-description] {
+.clan-overview [data-section-card="card"] [data-section-description] {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.clan-overview [data-section-card="row"] [data-section-description] {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -110,7 +117,7 @@ main.container.app-frame:has(> .clan-overview) {
 }
 
 .clan-overview [data-section-card] > footer {
-  border-top: 0;
+  border-top: 1px solid var(--ke);
   background: transparent;
 }
 
@@ -177,14 +184,10 @@ main.container.app-frame:has(> .clan-overview) {
 }
 
 @media (hover: hover) {
-  .clan-overview [data-section-card] > header:has(button:hover),
-    :is(button, a, summary).overview-row:hover,
+  .clan-overview [data-section-card] > header button:hover [role="heading"],
+  :is(button, a, summary).overview-row:hover,
   a.overview-event:hover {
-    background: var(--soft);
-  }
-
-  .clan-overview [data-section-card] > header:has(button:hover) > button {
-    background: transparent;
+    color: var(--primary-text, hsl(var(--primary)));
   }
 }
 

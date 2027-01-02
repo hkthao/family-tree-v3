@@ -126,15 +126,11 @@
 .field-row-error { display: flex; align-items: flex-start; gap: 6px; }
 .field-row-error > svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
 
-/* Tô cùng một hàng khi nhập, kể cả trên màn hình cảm ứng. */
-.field-row:focus-within { background: color-mix(in srgb, var(--field-accent, hsl(var(--primary))) 12%, transparent); }
-@media (hover: hover) {
-  .field-row:hover:not(:focus-within) { background: color-mix(in srgb, var(--field-accent, hsl(var(--primary))) 12%, transparent); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .field-row { transition: background-color .15s; }
-}
+/* Hàng nhập không hover, không tô nền khi đang nhập: chỉ nhãn đậm và đổi màu (ở dưới). Giá trị in đậm, chữ gợi ý vẫn thường. */
+.field-row .field-row-control :is(input:not([type="checkbox"], [type="radio"]), textarea, select, button[aria-haspopup]) { font-weight: 600; }
+.field-row .field-row-control :is(input, textarea)::placeholder { font-weight: 400; }
+/* Chế độ tương phản cao bỏ màu chữ riêng, nên phải có viền để thấy ô đang chọn. */
+@media (forced-colors: active) { .field-row:focus-within { outline: 2px solid; outline-offset: -2px; } }
 
 /* Máy bảng cảm ứng rộng: dưới 16px thì Safari tự phóng to khi chạm vào ô. */
 @media (min-width: 1024px) and (pointer: coarse) {
@@ -295,9 +291,6 @@
 .choice-row input:checked + .choice-row-mark svg { visibility: visible; }
 .choice-row:has(input:focus-visible) { background: var(--soft); }
 .choice-row > .check-control:focus-visible { outline: none; box-shadow: none; }
-@media (hover: hover) {
-  .choice-row:has(input:enabled):hover { background: var(--hover-bg, color-mix(in srgb, hsl(var(--foreground)) 8%, hsl(var(--card)))); }
-}
 .choice-row:has(input:disabled) { cursor: not-allowed; }
 .choice-row:has(input:disabled) > :is(.choice-row-mark, .choice-row-copy) { opacity: .55; }
 .choice-row-copy { display: grid; min-width: 0; gap: 2px; font-size: 17px; line-height: 26px; }
@@ -394,25 +387,6 @@
 .merged-card [role="group"] > .date-card ~ div { margin: 0 14px 10px 46px; }
 .read-view .merged-card .segmented-radio { padding: 0; }
 .read-view .merged-card > [role="group"]:not(:has(input:not(:placeholder-shown))) { display: none; }
-
-/* Hàng được tô nền (rê chuột, đang nhập) thì ẩn đường kẻ ngay trên và dưới nó, kẻo nền kín hai mép mà đường kẻ thụt vào
-   trông như bị lệch. */
-:is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within,
-:is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within + *,
-.merged-card > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within:first-child),
-.merged-card > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within:last-child) + *,
-.field-group > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within),
-.field-group > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within) + *,
-.date-card > :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):focus-within + .date-sub { border-image: none; border-top-color: transparent; }
-@media (hover: hover) {
-  :is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover,
-  :is(.field-group, .merged-card, .date-card) :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover + *,
-  .merged-card > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover:first-child),
-  .merged-card > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover:last-child) + *,
-  .field-group > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover),
-  .field-group > :has(:is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover) + *,
-  .date-card > :is(.field-row, .check-row:not(.date-cal *, :has(input:disabled))):hover + .date-sub { border-image: none; border-top-color: transparent; }
-}
 
 :is([data-filter-body], .side-panel-body) .field-section-caption { padding-inline: 0; }
 

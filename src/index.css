@@ -1156,9 +1156,6 @@ input[type="checkbox"],
 }
 .check-row:has(.check-control:disabled) { cursor: not-allowed; }
 .check-row:has(.check-control:disabled) > span { opacity: .55; }
-@media (hover: hover) {
-  .check-row:has(.check-control:enabled):hover { background: var(--hover-bg, color-mix(in srgb, hsl(var(--foreground)) 8%, hsl(var(--card)))); }
-}
 .read-view .date-parts,
 .read-view .date-card { background: transparent; }
 
@@ -1211,30 +1208,38 @@ html main.app-frame:not([data-tree-page]) { padding-top: 3px; }
   :is(li, .apple-lines > *, .divide-y > *) :is(.icon-chevron-right, .row-chevron):not([aria-expanded] *),
   .tool-rows :is(a, button)::after { display: none !important; }
 }
-/* MỘT quy tắc cho MỌI danh sách chia vạch (DividedList, `divide-y`, danh sách quản trị): dòng đang rê chuột thì ẩn
-   đường kẻ ngay trên và dưới nó. "Dòng được tô" = chính dòng đó, hoặc con trực tiếp của nó, có lớp `hover:bg-*`.
-   !important để thắng CSS riêng của từng trang vẽ đường kẻ. */
+/* Mục trong danh sách (kiểu Apple, user chốt 02/01/2027): rê chuột chỉ đổi màu chữ, không tô nền; đang bấm nền xám (ở
+   luật :active); đang chọn nền hồng (bg-soft); focus bàn phím nền đậm hơn, không viền (tương phản cao vẫn viền). */
 @media (hover: hover) {
-  :is(.apple-lines, .divide-y) > :is([class*="hover:bg-"]:hover, :has(> [class*="hover:bg-"]:hover)),
-  :is(.apple-lines, .divide-y) > :is([class*="hover:bg-"]:hover, :has(> [class*="hover:bg-"]:hover)) + * { border-color: transparent !important; }
-  :is(.apple-lines, .divide-y) > :is([class*="hover:bg-"]:hover, :has(> [class*="hover:bg-"]:hover))::before,
-  :is(.apple-lines, .divide-y) > :is([class*="hover:bg-"]:hover, :has(> [class*="hover:bg-"]:hover)) + *::before { opacity: 0 !important; }
+  :is(.apple-lines, .divide-y) > :is(a, button, label)[class*="hover:bg-"]:not(.bg-soft, [class~="bg-primary/10"], [class~="bg-primary/5"], :focus-visible):hover,
+  :is(.apple-lines, .divide-y) > * > :is(a, button, label)[class*="hover:bg-"]:not(.bg-soft, [class~="bg-primary/10"], [class~="bg-primary/5"], :focus-visible):hover {
+    background-color: transparent !important;
+    color: var(--primary-text, hsl(var(--primary)));
+  }
 }
-/* Danh sách kiểu Apple: dòng đang được tô nền (rê chuột, mục đang mở) thì ẩn đường kẻ ngay trên và dưới nó, kẻo nền kín
-   hai mép mà đường kẻ thụt vào trông như bị lệch. Chỉ tính dòng thật sự đổi nền. Form: xem components/form/form.css. */
+:is(.apple-lines, .divide-y) > :is(a, button):focus-visible,
+:is(.apple-lines, .divide-y) > * > :is(a, button):focus-visible {
+  outline: none;
+  box-shadow: none;
+  background-color: color-mix(in srgb, hsl(var(--primary)) 18%, transparent);
+}
+/* Mục đang mở đã có nền hồng: focus bàn phím phải đậm hẳn hơn và đổi màu chữ thì mới phân biệt được. */
+:is(.apple-lines, .divide-y) > :is(a, button).bg-soft:focus-visible,
+:is(.apple-lines, .divide-y) > * > :is(a, button).bg-soft:focus-visible {
+  background-color: color-mix(in srgb, hsl(var(--primary)) 36%, transparent);
+  color: hsl(var(--foreground));
+}
+@media (forced-colors: active) {
+  :is(.apple-lines, .divide-y) > :is(a, button):focus-visible,
+  :is(.apple-lines, .divide-y) > * > :is(a, button):focus-visible { outline: 2px solid; outline-offset: -2px; }
+}
+/* Dòng đang được tô nền (mục đang mở) thì ẩn đường kẻ ngay trên và dưới nó, kẻo nền kín hai mép mà đường kẻ thụt vào
+   trông như bị lệch. */
 .apple-lines > :is(:is(a, button, label).bg-soft, :has(> :is(a, button, label).bg-soft))::before,
 .apple-lines > :is(:is(a, button, label).bg-soft, :has(> :is(a, button, label).bg-soft)) + *::before,
 .select-popup-option:is([data-active], :focus-visible)::before,
 .select-popup-option:is([data-active], :focus-visible) + .select-popup-option::before { opacity: 0; }
 @media (hover: hover) {
-.apple-lines > :is(:is(a, button, label)[class*="hover:bg-"]:hover, :has(> :is(a, button, label)[class*="hover:bg-"]:hover))::before,
-.apple-lines > :is(:is(a, button, label)[class*="hover:bg-"]:hover, :has(> :is(a, button, label)[class*="hover:bg-"]:hover)) + *::before,
-.check-row:has(.check-control:enabled):hover::before,
-.check-row:has(.check-control:enabled):hover + .check-row::before,
-.choice-row:has(input:enabled):hover::before,
-.choice-row:has(input:enabled):hover + .choice-row::before,
-.clans-filter-group .field-group > :is(.field-row, .check-row:has(.check-control:enabled)):hover::before,
-.clans-filter-group .field-group > :is(.field-row, .check-row:has(.check-control:enabled)):hover + *::before,
 .select-popup-option:hover::before,
 .select-popup-option:hover + .select-popup-option::before { opacity: 0; }
 }
